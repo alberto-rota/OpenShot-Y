@@ -1,0 +1,17 @@
+# SwiftPM / build output
+.build/
+build/
+dist/
+*.xcodeproj/
+.swiftpm/
+DerivedData/
+
+# macOS
+.DS_Store
+
+# Vercel CLI link (per machine)
+.vercel/
+site/.vercel/
+
+# Local editor / agent settings
+.claude/settings.local.json

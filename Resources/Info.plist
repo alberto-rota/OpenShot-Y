@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleName</key>
+    <string>OpenShot</string>
+    <key>CFBundleDisplayName</key>
+    <string>OpenShot</string>
+    <key>CFBundleIdentifier</key>
+    <string>app.openshot.OpenShot</string>
+    <key>CFBundleExecutable</key>
+    <string>OpenShot</string>
+    <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.0.0</string>
+    <key>CFBundleVersion</key>
+    <string>100</string>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>en</string>
+    <key>LSApplicationCategoryType</key>
+    <string>public.app-category.productivity</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>15.0</string>
+    <key>LSUIElement</key>
+    <true/>
+    <key>NSHighResolutionCapable</key>
+    <true/>
+    <key>NSHumanReadableCopyright</key>
+    <string>© 2026 OpenShot</string>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>OpenShot records your microphone during screen recordings when you turn it on.</string>
+    <key>NSCameraUsageDescription</key>
+    <string>OpenShot shows your camera as a bubble in screen recordings when you turn it on.</string>
+    <key>NSScreenCaptureUsageDescription</key>
+    <string>OpenShot needs screen access to take screenshots and recordings.</string>
+</dict>
+</plist>

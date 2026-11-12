@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenShot Manual</title>
+<meta name="description" content="The OpenShot manual: installation, permissions, capture modes, shortcuts, auto-padding, scrolling capture, recording, editing, redaction and file handling.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+  <header class="mast full">
+    <img src="icon.svg" alt="">
+    <span class="name">OpenShot</span>
+    <span class="note">Manual · version 1.0.0</span>
+    <nav><a href="index.html">Overview</a><a href="docs.html" aria-current="page">Manual</a><a href="index.html#get">Download</a></nav>
+  </header>
+
+  <div class="margin" style="margin-top:4.5rem">
+    <ol class="toc">
+      <li><a href="#install"><span>01</span>Install</a></li>
+      <li><a href="#permissions"><span>02</span>Permissions</a></li>
+      <li><a href="#modes"><span>03</span>Capture modes</a></li>
+      <li><a href="#allinone"><span>04</span>All-in-One</a></li>
+      <li><a href="#padding"><span>05</span>Auto-padding</a></li>
+      <li><a href="#scrolling"><span>06</span>Scrolling</a></li>
+      <li><a href="#after"><span>07</span>After capture</a></li>
+      <li><a href="#editor"><span>08</span>Editor</a></li>
+      <li><a href="#redact"><span>09</span>Redaction</a></li>
+      <li><a href="#files"><span>10</span>Files &amp; size</a></li>
+      <li><a href="#recording"><span>11</span>Recording</a></li>
+      <li><a href="#keys"><span>12</span>Shortcuts</a></li>
+      <li><a href="#trouble"><span>13</span>Troubleshooting</a></li>
+      <li><a href="#build"><span>14</span>Building</a></li>
+    </ol>
+  </div>
+
+  <div class="main" style="margin-top:4.5rem">
+    <h1 class="lede" style="margin-top:0">Manual</h1>
+    <p class="sub">Everything OpenShot does and where to change it. Settings are in the menu bar icon › <em>Settings…</em> (<kbd>⌘,</kbd>).</p>
+
+    <section id="install">
+      <h2><span class="hnum">01</span>Install</h2>
+      <ol class="steps">
+        <li>Open <code>OpenShot-1.0.0.dmg</code> and drag OpenShot onto Applications.</li>
+        <li>Open it from Applications. A viewfinder icon appears in the menu bar. OpenShot has no Dock icon and no main window.</li>
+        <li>If macOS says it can't verify the developer, click <em>Done</em>, go to System Settings › Privacy &amp; Security, scroll to <em>Security</em> and click <em>Open Anyway</em>, then confirm. You only do this once. (1.0.0 is signed but not yet notarized by Apple.)</li>
+        <li>To have it start when you log in: Settings › General › <em>Launch at login</em>.</li>
+      </ol>
+      <p>Requires macOS 15 Sequoia or later. The same download runs on Apple silicon and Intel Macs.</p>
+    </section>
+
+    <section id="permissions">
+      <h2><span class="hnum">02</span>Permissions</h2>
+      <p>macOS asks for each permission the first time a feature needs it. You can review them in System Settings › Privacy &amp; Security.</p>
+      <table>
+        <tr><th>Permission</th><th>Needed for</th></tr>
+        <tr><td>Screen &amp; System Audio Recording</td><td>Every screenshot and recording. After allowing it, quit and reopen OpenShot.</td></tr>
+        <tr><td>Accessibility</td><td>Auto-scroll in scrolling captures, and showing keystrokes in recordings.</td></tr>
+        <tr><td>Camera</td><td>The webcam bubble in recordings.</td></tr>
+        <tr><td>Microphone</td><td>Recording your voice.</td></tr>
+      </table>
+      <p class="note">OpenShot makes no network connections. Text recognition for redaction and copying text runs on device with Apple's Vision framework.</p>
+    </section>
+
+    <section id="modes">
+      <h2><span class="hnum">03</span>Capture modes</h2>
+      <table>
+        <tr><th>Mode</th><th>How it works</th></tr>
+        <tr><td>Area</td><td>Drag a rectangle. Hold <kbd>⇧</kbd> for a square. Press <kbd>Space</kbd> to click a window instead, or <kbd>F</kbd> for the whole display.</td></tr>
+        <tr><td>Detect</td><td>Hover and OpenShot suggests what to capture: word, line, paragraph, button or card, section, panel, window, display. Scroll (or <kbd>↑</kbd> <kbd>↓</kbd>) to go bigger or smaller, click to capture, or drag for a custom area. The size you scroll to is kept as you move the pointer. With Accessibility allowed, real interface elements (buttons, text fields, lists) are suggested too.</td></tr>
+        <tr><td>Window</td><td>Hover to highlight a window and click it. Captured on its own, even when partly covered. Settings › General › <em>Include window shadow</em>.</td></tr>
+        <tr><td>Screen</td><td>The display under the pointer.</td></tr>
+        <tr><td>Previous area</td><td>The same rectangle as last time, with no selecting.</td></tr>
+        <tr><td>Scrolling</td><td>See <a href="#scrolling">06</a>.</td></tr>
+        <tr><td>Timer</td><td>Select first, then a countdown (3, 5 or 10 s) runs so you can open a menu or hover something.</td></tr>
+        <tr><td>Text</td><td>Select a region and its text is copied to the clipboard.</td></tr>
+        <tr><td>Record / GIF</td><td>See <a href="#recording">11</a>.</td></tr>
+      </table>
+      <p><em>Freeze screen while selecting</em> (on by default) shows a still frame while you select, so tooltips and menus don't disappear. Scrolling, Timer and Record always work on the live screen.</p>
+    </section>
+
+    <section id="allinone">
+      <h2><span class="hnum">04</span>All-in-One</h2>
+      <p><kbd>⌥⇧0</kbd> opens the capture overlay in your <em>default mode</em>, ready to use, with a bar of all nine modes at the bottom of the screen.</p>
+      <ul>
+        <li>Drag or click straight away to capture in the default mode.</li>
+        <li><kbd>1</kbd> to <kbd>9</kbd>, <kbd>←</kbd> <kbd>→</kbd>, <kbd>Tab</kbd> or a click on the bar change the mode.</li>
+        <li><kbd>4</kbd> (Screen) captures right away.</li>
+      </ul>
+      <p>Settings › Shortcuts › All-in-One › <em>Starts in</em> sets the default mode: Area, Detect, Window, Scrolling, Timer, Text, Record, GIF, or <em>Last used mode</em>.</p>
+    </section>
+
+    <section id="padding">
+      <h2><span class="hnum">05</span>Auto-padding</h2>
+      <p>When on, area captures on a solid background are rebuilt with the same margin on all four sides. The margin is the average of the four margins you dragged, and at least 16 points.</p>
+      <p>While you drag, OpenShot draws the finished frame in your accent color and the label shows the final pixel size and margin. <strong>Scroll while dragging</strong>, or press <kbd>↑</kbd> <kbd>↓</kbd> (<kbd>⇧</kbd> for bigger steps), to make the margin larger or smaller; the capture uses exactly what you see. If the background under your selection isn't a single color, the label says so and the capture is saved as you dragged it.</p>
+      <table>
+        <tr><th>Where</th><th>How</th></tr>
+        <tr><td>While selecting</td><td><kbd>B</kbd>, or the Auto-pad button on the All-in-One bar</td></tr>
+        <tr><td>Menu bar</td><td><em>Auto-Padding</em> (checkmark)</td></tr>
+        <tr><td>Anywhere</td><td><em>Toggle Auto-Padding</em> global shortcut (unassigned by default)</td></tr>
+        <tr><td>Editor</td><td><em>Balance</em>, <kbd>⇧⌘B</kbd>, on any image</td></tr>
+      </table>
+    </section>
+
+    <section id="scrolling">
+      <h2><span class="hnum">06</span>Scrolling capture</h2>
+      <ol class="steps">
+        <li>Choose <em>Scrolling Capture</em> (<kbd>⌥⇧4</kbd>) and select only the part of the window that scrolls.</li>
+        <li>Scroll at a normal pace, down, up, or both. Content above the starting point is added under any sticky header. The counter shows the height so far, and the strip next to the region shows the page.</li>
+        <li>Click <em>Done</em>. The result goes through the usual after-capture steps.</li>
+      </ol>
+      <p>Turn on <em>Auto</em> to let OpenShot scroll. It stops by itself when nothing new appears for a second and a half.</p>
+      <p>If the bar turns orange (<em>Too fast</em>), the last two frames didn't overlap. Scroll back up a little and stitching continues. Fixed headers and footers are recognised and appear once.</p>
+      <p class="note">Content that animates by itself (videos, carousels) can confuse the matching. Pause it first. Very long captures stop at 30,000 pixels.</p>
+    </section>
+
+    <section id="after">
+      <h2><span class="hnum">07</span>After capture</h2>
+      <p>Settings › General › <em>After capture</em> decides what happens with each shot: show the Quick Access card, copy, save, and/or open the editor.</p>
+      <p>The Quick Access card sits in a corner of the screen you choose. Hover it for Copy, Save, Annotate and Pin. Drag it into any app. Double-click to annotate (videos open the trimmer). Swipe sideways with two fingers to dismiss. <em>Restore Recently Closed</em> reopens the last ten.</p>
+      <p><em>Pin</em> keeps a screenshot floating above all windows, which is handy for comparing or copying values by hand.</p>
+    </section>
+
+    <section id="editor">
+      <h2><span class="hnum">08</span>Editor</h2>
+      <table>
+        <tr><th>Key</th><th>Tool</th></tr>
+        <tr><td><kbd>V</kbd></td><td>Select and move</td></tr>
+        <tr><td><kbd>A</kbd> <kbd>L</kbd></td><td>Arrow, line</td></tr>
+        <tr><td><kbd>R</kbd> <kbd>F</kbd> <kbd>O</kbd></td><td>Rectangle, filled rectangle, ellipse</td></tr>
+        <tr><td><kbd>P</kbd> <kbd>H</kbd></td><td>Pen, highlighter</td></tr>
+        <tr><td><kbd>T</kbd> <kbd>N</kbd></td><td>Text, numbered counter</td></tr>
+        <tr><td><kbd>B</kbd> <kbd>X</kbd></td><td>Blur, pixelate</td></tr>
+        <tr><td><kbd>C</kbd></td><td>Crop (<kbd>Return</kbd> applies)</td></tr>
+        <tr><td><kbd>⇧⌘R</kbd> <kbd>⇧⌘B</kbd></td><td>Redact sensitive text, balance padding</td></tr>
+        <tr><td><kbd>⌘Z</kbd> <kbd>⇧⌘Z</kbd></td><td>Undo, redo</td></tr>
+        <tr><td><kbd>⇧⌘C</kbd> <kbd>⌘S</kbd> <kbd>⇧⌘S</kbd></td><td>Copy, save, save as</td></tr>
+      </table>
+      <p><em>Background</em> puts the screenshot on a backdrop with padding, rounded corners, shadow and a fixed aspect ratio if you need one.</p>
+    </section>
+
+    <section id="redact">
+      <h2><span class="hnum">09</span>Redaction</h2>
+      <p>OpenShot reads the text in the image and covers matches. Choose what to look for in Settings › Privacy: email addresses, phone numbers, card numbers (Luhn-checked), IBANs (mod-97 checked), IP addresses, labelled secrets such as <code>password=</code>, and API keys and tokens (known prefixes, JWTs, long random strings).</p>
+      <p>In the editor each cover is a separate shape you can move or delete. With <em>Redact automatically</em> on, matches are covered permanently before the image is copied or saved. Black boxes are the default because short blurred or pixelated text can sometimes be reconstructed.</p>
+    </section>
+
+    <section id="files">
+      <h2><span class="hnum">10</span>Files &amp; size</h2>
+      <h3>Names</h3>
+      <p>Settings › Files sets the pattern. Tokens: <code>{app}</code>, <code>{window}</code>, <code>{type}</code>, <code>{date}</code>, <code>{time}</code>. Empty tokens are dropped along with the separator next to them. Default: <code>{app} – {window} {date} at {time}</code>.</p>
+      <h3>Folders and cleanup</h3>
+      <p>Save into one folder, or a folder per day, month or app. <em>Move old captures to Trash</em> runs every few hours and only touches files OpenShot saved (they carry a private file tag). <em>Tidy Desktop Screenshots…</em> moves macOS and OpenShot screenshots from the Desktop into Pictures › Screenshots › year-month, after asking.</p>
+      <h3>Resolution</h3>
+      <p>Settings › General › Saving:</p>
+      <table>
+        <tr><th>Setting</th><th>Effect on a 2880 × 1800 Retina capture</th></tr>
+        <tr><td>Full resolution</td><td>2880 × 1800 (default)</td></tr>
+        <tr><td>Standard (1×)</td><td>1440 × 900, one pixel per point, like a non-Retina screen</td></tr>
+        <tr><td>75% / 50%</td><td>2160 × 1350 / 1440 × 900</td></tr>
+        <tr><td>Max width</td><td>Also caps the width, e.g. 1280 px gives 1280 × 800</td></tr>
+      </table>
+      <p>The image's DPI is lowered to match, so apps still show it at the same size. <em>Use the same size when copying and dragging</em> applies the setting to the clipboard and to drags too. <em>Save As…</em> has a size menu for a single file. History and the editor always keep full resolution.</p>
+    </section>
+
+    <section id="recording">
+      <h2><span class="hnum">11</span>Recording</h2>
+      <p>Choose <em>Record Screen</em> (<kbd>⌥⇧5</kbd>) or <em>Record GIF</em>, then drag an area, click a window or press <kbd>F</kbd> for the display. A dashed border marks what's being recorded. Click the red button in the menu bar to stop.</p>
+      <p>Settings › Recording: 30 or 60 fps, microphone, system audio, cursor, click rings, keystrokes, webcam bubble, GIF frame rate and width. Keystrokes and the webcam appear in area and display recordings, not in single-window ones.</p>
+      <p><em>Open Video to Trim…</em>, or double-clicking a recording's card, opens the trimmer. The trimmed copy is saved next to the original as <em>(Trimmed)</em>.</p>
+    </section>
+
+    <section id="keys">
+      <h2><span class="hnum">12</span>Shortcuts</h2>
+      <p>All of these can be changed in Settings › Shortcuts. Global shortcuts need <kbd>⌘</kbd>, <kbd>⌥</kbd> or <kbd>⌃</kbd>, or a function key.</p>
+      <table>
+        <tr><th>Default</th><th>Global action</th></tr>
+        <tr><td><kbd>⌥⇧0</kbd></td><td>All-in-One</td></tr>
+        <tr><td><kbd>⌥⇧1</kbd></td><td>Capture area</td></tr>
+        <tr><td><kbd>⌥⇧2</kbd></td><td>Capture window</td></tr>
+        <tr><td><kbd>⌥⇧3</kbd></td><td>Capture screen</td></tr>
+        <tr><td><kbd>⌥⇧4</kbd></td><td>Scrolling capture</td></tr>
+        <tr><td><kbd>⌥⇧5</kbd></td><td>Record screen (press again to stop)</td></tr>
+        <tr><td><kbd>⌥⇧6</kbd></td><td>Capture text</td></tr>
+        <tr><td><kbd>⌥⇧7</kbd></td><td>Capture previous area</td></tr>
+        <tr><td><kbd>⌥⇧8</kbd></td><td>Self-timer capture</td></tr>
+        <tr><td><kbd>⌥⇧9</kbd></td><td>Detect &amp; capture</td></tr>
+        <tr><td>none</td><td>Record GIF · Toggle auto-padding · Restore recently closed</td></tr>
+      </table>
+      <table>
+        <tr><th>Default</th><th>While capturing (single keys)</th></tr>
+        <tr><td><kbd>Space</kbd></td><td>Switch between area and window</td></tr>
+        <tr><td><kbd>F</kbd></td><td>Capture the whole display</td></tr>
+        <tr><td><kbd>B</kbd></td><td>Auto-padding on / off</td></tr>
+        <tr><td><kbd>1</kbd>–<kbd>9</kbd></td><td>Pick a mode (All-in-One, fixed)</td></tr>
+        <tr><td><kbd>↑</kbd> <kbd>↓</kbd> / scroll</td><td>Detect: bigger / smaller suggestion. While dragging: auto-padding margin (fixed)</td></tr>
+        <tr><td><kbd>⇧</kbd> drag</td><td>Square selection (fixed)</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>Cancel (fixed)</td></tr>
+      </table>
+    </section>
+
+    <section id="trouble">
+      <h2><span class="hnum">13</span>Troubleshooting</h2>
+      <h3>Captures fail or only show the wallpaper</h3>
+      <p>Screen Recording isn't granted, or macOS hasn't picked it up yet. Turn OpenShot on in System Settings › Privacy &amp; Security › Screen &amp; System Audio Recording, then quit and reopen it. If it's already on, remove it with the minus button and add it again.</p>
+      <h3>A shortcut does nothing</h3>
+      <p>Another app may own that combination. The log shows <code>failed to register hotkey</code>. Pick a different one in Settings › Shortcuts.</p>
+      <h3>Scrolling capture keeps saying “Too fast”</h3>
+      <p>Select only the scrolling part (no toolbars beside it), scroll more slowly, or use Auto.</p>
+      <h3>Detect suggests the wrong thing</h3>
+      <p>Scroll to step to the next size, or drag your own area. Detect reads the frozen screen image; allowing OpenShot in Accessibility adds the app's real interface elements to the suggestions. Pages that move by themselves can't be matched.</p>
+      <h3>Coming from FrameGrab</h3>
+      <p>OpenShot is the new name. Settings and history are imported on first launch. macOS ties permissions to the app's identity, so grant Screen Recording (and Accessibility, Camera) again for OpenShot.</p>
+    </section>
+
+    <section id="build">
+      <h2><span class="hnum">14</span>Building from source</h2>
+      <p>Needs the Xcode Command Line Tools (Swift 6).</p>
+<pre>./build.sh                    # build/OpenShot.app for this Mac
+./scripts/make-icon.sh        # regenerate AppIcon.icns from the SVG
+SIGN_ID="Developer ID Application: Name (TEAMID)" \
+NOTARY_PROFILE=openshot-notary ./release.sh   # universal, notarized DMG</pre>
+      <p><code>release.sh</code> builds for Apple silicon and Intel, signs with the hardened runtime, packs <code>dist/OpenShot-&lt;version&gt;.dmg</code>, notarizes and staples it if a notary profile is set, and copies it into <code>site/downloads</code>.</p>
+    </section>
+  </div>
+  <aside class="aside"></aside>
+
+  <footer class="full">
+    <span>OpenShot 1.0.0</span>
+    <span><a href="index.html">Overview</a></span>
+    <span class="colophon">This manual describes version 1.0.0.</span>
+  </footer>
+</div>
+</body>
+</html>

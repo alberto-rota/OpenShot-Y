@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenShot for macOS</title>
+<meta name="description" content="OpenShot is a screenshot and screen recording tool for macOS. It pads, names, redacts and files your captures as you take them.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+  <header class="mast full">
+    <img src="icon.svg" alt="">
+    <span class="name">OpenShot</span>
+    <span class="note">for macOS · 1.0.0</span>
+    <nav><a href="index.html" aria-current="page">Overview</a><a href="docs.html">Manual</a><a href="#get">Download</a></nav>
+  </header>
+
+  <div class="margin"></div>
+  <div class="main">
+    <h1 class="lede">Screenshots that are <em>finished</em> when you take them.</h1>
+    <p class="sub">OpenShot lives in the menu bar. One shortcut, one drag, and the picture is already padded, named, filed and stripped of anything private. Nothing to fix afterwards.</p>
+    <div class="get">
+      <a class="dl" href="downloads/OpenShot-1.0.0.dmg">Download OpenShot 1.0.0</a>
+      <span>macOS 15 or later · Apple silicon and Intel · 1.8 MB</span>
+    </div>
+  </div>
+  <aside class="aside top">No account, no subscription, no network access. Everything happens on your Mac.</aside>
+
+  <!-- 1 -->
+  <section class="margin"><div class="num">§1<b>Capture</b></div></section>
+  <section class="main">
+    <h2>One shortcut opens the overlay already in the mode you use most.</h2>
+    <p>Press <kbd>⌥⇧0</kbd> and the crosshair is there, set to your default mode (area, unless you choose another). Drag and you're done. To do something else first, press <kbd>1</kbd> to <kbd>9</kbd> or click the bar at the bottom of the screen.</p>
+    <dl class="spec">
+      <div><dt>Area</dt><dd>Drag a rectangle. Hold <kbd>⇧</kbd> for a square. A loupe shows the exact pixel under the crosshair.</dd></div>
+      <div><dt>Detect</dt><dd>Point at something and OpenShot outlines it: a line, a paragraph, a button, a card, a panel, the window. Scroll to make the suggestion bigger or smaller, click to capture.</dd></div>
+      <div><dt>Window</dt><dd>Click any window. You get it on its own, even if something overlaps it, with or without its shadow.</dd></div>
+      <div><dt>Screen</dt><dd>The display under the pointer, in one key press.</dd></div>
+      <div><dt>Scrolling</dt><dd>A long page in one image. Scroll by hand, or turn on auto-scroll.</dd></div>
+      <div><dt>Timer</dt><dd>Pick the area, then capture it 3, 5 or 10 seconds later, menus and hover states included.</dd></div>
+      <div><dt>Text</dt><dd>Select anything on screen and its text goes to the clipboard. Read on device.</dd></div>
+      <div><dt>Record</dt><dd>MP4 of an area, a window or a display, with clicks, keystrokes and an optional webcam bubble.</dd></div>
+      <div><dt>GIF</dt><dd>The same, as a small looping GIF for bug reports and chats.</dd></div>
+    </dl>
+    <p class="note" style="margin-top:1rem">Every shortcut can be changed in Settings, including the single keys that work while the overlay is open.</p>
+  </section>
+  <aside class="aside"></aside>
+
+  <!-- 2 -->
+  <section class="margin"><div class="num">§2<b>Auto-padding</b></div></section>
+  <section class="main">
+    <h2>Uneven margins, fixed while you're still dragging.</h2>
+    <p>Nobody drags a perfect rectangle. With auto-padding on, OpenShot works out the background color around your selection, finds the content inside it and gives it the same margin on all four sides. The result shows <em>during</em> the drag, as an outline, so you see the final frame before you let go.</p>
+    <figure>
+      <svg viewBox="0 0 640 230" role="img" aria-label="Before: content off-centre with margins of 12, 58, 30 and 18. After: equal margins of 30 on all sides.">
+        <g fill="none" stroke-width="1.2">
+          <rect class="fig-ink" x="10" y="20" width="260" height="170"/>
+          <rect class="fig-fill fig-ink" x="22" y="50" width="190" height="122"/>
+          <path class="fig-red" d="M22 20 v30 M212 120 h58 M120 172 v18 M10 110 h12" stroke-dasharray="3 3"/>
+          <path class="fig-ink" d="M300 105 h40 m-8 -6 l8 6 l-8 6"/>
+          <rect class="fig-ink" x="370" y="10" width="250" height="182" stroke-width="2"/>
+          <rect class="fig-fill fig-ink" x="400" y="40" width="190" height="122"/>
+          <path class="fig-red" d="M495 10 v30 M495 162 v30 M370 101 h30 M590 101 h30"/>
+        </g>
+        <g class="fig-text">
+          <text x="28" y="40">30</text><text x="234" y="114">58</text><text x="126" y="186">18</text><text x="12" y="104">12</text>
+          <text x="500" y="30">30</text><text x="500" y="182">30</text><text x="376" y="96">30</text><text x="596" y="96">30</text>
+          <text x="10" y="214">AS DRAGGED</text><text x="370" y="214">AS SAVED</text>
+        </g>
+      </svg>
+      <figcaption><b>FIG. 1</b>The margin is the average of the four you dragged, so the image keeps roughly the size you picked.</figcaption>
+    </figure>
+    <p>Want more air, or less? Scroll while you drag (or press <kbd>↑</kbd> <kbd>↓</kbd>) and the margin changes in front of you. Turn it on and off with <kbd>B</kbd> while selecting, from the menu bar, or with a global shortcut. On a busy background (a photo, say) it says so and leaves the capture alone. In the editor, <kbd>⇧⌘B</kbd> does the same to any image.</p>
+  </section>
+  <aside class="aside">Real pixels only: the margin is filled with the background color that was already there. Nothing is stretched or scaled.</aside>
+
+  <!-- 3 -->
+  <section class="margin"><div class="num">§3<b>Scrolling</b></div></section>
+  <section class="main">
+    <h2>Long pages, without the seams.</h2>
+    <p>Select the part of a window that scrolls, then scroll down, up, or both. OpenShot watches the region thirty times a second and joins what it sees row by row. A strip beside the selection shows the page building up.</p>
+    <figure>
+      <svg viewBox="0 0 640 250" role="img" aria-label="Three overlapping views of a page with a fixed header are joined into one tall image with the header once.">
+        <g fill="none" stroke-width="1.2">
+          <g class="fig-ink">
+            <rect x="10" y="20" width="120" height="150"/><rect x="150" y="20" width="120" height="150"/><rect x="290" y="20" width="120" height="150"/>
+          </g>
+          <g class="fig-fill fig-ink"><rect x="10" y="20" width="120" height="22"/><rect x="150" y="20" width="120" height="22"/><rect x="290" y="20" width="120" height="22"/></g>
+          <g class="fig-ink" stroke-dasharray="2 4">
+            <path d="M22 62 h90 M22 82 h70 M22 102 h96 M22 122 h60 M22 142 h84 M22 160 h50"/>
+            <path d="M162 62 h96 M162 80 h60 M162 100 h84 M162 120 h50 M162 140 h78 M162 160 h88"/>
+            <path d="M302 62 h78 M302 82 h88 M302 102 h64 M302 122 h90 M302 142 h56 M302 160 h80"/>
+          </g>
+          <path class="fig-ink" d="M440 95 h40 m-8 -6 l8 6 l-8 6"/>
+          <rect class="fig-ink" x="510" y="10" width="120" height="230" stroke-width="2"/>
+          <rect class="fig-fill fig-ink" x="510" y="10" width="120" height="22"/>
+          <g class="fig-ink" stroke-dasharray="2 4">
+            <path d="M522 50 h90 M522 68 h70 M522 86 h96 M522 104 h60 M522 122 h84 M522 140 h88 M522 158 h78 M522 176 h64 M522 194 h90 M522 212 h56 M522 228 h80"/>
+          </g>
+          <path class="fig-red" d="M140 102 h4 M280 120 h4"/>
+        </g>
+        <g class="fig-text"><text x="10" y="192">WHAT YOU SEE WHILE SCROLLING</text><text x="510" y="250">THE RESULT</text></g>
+      </svg>
+      <figcaption><b>FIG. 2</b>Fixed headers and footers are spotted and kept once, at the top and the bottom.</figcaption>
+    </figure>
+    <p>Scrolled too fast? The bar turns orange. Scroll back a little and it picks up where it left off, with no gap and no double rows. Started in the middle of a page? Scroll up too: the part above is added under the sticky header.</p>
+  </section>
+  <aside class="aside">Auto-scroll needs the Accessibility permission, because it sends scroll events for you. It stops on its own at the end of the page.</aside>
+
+  <!-- 4 -->
+  <section class="margin"><div class="num">§4<b>After the shot</b></div></section>
+  <section class="main">
+    <h2>A thumbnail you can drag, edit or forget.</h2>
+    <p>Each capture shows up as a small card in a corner of the screen. Drag it into Mail, Slack or Finder. Click to copy, save, pin it above other windows, or annotate it. Swipe it away with two fingers. Closed one by mistake? <em>Restore Recently Closed</em> brings it back.</p>
+    <p>The editor has arrows, shapes, text, numbered steps, a highlighter, blur, pixelate and crop, plus backgrounds with padding, rounded corners and a shadow for screenshots you want to share.</p>
+    <h3>Redaction that reads the picture</h3>
+    <p>Press <kbd>⇧⌘R</kbd> and OpenShot reads the text in the image and covers emails, phone numbers, card numbers, IBANs, IP addresses, API keys and tokens with black boxes. You can still move or delete each box. Or have it done to every screenshot before it's copied or saved.</p>
+  </section>
+  <aside class="aside">Card numbers must pass a checksum and IBANs a mod-97 check before they count, so ordinary numbers don't get blacked out.</aside>
+
+  <!-- 5 -->
+  <section class="margin"><div class="num">§5<b>Files</b></div></section>
+  <section class="main">
+    <h2>Names that say what's in the picture.</h2>
+    <p>Not <code>Screenshot 2026-11-12 at 09.41.07.png</code> but <code>Safari – Pull request 214 2026-11-12 at 09.41.png</code>. The app and window title come from what you captured, and you set the pattern. Files can go into a folder per day, per month or per app.</p>
+    <h3>Smaller files when you want them</h3>
+    <p>Retina screenshots are big: a full screen is 2880 pixels wide. Save at standard resolution (1×), 75% or 50%, or set a maximum width such as 1280 px, and copies and drags can follow the same setting. <em>Save As…</em> lets you choose a size for one file. Your history keeps the original.</p>
+    <p>Old captures can go to the Trash on their own after 1, 7, 30 or 90 days. Only files OpenShot saved itself are touched, and they go to the Trash, not straight to deletion. <em>Tidy Desktop</em> clears years of loose screenshots into dated folders in one go.</p>
+  </section>
+  <aside class="aside"></aside>
+
+  <!-- 6 -->
+  <section class="margin"><div class="num">§6<b>Recording</b></div></section>
+  <section class="main">
+    <h2>Video and GIF, trimmed before you send them.</h2>
+    <p>Record an area, a window or a whole display at 30 or 60 fps, with system audio and microphone if you want them. Clicks show as rings and keys as a small caption, and your camera can sit in a round bubble you drag anywhere. Click the red button in the menu bar to stop. Trim the start and end in the built-in trimmer.</p>
+  </section>
+  <aside class="aside"></aside>
+
+  <!-- get -->
+  <section class="margin" id="get"><div class="num">§7<b>Download</b></div></section>
+  <section class="main">
+    <h2>Download</h2>
+    <table>
+      <tr><th>File</th><th>Details</th></tr>
+      <tr><td><a href="downloads/OpenShot-1.0.0.dmg">OpenShot-1.0.0.dmg</a></td><td>Universal: Apple silicon and Intel. macOS 15 Sequoia or later. <a href="downloads/OpenShot-1.0.0.dmg.sha256">SHA-256</a>.</td></tr>
+    </table>
+    <ol class="steps">
+      <li>Open the disk image and drag OpenShot to Applications.</li>
+      <li>Start it. The first time, macOS says it can't verify the developer: click <em>Done</em>, then open System Settings › Privacy &amp; Security and click <em>Open Anyway</em>. This build isn't notarized yet.</li>
+      <li>Its icon appears in the menu bar. There's no Dock icon.</li>
+      <li>Allow <em>Screen &amp; System Audio Recording</em> when macOS asks, then quit and reopen OpenShot.</li>
+      <li>Press <kbd>⌥⇧0</kbd>.</li>
+    </ol>
+    <p class="note">The <a href="docs.html">manual</a> covers every setting, the keyboard shortcuts and the permissions in detail.</p>
+  </section>
+  <aside class="aside"></aside>
+
+  <footer class="full">
+    <span>OpenShot 1.0.0</span>
+    <span><a href="docs.html">Manual</a></span>
+    <span class="colophon">Set in your system's old-style serif and monospace. No scripts, trackers or web fonts on this page.</span>
+  </footer>
+</div>
+</body>
+</html>
