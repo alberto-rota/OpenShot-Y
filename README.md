@@ -76,6 +76,14 @@ The script signs with the hardened runtime and `Resources/OpenShot.entitlements`
 builds the DMG, submits it, waits, and staples the ticket. Bump `CFBundleShortVersionString` /
 `CFBundleVersion` in `Resources/Info.plist` for each release.
 
+### Website (Vercel)
+
+The site in `site/` is deployed by Vercel's GitHub integration (project `openshot`, root directory `site`,
+no build step). Every push to `main` deploys to production; pushes to other branches and pull requests get
+preview URLs. After `./release.sh`, commit the new DMG in `site/downloads` (and update the version in the
+links in `site/index.html` and `site/vercel.json`), then push. Manual deploy from the repo root:
+`npx vercel deploy --prod`.
+
 ### Signing and permissions
 
 On first capture macOS asks for **Screen Recording** permission (System Settings → Privacy & Security → Screen & System Audio Recording).
