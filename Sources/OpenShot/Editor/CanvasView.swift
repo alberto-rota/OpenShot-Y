@@ -25,11 +25,15 @@ final class CanvasView: NSView, NSTextFieldDelegate {
 
     // MARK: Geometry
 
+    /// Scale and the view position of image pixel (0, 0). With a background on, the whole composition
+    /// (background + image) is fitted, so the image sits inside it.
     private var fit: (k: CGFloat, offset: CGPoint) {
-        let iw = CGFloat(model.baseImage.width), ih = CGFloat(model.baseImage.height)
+        let comp = model.composition
+        let cw = comp.size.width, ch = comp.size.height
         let pad: CGFloat = 24
-        let k = max(0.01, min((bounds.width - 2 * pad) / iw, (bounds.height - 2 * pad) / ih, 1 / model.scale))
-        return (k, CGPoint(x: ((bounds.width - iw * k) / 2).rounded(), y: ((bounds.height - ih * k) / 2).rounded()))
+        let k = max(0.01, min((bounds.width - 2 * pad) / cw, (bounds.height - 2 * pad) / ch, 1 / model.scale))
+        let origin = CGPoint(x: ((bounds.width - cw * k) / 2).rounded(), y: ((bounds.height - ch * k) / 2).rounded())
+        return (k, CGPoint(x: origin.x + comp.imageRect.minX * k, y: origin.y + comp.imageRect.minY * k))
     }
 
     private func toImage(_ p: CGPoint) -> CGPoint {
@@ -53,17 +57,29 @@ final class CanvasView: NSView, NSTextFieldDelegate {
         ctx.translateBy(x: f.offset.x, y: f.offset.y)
         ctx.scaleBy(x: f.k, y: f.k)
 
-        // Drop shadow under the image.
-        NSGraphicsContext.saveGraphicsState()
-        let shadow = NSShadow()
-        shadow.shadowBlurRadius = 18 / f.k
-        shadow.shadowColor = NSColor.black.withAlphaComponent(0.5)
-        shadow.set()
-        NSColor.black.setFill()
-        model.imageRect.fill()
-        NSGraphicsContext.restoreGraphicsState()
-
-        model.renderContent(extra: current)
+        if let bg = model.backgroundPreview() {
+            // Live background: drawn exactly where it will be in the output, then the image clipped to its corners.
+            let comp = model.composition
+            let r = CGRect(x: -comp.imageRect.minX, y: -comp.imageRect.minY, width: comp.size.width, height: comp.size.height)
+            ctx.interpolationQuality = .high
+            NSImage(cgImage: bg, size: r.size).draw(in: r, from: .zero, operation: .sourceOver, fraction: 1, respectFlipped: true, hints: nil)
+            NSGraphicsContext.saveGraphicsState()
+            let radius = model.contentCornerRadius
+            NSBezierPath(roundedRect: model.imageRect, xRadius: radius, yRadius: radius).addClip()
+            model.renderContent(extra: current)
+            NSGraphicsContext.restoreGraphicsState()
+        } else {
+            // Drop shadow under the image.
+            NSGraphicsContext.saveGraphicsState()
+            let shadow = NSShadow()
+            shadow.shadowBlurRadius = 18 / f.k
+            shadow.shadowColor = NSColor.black.withAlphaComponent(0.5)
+            shadow.set()
+            NSColor.black.setFill()
+            model.imageRect.fill()
+            NSGraphicsContext.restoreGraphicsState()
+            model.renderContent(extra: current)
+        }
 
         if let id = model.selectedID, let a = model.annotations.first(where: { $0.id == id }) {
             let p = NSBezierPath(rect: a.bounds.insetBy(dx: -4 / f.k, dy: -4 / f.k))

@@ -230,9 +230,24 @@ final class EditorModel: ObservableObject {
         }
     }
 
-    @Published var backdrop = Backdrop.load() { didSet { if backdrop != oldValue { backdrop.save() } } }
-    @Published var showBackdrop = false
-    private var backdropPreviewBase: (CGImage, CGFloat)?
+    @Published var backdrop = Backdrop.load() {
+        didSet { if backdrop != oldValue { backdrop.save(); redraw?() } }
+    }
+    @Published var showInspector = UserDefaults.standard.object(forKey: "editor.showInspector") as? Bool ?? true {
+        didSet { UserDefaults.standard.set(showInspector, forKey: "editor.showInspector") }
+    }
+    private var backgroundCache: (key: BackgroundKey, image: CGImage)?
+    private struct BackgroundKey: Equatable { let backdrop: Backdrop; let size: CGSize; let base: ObjectIdentifier }
+
+    /// Even margins (auto-padding) applied in the editor: kept so the margin can still be changed.
+    private struct Balance {
+        let source: CGImage                 // the image before balancing
+        let analysis: AutoPadding.Analysis  // of `source`
+        var offset: CGSize                  // how far the content moved, pixels
+        var output: CGImage
+    }
+    private var balance: Balance?
+    @Published private(set) var autoMargin: CGFloat = 16   // points, what auto-padding chose
 
     private var undoStack: [(CGImage, [Annotation])] = []
     private var redoStack: [(CGImage, [Annotation])] = []
@@ -324,19 +339,57 @@ final class EditorModel: ObservableObject {
         return ctx.makeImage() ?? baseImage
     }
 
-    /// Content-aware padding: equal margins around whatever is on a solid background. Undoable.
-    func balancePadding() {
-        switch AutoPadding.balance(baseImage, minPadding: 16 * scale) {
-        case .success(let r):
+    // MARK: Even margins
+
+    /// Whether the current image is the balanced one (undo, crop… end it).
+    var isBalanced: Bool { balance.map { $0.output === baseImage } ?? false }
+
+    /// The margin in points of the balanced image.
+    var balanceMargin: CGFloat { balance.map { ($0.analysis.padding / scale).rounded() } ?? autoMargin }
+
+    /// Content-aware padding: equal margins around whatever is on a solid background. Undoable; a second
+    /// call puts the original margins back.
+    func toggleBalance() {
+        if isBalanced, let b = balance {
             checkpoint()
-            annotations = annotations.map { var x = $0; x.move(by: r.offset); return x }
-            effects.clear()
-            cropRect = nil
-            baseImage = r.image
-            backdropPreviewBase = nil
+            shiftAnnotations(by: CGSize(width: -b.offset.width, height: -b.offset.height))
+            balance = nil
+            setBase(b.source)
+            return
+        }
+        switch AutoPadding.analyze(baseImage, minPadding: 16 * scale) {
+        case .success(let a):
+            guard case .success(let r) = AutoPadding.render(baseImage, a) else { return }
+            checkpoint()
+            autoMargin = (a.padding / scale).rounded()
+            balance = Balance(source: baseImage, analysis: a, offset: r.offset, output: r.image)
+            shiftAnnotations(by: r.offset)
+            setBase(r.image)
         case .failure(let f):
             Toast.show(f.message, symbol: "rectangle.dashed")
         }
+    }
+
+    /// Changes the margin of the balanced image, live (no undo step per change).
+    func setBalanceMargin(_ points: CGFloat) {
+        guard isBalanced, var b = balance else { return }
+        let a = AutoPadding.Analysis(content: b.analysis.content, padding: (max(0, points) * scale).rounded(),
+                                     background: b.analysis.background)
+        guard case .success(let r) = AutoPadding.render(b.source, a) else { return }
+        shiftAnnotations(by: CGSize(width: r.offset.width - b.offset.width, height: r.offset.height - b.offset.height))
+        b = Balance(source: b.source, analysis: a, offset: r.offset, output: r.image)
+        balance = b
+        setBase(r.image)
+    }
+
+    private func shiftAnnotations(by d: CGSize) {
+        annotations = annotations.map { var x = $0; x.move(by: d); return x }
+    }
+
+    private func setBase(_ image: CGImage) {
+        effects.clear()
+        cropRect = nil
+        baseImage = image
     }
 
     @Published var redacting = false
@@ -367,19 +420,32 @@ final class EditorModel: ObservableObject {
         }
     }
 
-    /// Re-renders the small image used by the Background popover preview.
-    func refreshBackdropPreviewBase() {
-        backdropPreviewBase = Backdrop.downscaled(flattened(), maxSide: 640)
-        objectWillChange.send()
+    // MARK: Background preview
+
+    /// What the canvas shows, in image pixels: the full output size and where the screenshot sits in it.
+    var composition: (size: CGSize, imageRect: CGRect) {
+        backdrop.enabled ? backdrop.layout(imageSize: imageRect.size, scale: scale) : (imageRect.size, imageRect)
     }
 
-    func backdropPreview() -> NSImage {
-        if backdropPreviewBase == nil { backdropPreviewBase = Backdrop.downscaled(flattened(), maxSide: 640) }
-        let (img, k) = backdropPreviewBase!
-        var b = backdrop
-        b.enabled = true
-        let out = backdrop.enabled ? b.apply(to: img, scale: scale * k) : img
-        return NSImage(cgImage: out, size: CGSize(width: out.width, height: out.height))
+    var contentCornerRadius: CGFloat {
+        backdrop.enabled ? backdrop.cornerRadiusPixels(scale: scale, imageSize: imageRect.size) : 0
+    }
+
+    /// The background (fill + shadow) at a preview resolution, cached until a setting or the image changes.
+    func backgroundPreview() -> CGImage? {
+        guard backdrop.enabled else { return nil }
+        let comp = composition
+        let key = BackgroundKey(backdrop: backdrop, size: comp.size, base: ObjectIdentifier(baseImage))
+        if let c = backgroundCache, c.key == key { return c.image }
+        let k = min(1, 1400 / max(comp.size.width, comp.size.height))
+        let r = comp.imageRect
+        let small = CGRect(x: r.minX * k, y: r.minY * k, width: r.width * k, height: r.height * k)
+        let blurSource = Backdrop.downscaled(baseImage, maxSide: 900).0
+        guard let img = backdrop.renderBackground(size: CGSize(width: comp.size.width * k, height: comp.size.height * k),
+                                                  imageRect: small, cornerRadius: contentCornerRadius * k,
+                                                  source: blurSource, pxPerPoint: scale * k) else { return nil }
+        backgroundCache = (key, img)
+        return img
     }
 
     func exportItem() -> CaptureItem {

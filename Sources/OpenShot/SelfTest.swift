@@ -33,6 +33,28 @@ enum SelfTest {
         NSLog("SELFTEST %@", s)
     }
 
+    /// A light screen with a red box at (300, 340) pt, 420 × 220.
+    private static func syntheticScreen(_ screen: NSScreen) -> CGImage {
+        let w = Int(screen.frame.width * screen.backingScaleFactor), h = Int(screen.frame.height * screen.backingScaleFactor)
+        let ctx = CGContext(data: nil, width: w, height: h, bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpace(name: CGColorSpace.sRGB)!,
+                            bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+        ctx.setFillColor(CGColor(srgbRed: 0.97, green: 0.96, blue: 0.94, alpha: 1)); ctx.fill(CGRect(x: 0, y: 0, width: w, height: h))
+        let s = screen.backingScaleFactor
+        ctx.setFillColor(CGColor(srgbRed: 0.85, green: 0.25, blue: 0.15, alpha: 1))
+        ctx.fill(CGRect(x: 300 * s, y: CGFloat(h) - 560 * s, width: 420 * s, height: 220 * s))
+        ctx.setFillColor(CGColor(srgbRed: 0.15, green: 0.35, blue: 0.85, alpha: 1))
+        ctx.fill(CGRect(x: 340 * s, y: CGFloat(h) - 420 * s, width: 160 * s, height: 50 * s))
+        // A paragraph of dark text on the light background, at (900, 300) pt.
+        NSGraphicsContext.saveGraphicsState()
+        NSGraphicsContext.current = NSGraphicsContext(cgContext: ctx, flipped: false)
+        let attrs: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: 15 * s), .foregroundColor: NSColor(white: 0.12, alpha: 1)]
+        for (i, line) in ["Detect mode finds this paragraph,", "and auto-padding gives it", "an even margin all around."].enumerated() {
+            (line as NSString).draw(at: CGPoint(x: 900 * s, y: CGFloat(h) - (300 + 24 * CGFloat(i + 1)) * s), withAttributes: attrs)
+        }
+        NSGraphicsContext.restoreGraphicsState()
+        return ctx.makeImage()!
+    }
+
     static func run(_ a: [String]) async {
         log("preflight screen access: \(CGPreflightScreenCaptureAccess())")
         switch a.first {
@@ -129,6 +151,64 @@ enum SelfTest {
             for (n, rep) in shots.enumerated() {
                 try? rep.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: a[1] + "-\(n).png"))
             }
+        case "detectpad":
+            // --selftest detectpad <outprefix> : synthetic screen, detect mode + auto-padding, hover the box, then +40 pt margin
+            guard a.count >= 2, let screen = NSScreen.screens.first else { return }
+            let frozen = syntheticScreen(screen)
+            let wasOn = Prefs.autoBalancePadding
+            UserDefaults.standard.set(true, forKey: "autoBalancePadding")
+            defer { UserDefaults.standard.set(wasOn, forKey: "autoBalancePadding") }
+            let shots = await SelectionOverlay.renderForTest(screen: screen, frozen: frozen, from: CGPoint(x: 960, y: 335),
+                                                             to: CGPoint(x: 960, y: 335), intent: .detect, padSteps: 40)
+            if let det = RegionDetector(image: frozen, displaySize: screen.frame.size, screenOrigin: screen.cgFrame.origin, windows: []) {
+                for c in det.candidates(at: CGPoint(x: 960, y: 335)) { log("candidate \(c.kind) \(c.rect)") }
+            }
+            for (n, rep) in shots.enumerated() {
+                try? rep.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: a[1] + "-\(n).png"))
+            }
+            log("detectpad rendered \(shots.count)")
+        case "editor":
+            // --selftest editor <outdir> : editor window + every background fill, canvas snapshots and exports
+            guard a.count >= 2, let screen = NSScreen.screens.first else { return }
+            let full = syntheticScreen(screen)
+            let s = screen.backingScaleFactor
+            guard let crop = full.cropping(to: CGRect(x: 240 * s, y: 300 * s, width: 560 * s, height: 320 * s)) else { return }
+            let item = CaptureItem(image: crop, scale: s)
+            let saved = UserDefaults.standard.data(forKey: "backdrop.v1")
+            defer { UserDefaults.standard.set(saved, forKey: "backdrop.v1") }
+            EditorWindowController.open(item)
+            try? await Task.sleep(for: .milliseconds(500))
+            guard let window = NSApp.windows.first(where: { $0.windowController is EditorWindowController }),
+                  let model = (window.windowController as? EditorWindowController)?.model, let content = window.contentView else { return }
+            func shot(_ name: String) {
+                content.layoutSubtreeIfNeeded()
+                content.displayIfNeeded()
+                if let r = content.bitmapImageRepForCachingDisplay(in: content.bounds) {
+                    content.cacheDisplay(in: content.bounds, to: r)
+                    try? r.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: a[1] + "/editor-\(name).png"))
+                }
+                write(model.exportItem().image, a[1] + "/export-\(name).png", scale: s)
+            }
+            model.showInspector = true
+            model.backdrop.enabled = false
+            try? await Task.sleep(for: .milliseconds(200)); shot("plain")
+            model.toggleBalance()
+            model.setBalanceMargin(48)
+            try? await Task.sleep(for: .milliseconds(200)); shot("margins48")
+            log("balanced: \(model.isBalanced) margin \(model.balanceMargin) size \(model.baseImage.width)x\(model.baseImage.height)")
+            for f in Backdrop.Fill.allCases {
+                model.backdrop.fill = f
+                model.backdrop.enabled = true
+                if f == .image { model.backdrop.imagePath = a[1] + "/export-gradient.png" }
+                try? await Task.sleep(for: .milliseconds(250))
+                shot(f.rawValue)
+            }
+            model.backdrop.fill = .gradient
+            model.backdrop.aspect = .sixteenNine
+            model.backdrop.angle = 45
+            try? await Task.sleep(for: .milliseconds(200)); shot("gradient-169")
+            log("editor rendered")
+            window.close()
         default:
             log("unknown selftest")
         }

@@ -52,10 +52,13 @@ enum Prefs {
     static var afterCopy: Bool { d.bool(forKey: "afterCopy") }
     static var afterSave: Bool { d.bool(forKey: "afterSave") }
     static var afterOpenEditor: Bool { d.bool(forKey: "afterOpenEditor") }
-    /// The default action, stored as the two existing "afterSave" / "afterCopy" keys.
+    /// The default action, stored as the existing "afterSave" / "afterCopy" / "afterOpenEditor" keys.
     static var afterCaptureAction: AfterCaptureAction {
-        get { AfterCaptureAction(save: afterSave, copy: afterCopy) }
-        set { d.set(newValue.saves, forKey: "afterSave"); d.set(newValue.copies, forKey: "afterCopy") }
+        get { AfterCaptureAction(save: afterSave, copy: afterCopy, edit: afterOpenEditor) }
+        set {
+            let flags = newValue.flags(keepingEditor: afterOpenEditor, from: afterCaptureAction)
+            d.set(flags.save, forKey: "afterSave"); d.set(flags.copy, forKey: "afterCopy"); d.set(flags.edit, forKey: "afterOpenEditor")
+        }
     }
     static var overlayTimeout: Double { d.double(forKey: "overlayTimeout") }
     static var windowShadow: Bool { d.bool(forKey: "windowShadow") }
@@ -85,20 +88,30 @@ enum Prefs {
 
 /// What every screenshot does right after it is taken.
 enum AfterCaptureAction: String, CaseIterable, Identifiable {
-    case save, copy, saveAndCopy
+    case save, copy, saveAndCopy, edit
     var id: String { rawValue }
-    var saves: Bool { self != .copy }
-    var copies: Bool { self != .save }
+    var saves: Bool { self == .save || self == .saveAndCopy }
+    var copies: Bool { self == .copy || self == .saveAndCopy }
     var label: String {
         switch self {
         case .save: return "Save to folder"
         case .copy: return "Copy to clipboard"
         case .saveAndCopy: return "Save and copy"
+        case .edit: return "Open in editor"
         }
     }
-    /// Neither flag set falls back to copying, matching OutputPipeline.
-    init(save: Bool, copy: Bool) {
+    /// "Open in editor" alone is its own action; with save or copy it is the extra
+    /// "Also open the editor" option. No flag at all falls back to copying.
+    init(save: Bool, copy: Bool, edit: Bool) {
+        if !save && !copy && edit { self = .edit; return }
         self = save && copy ? .saveAndCopy : save ? .save : .copy
+    }
+
+    /// The three stored flags for this action. Choosing another action keeps the "also open the
+    /// editor" option, except when leaving "Open in editor" itself.
+    func flags(keepingEditor editor: Bool, from old: AfterCaptureAction) -> (save: Bool, copy: Bool, edit: Bool) {
+        if self == .edit { return (false, false, true) }
+        return (saves, copies, old == .edit ? false : editor)
     }
 }
 
@@ -137,8 +150,12 @@ struct SettingsView: View {
     private var launchAtLoginBinding: Binding<Bool> { _launchAtLogin.projectedValue }
     private var afterCaptureAction: Binding<AfterCaptureAction> {
         Binding(
-            get: { AfterCaptureAction(save: afterSave, copy: afterCopy) },
-            set: { afterSave = $0.saves; afterCopy = $0.copies }
+            get: { AfterCaptureAction(save: afterSave, copy: afterCopy, edit: afterOpenEditor) },
+            set: {
+                let old = AfterCaptureAction(save: afterSave, copy: afterCopy, edit: afterOpenEditor)
+                let f = $0.flags(keepingEditor: afterOpenEditor, from: old)
+                afterSave = f.save; afterCopy = f.copy; afterOpenEditor = f.edit
+            }
         )
     }
 
@@ -173,8 +190,10 @@ struct SettingsView: View {
                     Picker("Default action", selection: afterCaptureAction) {
                         ForEach(AfterCaptureAction.allCases) { Text($0.label).tag($0) }
                     }
-                    .help("What every screenshot does as soon as it is taken. Images are saved to the folder chosen above.")
-                    Toggle("Open annotation editor", isOn: $afterOpenEditor)
+                    .help("What every screenshot does as soon as it is taken. Images are saved to the folder chosen above; \"Open in editor\" only saves or copies when you do it from the editor.")
+                    if afterCaptureAction.wrappedValue != .edit {
+                        Toggle("Also open the annotation editor", isOn: $afterOpenEditor)
+                    }
                     Picker("Overlay auto-close", selection: $overlayTimeout) {
                         Text("Never").tag(0.0)
                         Text("5 s").tag(5.0)

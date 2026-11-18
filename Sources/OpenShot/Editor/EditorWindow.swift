@@ -54,23 +54,31 @@ struct EditorView: View {
                         Label("Redact", systemImage: "eye.slash")
                     }
                 }
+                .labelStyle(.iconOnly)
                 .padding(.leading, 6)
                 .keyboardShortcut("r", modifiers: [.command, .shift])
                 .help("Hide emails, keys, card numbers and other sensitive text (⇧⌘R). Runs on this Mac.")
 
-                Button { model.balancePadding() } label: {
-                    Label("Balance", systemImage: "rectangle.center.inset.filled")
+                Toggle(isOn: Binding(get: { model.isBalanced }, set: { _ in model.toggleBalance() })) {
+                    Label("Margins", systemImage: "rectangle.center.inset.filled")
                 }
+                .labelStyle(.iconOnly)
+                .toggleStyle(.button)
                 .padding(.leading, 6)
                 .keyboardShortcut("b", modifiers: [.command, .shift])
-                .help("Balance padding: equal margins around the content (⇧⌘B)")
+                .help("Even margins: the same space around the content on every side (⇧⌘B). Adjust in the side panel.")
 
-                Button { model.showBackdrop.toggle() } label: {
+                Toggle(isOn: $model.backdrop.enabled) {
                     Label("Background", systemImage: model.backdrop.enabled ? "photo.fill.on.rectangle.fill" : "photo.on.rectangle")
                 }
-                .padding(.leading, 6)
-                .help("Background: gradient, padding, rounded corners, shadow")
-                .popover(isPresented: $model.showBackdrop, arrowEdge: .bottom) { BackdropPanel(model: model) }
+                .labelStyle(.iconOnly)
+                .toggleStyle(.button)
+                .keyboardShortcut("b", modifiers: [.command, .option])
+                .help("Show the image on a background (⌥⌘B). Pick it in the side panel.")
+
+                Button { model.showInspector.toggle() } label: { Image(systemName: "sidebar.right") }
+                    .keyboardShortcut("i", modifiers: [.command, .option])
+                    .help(model.showInspector ? "Hide the side panel (⌥⌘I)" : "Show margins and background options (⌥⌘I)")
 
                 if model.tool == .crop, model.cropRect != nil {
                     Button("Apply Crop") { model.applyCrop() }.padding(.leading, 6)
@@ -98,7 +106,13 @@ struct EditorView: View {
             .padding(.vertical, 6)
             .background(.bar)
             Divider()
-            CanvasRepresentable(model: model)
+            HStack(spacing: 0) {
+                CanvasRepresentable(model: model)
+                if model.showInspector {
+                    Divider()
+                    EditorInspector(model: model).frame(width: 280)
+                }
+            }
         }
     }
 }
@@ -120,7 +134,8 @@ final class EditorWindowController: NSWindowController, NSWindowDelegate {
         model = EditorModel(item: item)
         let vf = NSScreen.underMouse.visibleFrame
         let s = item.pointSize
-        let size = CGSize(width: min(max(s.width + 48, 960), vf.width * 0.9),
+        let panel: CGFloat = model.showInspector ? 280 : 0
+        let size = CGSize(width: min(max(s.width + 48, 960) + panel, vf.width * 0.9),
                           height: min(max(s.height + 100, 520), vf.height * 0.9))
         let window = NSWindow(contentRect: CGRect(origin: .zero, size: size),
                               styleMask: [.titled, .closable, .resizable, .miniaturizable],

@@ -46,6 +46,7 @@ final class OverlayWindow: NSWindow {
 final class ModeBarModel: ObservableObject {
     @Published var intent: ShortcutAction = .area
     @Published var autoPad = false
+    @Published var margin: CGFloat?      // custom auto-padding margin in points; nil = automatic
 }
 
 /// Fullscreen crosshair overlay on every display: area drag, window hover/click, magnifier,
@@ -66,6 +67,11 @@ final class SelectionOverlay {
 
     private(set) var intent: ShortcutAction
     private(set) var windowMode: Bool
+    /// Auto-padding margin (points) the user picked with ⌥-scroll, −/+ or ↑↓ while dragging. It stays
+    /// while moving between detected elements and between displays; nil = automatic.
+    var customPadding: CGFloat? {
+        didSet { barModel.margin = customPadding; views.forEach { $0.needsDisplay = true } }
+    }
     private(set) var showsFrozen: Bool
 
     private init(intent: ShortcutAction, modeBar: Bool, timerSeconds: Int) {
@@ -190,8 +196,10 @@ final class SelectionOverlay {
         var parts: [String]
         switch intent {
         case .window: parts = ["Click a window", "\(sw): area mode", "\(full): full display"]
-        case .detect: parts = ["Point at something", "scroll or ↑↓: bigger / smaller", "click: capture", "drag: custom area",
-                               "\(pad): auto-padding \(Prefs.autoBalancePadding ? "on" : "off")"]
+        case .detect:
+            parts = ["Point at something", "scroll or ↑↓: bigger / smaller", "click: capture", "drag: custom area",
+                     "\(pad): auto-padding \(Prefs.autoBalancePadding ? "on" : "off")"]
+            if Prefs.autoBalancePadding { parts.insert("⌥-scroll or −/+: margin", at: 2) }
         case .scrolling: parts = ["Select the area that scrolls"]
         case .timer: parts = ["Select an area for the \(timerSeconds) s timer", "\(sw): window", "\(full): full display"]
         case .ocr: parts = ["Select text to copy", "\(full): full display"]
@@ -200,7 +208,7 @@ final class SelectionOverlay {
         default:
             parts = ["Drag to select", "\(sw): window mode", "\(full): full display",
                      "\(pad): auto-padding \(Prefs.autoBalancePadding ? "on" : "off")"]
-            if Prefs.autoBalancePadding { parts.append("scroll while dragging: margin") }
+            if Prefs.autoBalancePadding { parts.append("scroll or −/+ while dragging: margin") }
         }
         if showsModeBar { parts.append("1–\(ShortcutAction.captureModes.count): mode") }
         parts.append("Esc: cancel")
@@ -232,8 +240,11 @@ final class SelectionOverlay {
         }
         if code == kVK_UpArrow || code == kVK_DownArrow {
             let up = code == kVK_UpArrow
+            let step: CGFloat = (up ? 1 : -1) * (e.modifierFlags.contains(.shift) ? 16 : 4)
             if let v = views.first(where: { $0.isDragging }) {
-                v.adjustPadding(by: (up ? 1 : -1) * (e.modifierFlags.contains(.shift) ? 16 : 4))
+                v.adjustPadding(by: step)
+            } else if intent == .detect, e.modifierFlags.contains(.option) {
+                activePadView?.adjustPadding(by: step)
             } else if intent == .detect {
                 views.forEach { $0.stepDetect(up ? 1 : -1) }
             }
@@ -257,7 +268,26 @@ final class SelectionOverlay {
             toggleAutoPad()
             return true
         }
+        // Margin keys: − / + (= without shift) adjust, Delete goes back to the automatic margin.
+        if intent.supportsAutoPad, Prefs.autoBalancePadding,
+           e.modifierFlags.intersection([.command, .control]).isEmpty {
+            let big = e.modifierFlags.contains(.shift) || e.modifierFlags.contains(.option)
+            switch code {
+            case kVK_ANSI_Minus, kVK_ANSI_KeypadMinus:
+                activePadView?.adjustPadding(by: big ? -16 : -4); return true
+            case kVK_ANSI_Equal, kVK_ANSI_KeypadPlus:
+                activePadView?.adjustPadding(by: big ? 16 : 4); return true
+            case kVK_Delete, kVK_ForwardDelete:
+                customPadding = nil; return true
+            default: break
+            }
+        }
         return false
+    }
+
+    /// The view whose selection or detected element the margin keys act on.
+    private var activePadView: SelectionView? {
+        views.first { $0.isDragging } ?? views.first { $0.screenID == NSScreen.underMouse.displayID } ?? views.first
     }
 
     // MARK: Completion
@@ -334,7 +364,7 @@ struct ModeBar: View {
                     Image(systemName: "rectangle.center.inset.filled")
                         .font(.system(size: 17, weight: .medium))
                         .frame(height: 20)
-                    Text("Auto-pad").font(.system(size: 10.5, weight: .medium))
+                    Text(model.margin.map { "\(Int($0)) pt" } ?? "Auto-pad").font(.system(size: 10.5, weight: .medium).monospacedDigit())
                 }
                 .frame(width: 64, height: 54)
                 .foregroundStyle(model.autoPad ? Color.accentColor : Color.secondary)
@@ -343,7 +373,7 @@ struct ModeBar: View {
             }
             .buttonStyle(.plain)
             .opacity(model.intent.supportsAutoPad ? 1 : 0.35)
-            .help("Equal margins around the content of area captures, previewed while you drag")
+            .help("Equal margins around the content of area and detect captures. Change the margin with ⌥-scroll or −/+ (scroll while dragging); Delete resets it.")
         }
         .padding(7)
         .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14))
@@ -380,7 +410,6 @@ final class SelectionView: NSView {
         didSet { if analysisImage != nil, overlay?.intent == .detect, let m = mouse { requestDetect(at: m) } }
     }
     private var padPreview: PadPreview?
-    private var padAdjust: CGFloat = 0       // points added to the automatic margin with the scroll wheel / arrows
 
     // Detect mode
     private var detector: RegionDetector?
@@ -391,6 +420,7 @@ final class SelectionView: NSView {
     private static var preferredKind: String?   // the size the user last scrolled to, kept while moving
     private var scrollAccumulator: CGFloat = 0
     var isDragging: Bool { selection != nil }
+    var detectCandidateCount: Int { detectCandidates.count }
     private var padBusy = false
     private var padPending: CGRect?
 
@@ -444,8 +474,27 @@ final class SelectionView: NSView {
 
     func autoPadChanged() {
         padPreview = nil
-        if let sel = selection, autoPadActive { requestPadPreview(sel) }
+        if let t = padTarget { requestPadPreview(t) }
         needsDisplay = true
+    }
+
+    /// The rect auto-padding is previewed for: the dragged selection, or the area around the detected element.
+    private var padTarget: CGRect? {
+        guard autoPadActive else { return nil }
+        if let sel = selection { return sel.width >= 8 && sel.height >= 8 ? sel : nil }
+        guard overlay?.intent == .detect, dragStart == nil, let c = currentCandidate, c.windowID == nil else { return nil }
+        return Self.detectPadRect(c.rect, in: bounds)
+    }
+
+    /// A detected element is tight around its content; a little room around it lets the analysis see the background.
+    private static func detectPadRect(_ r: CGRect, in bounds: CGRect) -> CGRect {
+        r.insetBy(dx: -6, dy: -6).intersection(bounds).integral
+    }
+
+    /// The pad preview, if it belongs to what is on screen now.
+    private var livePadPreview: PadPreview? {
+        guard let p = padPreview, let t = padTarget else { return nil }
+        return (selection != nil || p.selection == t) ? p : nil
     }
 
     private func point(_ e: NSEvent) -> CGPoint { convert(e.locationInWindow, from: nil) }
@@ -470,7 +519,6 @@ final class SelectionView: NSView {
         mouse = p
         selection = nil
         padPreview = nil
-        padAdjust = 0
     }
 
     override func mouseDragged(with event: NSEvent) {
@@ -487,7 +535,7 @@ final class SelectionView: NSView {
         let r = CGRect(x: min(start.x, start.x + w), y: min(start.y, start.y + h), width: abs(w), height: abs(h))
         selection = r.intersection(bounds)
         overlay?.setBarHidden(true)
-        if let sel = selection, autoPadActive, sel.width >= 8, sel.height >= 8 { requestPadPreview(sel) }
+        if let t = padTarget { requestPadPreview(t) }
         needsDisplay = true
     }
 
@@ -503,6 +551,8 @@ final class SelectionView: NSView {
         } else if overlay.intent == .detect, let c = currentCandidate {
             if let id = c.windowID {
                 overlay.finishWindow(screen: screen, id: id, rect: c.rect)
+            } else if let p = livePadPreview, p.content != nil {
+                overlay.finishArea(screen: screen, rect: p.selection, padding: chosenPadding)
             } else {
                 overlay.finishArea(screen: screen, rect: c.rect)
             }
@@ -517,6 +567,7 @@ final class SelectionView: NSView {
     /// Analyses the pixels under the selection off the main thread; drags faster than the analysis coalesce.
     private func requestPadPreview(_ rect: CGRect) {
         guard let img = analysisImage else { return }
+        if selection == nil, padPreview?.selection == rect { return }   // already analysed this element
         if padBusy { padPending = rect; return }
         padBusy = true
         let s = CGFloat(img.width) / bounds.width
@@ -527,13 +578,13 @@ final class SelectionView: NSView {
                 MainActor.assumeIsolated {
                     guard let self else { return }
                     self.padBusy = false
-                    if self.selection != nil, self.autoPadActive {
+                    if self.padTarget != nil {
                         self.padPreview = Self.preview(result, selection: rect, scale: s)
                         self.needsDisplay = true
                     }
                     if let next = self.padPending {
                         self.padPending = nil
-                        if self.selection != nil { self.requestPadPreview(next) }
+                        if let t = self.padTarget, t == next || self.selection != nil { self.requestPadPreview(next) }
                     }
                 }
             }
@@ -554,22 +605,22 @@ final class SelectionView: NSView {
         }
     }
 
-    /// Margin (points) currently shown: automatic plus the scroll-wheel adjustment.
+    /// Margin (points) currently shown: the user's margin, or the automatic one.
     private var effectivePadding: CGFloat? {
-        guard let p = padPreview, p.content != nil else { return nil }
-        return max(0, (p.padding + padAdjust).rounded())
+        guard let p = livePadPreview, p.content != nil else { return nil }
+        return max(0, (overlay?.customPadding ?? p.padding).rounded())
     }
 
-    /// Margin in pixels to apply, only when the user changed it.
+    /// Margin in pixels to apply, only when the user picked one.
     private var chosenPadding: CGFloat? {
-        guard padAdjust != 0, autoPadActive, let pts = effectivePadding else { return nil }
+        guard autoPadActive, overlay?.customPadding != nil, let pts = effectivePadding else { return nil }
         return pts * screen.backingScaleFactor
     }
 
     func adjustPadding(by points: CGFloat) {
-        guard autoPadActive, let auto = padPreview?.padding else { return }
-        padAdjust = max(-auto, min(400, padAdjust + points))
-        needsDisplay = true
+        guard autoPadActive, let overlay else { return }
+        let base = overlay.customPadding ?? livePadPreview?.padding ?? 16
+        overlay.customPadding = max(0, min(400, (base + points).rounded()))
     }
 
     // MARK: Scroll wheel
@@ -582,6 +633,13 @@ final class SelectionView: NSView {
             return
         }
         guard overlay?.intent == .detect else { return }
+        // ⌥-scroll (or a sideways trackpad swipe) changes the margin; plain scroll keeps resizing the detected area.
+        let dx = event.scrollingDeltaX * (precise ? 1 : 10)
+        if event.modifierFlags.contains(.option) || (precise && abs(dx) > abs(dy) * 2) {
+            let d = event.modifierFlags.contains(.option) ? (dy != 0 ? dy : dx) : -dx
+            adjustPadding(by: d * (precise ? 0.25 : 0.4))
+            return
+        }
         // Trackpads send many small deltas: step one size per ~24 points of scrolling.
         scrollAccumulator += dy
         if abs(scrollAccumulator) >= 24 {
@@ -608,6 +666,7 @@ final class SelectionView: NSView {
         guard !detectCandidates.isEmpty else { return }
         detectIndex = max(0, min(detectCandidates.count - 1, detectIndex + delta))
         Self.preferredKind = detectCandidates[detectIndex].kind
+        if let t = padTarget { requestPadPreview(t) }
         needsDisplay = true
     }
 
@@ -649,6 +708,7 @@ final class SelectionView: NSView {
             // Default: a paragraph-sized suggestion, not single words and not the whole window.
             detectIndex = list.firstIndex { $0.rect.width * $0.rect.height >= 5000 && $0.rect.width >= 80 } ?? max(0, list.count - 1)
         }
+        if let t = padTarget { requestPadPreview(t) }
         needsDisplay = true
     }
 
@@ -666,15 +726,20 @@ final class SelectionView: NSView {
         let detectRect: CGRect? = (overlay?.intent == .detect && dragStart == nil) ? currentCandidate?.rect : nil
         let hole: CGRect? = selection ?? detectRect ?? ((windowMode && dragStart == nil) ? hovered?.rect.intersection(bounds) : nil)
 
+        let pad = livePadPreview
+        let output: CGRect? = {
+            guard hole != nil, let content = pad?.content, let m = effectivePadding else { return nil }
+            return content.insetBy(dx: -m, dy: -m)
+        }()
+
+        // The margin auto-padding adds is left undimmed too, so the bright area is what the capture will look like.
         let dim = NSBezierPath(rect: bounds)
         if let hole {
-            dim.append(NSBezierPath(rect: hole))
+            dim.append(NSBezierPath(rect: output.map { $0.union(hole) } ?? hole))
             dim.windingRule = .evenOdd
         }
         NSColor.black.withAlphaComponent(0.35).setFill()
         dim.fill()
-
-        let pad = (selection != nil && autoPadActive) ? padPreview : nil
 
         if let hole {
             if selection == nil {
@@ -686,10 +751,6 @@ final class SelectionView: NSView {
             border.lineWidth = 1
             border.stroke()
 
-            let output: CGRect? = {
-                guard let content = pad?.content, let m = effectivePadding else { return nil }
-                return content.insetBy(dx: -m, dy: -m)
-            }()
             if let output {
                 // The frame the capture will have.
                 NSColor.controlAccentColor.setStroke()
@@ -702,7 +763,12 @@ final class SelectionView: NSView {
             var label = "\(Int(hole.width * s)) × \(Int(hole.height * s))"
             if let output, let m = effectivePadding {
                 let px = output.size.applying(CGAffineTransform(scaleX: s, y: s))
-                label = "\(Int(px.width.rounded())) × \(Int(px.height.rounded())) · \(Int(m)) pt margin" + (padAdjust == 0 ? " · scroll to adjust" : "")
+                let custom = overlay?.customPadding != nil
+                let how = detectRect != nil ? "⌥-scroll or −/+ to adjust" : "scroll to adjust"
+                label = "\(Int(px.width.rounded())) × \(Int(px.height.rounded())) · \(Int(m)) pt margin" + (custom ? " · Delete: auto" : " (auto) · \(how)")
+                if let c = detectRect.flatMap({ _ in currentCandidate }) {
+                    label = "\(c.kind) · \(detectIndex + 1)/\(detectCandidates.count)  ·  " + label
+                }
             } else if let msg = pad?.message {
                 label += " · \(msg)"
             } else if let c = detectRect.flatMap({ _ in currentCandidate }) {
@@ -814,10 +880,16 @@ extension SelectionOverlay {
         var shots: [NSBitmapImageRep] = []
         if intent == .detect {
             view.mouseMoved(with: event(.mouseMoved, from))
-            try? await Task.sleep(for: .milliseconds(900))   // detector builds off the main thread
+            // The detector builds off the main thread; then auto-padding analyses the element.
+            for _ in 0..<40 where view.detectCandidateCount == 0 { try? await Task.sleep(for: .milliseconds(100)) }
+            try? await Task.sleep(for: .milliseconds(400))
             shots.append(snap())
             for st in steps {
                 view.stepDetect(st)
+                shots.append(snap())
+            }
+            if padSteps != 0 {
+                view.adjustPadding(by: CGFloat(padSteps))
                 shots.append(snap())
             }
             return shots

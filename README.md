@@ -13,9 +13,9 @@ User-facing docs: `site/` (open with `python3 -m http.server 8642 --directory si
 | Quick Access overlay | Stacked preview cards in the bottom-left or bottom-right corner (small/medium/large): Copy, Save / Show in Finder, Annotate, Pin, drag-and-drop into any app, trackpad swipe to dismiss, Restore Recently Closed, Close All, auto-close timer that pauses on hover |
 | All-in-One | ⌥⇧0 opens the capture overlay already in the default mode (Settings › Shortcuts › Starts in: any mode or last used), with a bar to switch Area / Detect / Window / Screen / Scrolling / Timer / Text / Record / GIF (1–9, arrows, click) |
 | Detect | ⌥⇧9: hover suggests a region (word, line, paragraph, button/card "box", section, panel, window, display) from the frozen image: anisotropic gap merging + background flood fill for containers, plus AX elements when trusted. Scroll / ↑↓ resize, click captures, the chosen size sticks while moving |
-| Auto-padding | Previewed live while dragging an area (final frame, output size and margin); scroll or ↑↓ while dragging changes the margin; toggle with B, the bar, the menu or a global shortcut. Detects the solid background and makes all four margins equal. Also an editor button (⇧⌘B) |
+| Auto-padding | Previewed live while dragging an area and on the element Detect suggests (final frame, output size and margin); scroll or ↑↓ while dragging, ⌥-scroll / ⌥↑↓ / sideways swipe in Detect, or −/+ anywhere changes the margin, Delete goes back to automatic; the chosen margin sticks while moving. Toggle with B, the bar, the menu or a global shortcut. Detects the solid background and makes all four margins equal. In the editor: Margins toggle (⇧⌘B) with a live margin slider |
 | Self-timer | Select an area/window/display, a 3/5/10 s countdown runs, then the capture is taken |
-| Background tool | In the editor: gradient presets or transparent, padding, rounded corners, shadow, 1:1 / 4:3 / 16:9 ratio, live preview; last settings remembered |
+| Background tool | Editor side panel (⌥⌘I), previewed live on the canvas: gradient presets or your own two colors and angle, solid color, an image (file, clipboard, drag & drop, recents), the desktop wallpaper, a blurred copy of the screenshot, or transparent; padding, corners, shadow strength, 1:1 / 4:3 / 3:2 / 16:9 / 4:5 / 9:16 ratio; toggle with ⌥⌘B, optionally kept on for new images |
 | Annotation editor | Arrow, line, rectangle, filled rectangle, ellipse, pen, highlighter, text, numbered counters, blur, pixelate, crop, select/move/delete, color swatches + picker, stroke width, undo/redo, copy, save, save as, pin, drag out |
 | Recording | Area / window / full display to MP4 (H.264, 30/60 fps, mic, system audio, cursor, click highlights) or GIF; floating timer with Stop / Discard; menu-bar icon turns into a stop button; optional webcam bubble and keystroke display (area / full-display recordings) |
 | Video trimming | Trim any MP4/MOV (from Quick Access or Open Video to Trim…); saves "(Trimmed)" next to the original |
@@ -28,7 +28,7 @@ User-facing docs: `site/` (open with `python3 -m http.server 8642 --directory si
 | Auto-redact | Editor Redact button (⇧⌘R) or automatic after capture: on-device OCR finds emails, phone numbers, card numbers (Luhn-checked), IBANs (checksum), IP addresses, API keys / tokens / passwords and long random strings, then pixelates, blurs or black-boxes them |
 | Export size | Save at full resolution, standard 1×, 75% or 50%, with an optional max width; optionally applied to copy/drag; per-file size menu in Save As; DPI adjusted to keep point size |
 | History | Last 100 captures in `~/Library/Application Support/OpenShot/History`, grid browser with open, copy, pin, reveal, delete |
-| Settings | Save folder, PNG/JPEG, default after-capture action (save / copy / both, also in the menu bar), Quick Access / editor after capture, overlay position/size, self-timer length, freeze screen, shadow, cursor, sound, recording and GIF options, keystrokes, webcam, launch at login, remapping of every global shortcut and of the in-overlay keys |
+| Settings | Save folder, PNG/JPEG, default after-capture action (save / copy / both / open in editor, also in the menu bar), Quick Access / also open the editor after capture, overlay position/size, self-timer length, freeze screen, shadow, cursor, sound, recording and GIF options, keystrokes, webcam, launch at login, remapping of every global shortcut and of the in-overlay keys |
 
 ## Shortcuts
 
@@ -46,7 +46,7 @@ User-facing docs: `site/` (open with `python3 -m http.server 8642 --directory si
 | Detect & Capture | ⌥⇧9 |
 | Record GIF / Toggle Auto-Padding / Restore Recently Closed | none (assign in Settings) |
 
-While selecting (remappable): `Space` toggles area/window mode, `F` takes the whole display, `B` toggles auto-padding. Fixed: `1–9` mode (All-in-One), `↑↓`/scroll (Detect size, or auto-pad margin while dragging), `Esc` cancels.
+While selecting (remappable): `Space` toggles area/window mode, `F` takes the whole display, `B` toggles auto-padding. Fixed: `1–9` mode (All-in-One), `↑↓`/scroll (Detect size, or auto-pad margin while dragging), `⌥`-scroll / `⌥↑↓` / `−` `+` (auto-pad margin), `Delete` (automatic margin), `Esc` cancels.
 In the editor: `V A L R F O P H T N B X C` switch tools, `⇧⌘R` redacts sensitive text, `⇧⌘B` balances padding, `Delete` removes the selection, `Return` applies a crop,
 `⌘Z / ⇧⌘Z` undo/redo, `⌘S` save, `⇧⌘S` save as, `⇧⌘C` copy.
 
@@ -139,6 +139,8 @@ Sources/OpenShot/
     AnnotationRenderer.swift drawing of every annotation type
     CanvasView.swift         interactive canvas
     EditorWindow.swift       toolbar + window
+    EditorInspector.swift    side panel: margins + background
+    Backdrop.swift           background fills, layout and rendering
   Extras/
     DesktopIconsHider.swift  wallpaper cover windows
 ```
