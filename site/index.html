@@ -6,9 +6,9 @@
 <title>OpenShot for macOS</title>
 <meta name="description" content="OpenShot is a free screenshot and screen recording app for the macOS menu bar.">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="favicon.ico" sizes="32x32">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="favicon.ico?v=2" sizes="32x32">
+<link rel="icon" href="icon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <meta property="og:title" content="OpenShot for macOS">
 <meta property="og:description" content="A free screenshot and screen recording app for the macOS menu bar.">
 <meta property="og:image" content="icon-512.png">
@@ -195,7 +195,8 @@
     <h2>Install</h2>
     <ol>
       <li>Download <a href="downloads/OpenShot-1.0.0.dmg">OpenShot-1.0.0.dmg</a> (<a href="downloads/OpenShot-1.0.0.dmg.sha256">SHA-256</a>), open it and drag OpenShot to Applications.</li>
-      <li>Open it. This version isn't notarized by Apple yet, so macOS blocks it the first time: go to System Settings › Privacy &amp; Security and click <em>Open Anyway</em>.</li>
+      <li>Open it. This version isn't notarized by Apple yet, so macOS blocks it the first time: go to System Settings › Privacy &amp; Security and click <em>Open Anyway</em>. If there's no such button, or macOS says the app is damaged, run this once in Terminal and open it again:
+        <pre><code>xattr -dr com.apple.quarantine /Applications/OpenShot.app</code></pre></li>
       <li>Allow Screen Recording when asked, then quit and reopen OpenShot. The aperture icon appears in the menu bar.</li>
     </ol>
     <p>OpenShot makes no network connections and has no account. The <a href="docs.html">manual</a> covers every setting.</p>
