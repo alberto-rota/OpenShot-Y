@@ -209,17 +209,24 @@ enum Sound {
 @MainActor
 enum OutputPipeline {
     static func handle(_ item: CaptureItem) {
-        if Prefs.afterSave, !item.isVideo { ImageFiles.save(item, overwrite: false) }
-        if Prefs.afterCopy { Clipboard.copy(item) }
+        let action = Prefs.afterCaptureAction
+        let saves = action.saves && !item.isVideo
+        if saves { ImageFiles.save(item, overwrite: false) }
+        if action.copies { Clipboard.copy(item) }
         if Prefs.historyEnabled, !item.isVideo { History.add(item) }
 
         if Prefs.afterOpenEditor, !item.isVideo {
             EditorWindowController.open(item)
         } else if Prefs.afterShowOverlay {
             QuickAccess.shared.show(item)
-        } else if !Prefs.afterSave && !Prefs.afterCopy {
-            Clipboard.copy(item)
-            Toast.show("Copied to clipboard")
+        } else {
+            // No overlay: confirm what happened so the capture does not vanish silently.
+            switch (saves, action.copies) {
+            case (true, true): Toast.show("Saved and copied to clipboard")
+            case (true, false): Toast.show("Saved")
+            case (false, true): Toast.show("Copied to clipboard")
+            case (false, false): break
+            }
         }
     }
 }

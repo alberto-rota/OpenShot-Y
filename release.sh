@@ -30,8 +30,55 @@ STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT
 cp -R "$APP" "$STAGE/"
 ln -s /Applications "$STAGE/Applications"
+
+# Background art (1x + 2x merged into one HiDPI TIFF), hidden in .background.
+mkdir -p "$STAGE/.background"
+swift scripts/dmg-background.swift "$STAGE/.background/bg1.png" 1
+swift scripts/dmg-background.swift "$STAGE/.background/bg2.png" 2
+tiffutil -cathidpicheck "$STAGE/.background/bg1.png" "$STAGE/.background/bg2.png" -out "$STAGE/.background/background.tiff" >/dev/null
+rm "$STAGE/.background/"bg?.png
+
+# Writable image first, so Finder can store the window layout in its .DS_Store.
+VOLNAME="OpenShot $VERSION"
+RW="$STAGE.rw.dmg"
+trap 'rm -rf "$STAGE" "$RW"' EXIT
 rm -f "$DMG"
-hdiutil create -volname "OpenShot $VERSION" -srcfolder "$STAGE" -fs HFS+ -format UDZO -imagekey zlib-level=9 "$DMG" >/dev/null
+hdiutil detach "/Volumes/$VOLNAME" -force >/dev/null 2>&1 || true
+hdiutil create -volname "$VOLNAME" -srcfolder "$STAGE" -fs HFS+ -format UDRW -size 200m "$RW" >/dev/null
+DEVICE="$(hdiutil attach -readwrite -noverify -noautoopen "$RW" | awk '/Apple_HFS/ {print $1}')"
+
+# Window 640×400 with 128 pt icons; positions match scripts/dmg-background.swift.
+# Needs Automation permission for Finder the first time (System Settings › Privacy & Security).
+osascript <<EOF
+tell application "Finder"
+  tell disk "$VOLNAME"
+    open
+    set current view of container window to icon view
+    set toolbar visible of container window to false
+    set statusbar visible of container window to false
+    set bounds of container window to {200, 120, 840, 548}
+    set opts to the icon view options of container window
+    set arrangement of opts to not arranged
+    set icon size of opts to 128
+    set text size of opts to 13
+    set background picture of opts to file ".background:background.tiff"
+    set position of item "OpenShot.app" of container window to {170, 190}
+    set position of item "Applications" of container window to {470, 190}
+    update without registering applications
+    delay 1
+    close
+    -- Finder often ignores the first bounds; reopen and set them again so they stick.
+    open
+    delay 1
+    set bounds of container window to {200, 120, 840, 548}
+    delay 2
+    close
+  end tell
+end tell
+EOF
+sync
+hdiutil detach "$DEVICE" >/dev/null
+hdiutil convert "$RW" -format UDZO -imagekey zlib-level=9 -o "$DMG" >/dev/null
 if [[ -n "${SIGN_ID:-}" ]]; then codesign --force --sign "$SIGN_ID" "$DMG"; fi
 
 if [[ -n "${NOTARY_PROFILE:-}" ]]; then

@@ -52,6 +52,11 @@ enum Prefs {
     static var afterCopy: Bool { d.bool(forKey: "afterCopy") }
     static var afterSave: Bool { d.bool(forKey: "afterSave") }
     static var afterOpenEditor: Bool { d.bool(forKey: "afterOpenEditor") }
+    /// The default action, stored as the two existing "afterSave" / "afterCopy" keys.
+    static var afterCaptureAction: AfterCaptureAction {
+        get { AfterCaptureAction(save: afterSave, copy: afterCopy) }
+        set { d.set(newValue.saves, forKey: "afterSave"); d.set(newValue.copies, forKey: "afterCopy") }
+    }
     static var overlayTimeout: Double { d.double(forKey: "overlayTimeout") }
     static var windowShadow: Bool { d.bool(forKey: "windowShadow") }
     static var freezeScreen: Bool { d.bool(forKey: "freezeScreen") }
@@ -76,6 +81,25 @@ enum Prefs {
     static var cleanupDays: Int { d.integer(forKey: "cleanupDays") }
     static var autoRedact: Bool { d.bool(forKey: "autoRedact") }
     static var redactStyle: Redactor.Style { Redactor.Style(rawValue: d.string(forKey: "redactStyle") ?? "") ?? .box }
+}
+
+/// What every screenshot does right after it is taken.
+enum AfterCaptureAction: String, CaseIterable, Identifiable {
+    case save, copy, saveAndCopy
+    var id: String { rawValue }
+    var saves: Bool { self != .copy }
+    var copies: Bool { self != .save }
+    var label: String {
+        switch self {
+        case .save: return "Save to folder"
+        case .copy: return "Copy to clipboard"
+        case .saveAndCopy: return "Save and copy"
+        }
+    }
+    /// Neither flag set falls back to copying, matching OutputPipeline.
+    init(save: Bool, copy: Bool) {
+        self = save && copy ? .saveAndCopy : save ? .save : .copy
+    }
 }
 
 struct SettingsView: View {
@@ -111,6 +135,12 @@ struct SettingsView: View {
     private let _launchAtLogin = State(initialValue: SMAppService.mainApp.status == .enabled)
     private var launchAtLogin: Bool { get { _launchAtLogin.wrappedValue } nonmutating set { _launchAtLogin.wrappedValue = newValue } }
     private var launchAtLoginBinding: Binding<Bool> { _launchAtLogin.projectedValue }
+    private var afterCaptureAction: Binding<AfterCaptureAction> {
+        Binding(
+            get: { AfterCaptureAction(save: afterSave, copy: afterCopy) },
+            set: { afterSave = $0.saves; afterCopy = $0.copies }
+        )
+    }
 
     var body: some View {
         TabView {
@@ -140,8 +170,10 @@ struct SettingsView: View {
                 }
                 Section("After capture") {
                     Toggle("Show Quick Access overlay", isOn: $afterShowOverlay)
-                    Toggle("Copy to clipboard", isOn: $afterCopy)
-                    Toggle("Save to folder", isOn: $afterSave)
+                    Picker("Default action", selection: afterCaptureAction) {
+                        ForEach(AfterCaptureAction.allCases) { Text($0.label).tag($0) }
+                    }
+                    .help("What every screenshot does as soon as it is taken. Images are saved to the folder chosen above.")
                     Toggle("Open annotation editor", isOn: $afterOpenEditor)
                     Picker("Overlay auto-close", selection: $overlayTimeout) {
                         Text("Never").tag(0.0)

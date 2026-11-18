@@ -28,7 +28,7 @@ User-facing docs: `site/` (open with `python3 -m http.server 8642 --directory si
 | Auto-redact | Editor Redact button (⇧⌘R) or automatic after capture: on-device OCR finds emails, phone numbers, card numbers (Luhn-checked), IBANs (checksum), IP addresses, API keys / tokens / passwords and long random strings, then pixelates, blurs or black-boxes them |
 | Export size | Save at full resolution, standard 1×, 75% or 50%, with an optional max width; optionally applied to copy/drag; per-file size menu in Save As; DPI adjusted to keep point size |
 | History | Last 100 captures in `~/Library/Application Support/OpenShot/History`, grid browser with open, copy, pin, reveal, delete |
-| Settings | Save folder, PNG/JPEG, after-capture actions, overlay position/size, self-timer length, freeze screen, shadow, cursor, sound, recording and GIF options, keystrokes, webcam, launch at login, remapping of every global shortcut and of the in-overlay keys |
+| Settings | Save folder, PNG/JPEG, default after-capture action (save / copy / both, also in the menu bar), Quick Access / editor after capture, overlay position/size, self-timer length, freeze screen, shadow, cursor, sound, recording and GIF options, keystrokes, webcam, launch at login, remapping of every global shortcut and of the in-overlay keys |
 
 ## Shortcuts
 
@@ -73,7 +73,7 @@ SIGN_ID="Developer ID Application: Your Name (TEAMID)" NOTARY_PROFILE=openshot-n
 ```
 
 The script signs with the hardened runtime and `Resources/OpenShot.entitlements` (camera, microphone),
-builds the DMG, submits it, waits, and staples the ticket. Bump `CFBundleShortVersionString` /
+builds the DMG (styled drag-to-Applications window: art from `scripts/dmg-background.swift`, layout set through Finder, which asks once for Automation permission), submits it, waits, and staples the ticket. Bump `CFBundleShortVersionString` /
 `CFBundleVersion` in `Resources/Info.plist` for each release.
 
 ### Website (Vercel)

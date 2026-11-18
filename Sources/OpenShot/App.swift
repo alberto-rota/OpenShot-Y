@@ -23,6 +23,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var hideIconsItem: NSMenuItem?
     private var autoPadItem: NSMenuItem?
     private var restoreItem: NSMenuItem?
+    private var afterCaptureItems: [NSMenuItem] = []
     private var shortcutItems: [(ShortcutAction, NSMenuItem)] = []
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -117,6 +118,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(item("Capture History…", #selector(openHistory)))
         menu.addItem(item("Tidy Desktop Screenshots…", #selector(tidyDesktop)))
         menu.addItem(item("Clean Up Old Captures…", #selector(cleanUp)))
+        let afterItem = NSMenuItem(title: "After Capture", action: nil, keyEquivalent: "")
+        let afterMenu = NSMenu()
+        afterMenu.autoenablesItems = false
+        for action in AfterCaptureAction.allCases {
+            let i = item(action.label, #selector(setAfterCaptureAction(_:)))
+            i.representedObject = action.rawValue
+            afterMenu.addItem(i)
+            afterCaptureItems.append(i)
+        }
+        afterItem.submenu = afterMenu
+        menu.addItem(afterItem)
         let pad = item("Auto-Padding", #selector(toggleAutoPad))
         autoPadItem = pad
         menu.addItem(pad)
@@ -149,9 +161,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             button.target = self
             button.action = #selector(stopRecording)
         } else {
-            let img = NSImage(systemSymbolName: "camera.viewfinder", accessibilityDescription: "OpenShot")
-            img?.isTemplate = true
-            button.image = img
+            button.image = ApertureGlyph.image()
             button.contentTintColor = nil
             button.action = nil
             statusItem.menu = menu
@@ -162,10 +172,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         hideIconsItem?.state = DesktopIconsHider.shared.isHidden ? .on : .off
         autoPadItem?.state = Prefs.autoBalancePadding ? .on : .off
         restoreItem?.isEnabled = QuickAccess.shared.canRestore
+        let current = Prefs.afterCaptureAction.rawValue
+        for i in afterCaptureItems { i.state = (i.representedObject as? String) == current ? .on : .off }
         refreshMenuShortcuts()
     }
 
     // MARK: Actions
+
+    @objc private func setAfterCaptureAction(_ sender: NSMenuItem) {
+        guard let raw = sender.representedObject as? String, let a = AfterCaptureAction(rawValue: raw) else { return }
+        Prefs.afterCaptureAction = a
+    }
 
     @objc private func runShortcut(_ sender: NSMenuItem) {
         guard let raw = sender.representedObject as? String, let a = ShortcutAction(rawValue: raw) else { return }

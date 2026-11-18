@@ -4,311 +4,207 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OpenShot for macOS</title>
-<meta name="description" content="OpenShot is a free menu-bar screenshot and screen recording tool for macOS. Captures come out padded, named, redacted and filed.">
+<meta name="description" content="OpenShot is a free screenshot and screen recording app for the macOS menu bar.">
 <meta name="color-scheme" content="light dark">
+<link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="OpenShot for macOS">
+<meta property="og:description" content="A free screenshot and screen recording app for the macOS menu bar.">
+<meta property="og:image" content="icon-512.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- Icon sprite -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="i-cross" viewBox="0 0 24 24"><path d="M12 2v8M12 14v8M2 12h8M14 12h8" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></symbol>
-    <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></g></symbol>
-    <symbol id="i-save" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></g></symbol>
-    <symbol id="i-pen" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M13.5 6.5l4 4"/></g></symbol>
-    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 3h6l-1 6 4 4H6l4-4zM12 13v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
-    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
     <symbol id="i-select" viewBox="0 0 24 24"><path d="M6 3l12 9-5.5 1.2L15 19l-2.5 1.2-2.6-5.7L6 18z" fill="currentColor"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 19L19 5M10 5h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-rect" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
-    <symbol id="i-oval" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="8.5" ry="6.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
     <symbol id="i-hl" viewBox="0 0 24 24"><path d="M4 20h16M7 16l2-6 7-7 3 3-7 7-6 2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
     <symbol id="i-text" viewBox="0 0 24 24"><path d="M5 6V4h14v2M12 4v16M9 20h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
     <symbol id="i-num" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.5 9l2-1.2V16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-    <symbol id="i-blur" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="7" cy="7" r="1.6"/><circle cx="12" cy="7" r="1.6"/><circle cx="17" cy="7" r="1.6"/><circle cx="7" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="17" cy="12" r="1.6"/><circle cx="7" cy="17" r="1.6"/><circle cx="12" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></g></symbol>
     <symbol id="i-crop" viewBox="0 0 24 24"><path d="M7 2v15h15M2 7h15v15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></symbol>
-    <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-aperture" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3l3.2 7.5M21 12l-8 1M16.5 19.8L11 13.5M7.5 19.8l3-7.3M3 12h8M7.5 4.2l5 6.3"/></g></symbol>
-    <symbol id="i-status" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V5.5A2.5 2.5 0 0 1 5.5 3H8M16 3h2.5A2.5 2.5 0 0 1 21 5.5V8M21 16v2.5a2.5 2.5 0 0 1-2.5 2.5H16M8 21H5.5A2.5 2.5 0 0 1 3 18.5V16"/><path d="M7.5 9.5h2l1-1.5h3l1 1.5h2v6h-9z"/><circle cx="12" cy="12.6" r="1.7"/></g></symbol>
+    <!-- Same drawing as the app's menu-bar glyph (Sources/OpenShot/Extras/ApertureGlyph.swift) -->
+    <symbol id="i-status" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="12" r="9" stroke-width="2"/><path stroke-width="1.6" d="M14.81 10.38L6 5.29M12 8.76L3.19 13.85M9.19 10.38L9.19 20.55M9.19 13.62L18 18.71M12 15.24L20.81 10.15M14.81 13.62L14.81 3.45"/></g></symbol>
     <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3 9a13 13 0 0 1 18 0M6 12.5a8.5 8.5 0 0 1 12 0M9 16a4 4 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="19" r="1.4" fill="currentColor"/></symbol>
     <symbol id="i-batt" viewBox="0 0 24 24"><rect x="2" y="7" width="18" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="4" y="9" width="12" height="6" rx="1" fill="currentColor"/><path d="M22 10.5v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
-    <symbol id="f-pad" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="2" stroke-dasharray="3 2.5"/><rect x="8" y="8" width="8" height="8" rx="1"/></g></symbol>
-    <symbol id="f-scroll" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M9 7h6M9 11h6M9 15h4"/></g></symbol>
-    <symbol id="f-detect" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 8V4h4M17 4h4v4M21 16v4h-4M7 20H3v-4"/><rect x="8" y="9" width="8" height="6" rx="1"/></g></symbol>
-    <symbol id="f-redact" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7h7M14 7h7M3 12h4M3 17h10"/></g><rect x="9" y="10" width="12" height="4" rx="1" fill="currentColor"/></symbol>
-    <symbol id="f-name" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M7 14h10"/></g></symbol>
-    <symbol id="f-rec" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4.5" fill="currentColor"/></symbol>
   </defs>
 </svg>
 
 <div class="wrap">
   <header class="nav">
-    <img src="icon.svg" alt="">
-    <a class="name" href="index.html">OpenShot</a>
+    <a class="name" href="index.html"><img src="icon.svg" alt="">OpenShot</a>
     <nav>
-      <a href="#how">How it works</a>
       <a href="docs.html">Manual</a>
-      <a class="btn small" href="#get">Download</a>
+      <a href="#install">Install</a>
     </nav>
   </header>
 
-  <!-- Hero -->
-  <div class="hero">
-    <img class="appicon" src="icon.svg" alt="OpenShot app icon: a camera aperture">
-    <h1>Screenshots, <em>finished</em> when you take them.</h1>
-    <p class="lead">A menu-bar app for macOS. One shortcut, one drag, and the shot is padded, named and ready to share.</p>
-    <a class="btn" href="downloads/OpenShot-1.0.0.dmg"><svg><use href="#i-dl"/></svg>Download for Mac</a>
-    <span class="meta">Free · macOS 15 or later · Apple silicon and Intel · 1.8&nbsp;MB</span>
-  </div>
-
-  <!-- Hero scene: selecting an area with auto-padding, Quick Access card in the corner -->
-  <div class="desk scene" role="img" aria-label="A Mac desktop: an area of a document window is being selected, with a dashed outline showing the even margin auto-padding will add. A Quick Access card with Copy and Save buttons sits in the bottom-right corner.">
-    <div class="menubar">
-      <b></b><b>Notes</b><span class="hide-s">File</span><span class="hide-s">Edit</span><span class="hide-s">View</span>
-      <span class="tray"><span class="on"><svg><use href="#i-status"/></svg></span><svg class="hide-s"><use href="#i-wifi"/></svg><svg><use href="#i-batt"/></svg><span>9:41</span></span>
-    </div>
-    <div class="win doc">
-      <div class="bar"><i></i><i></i><i></i><span>Q3 report</span></div>
-      <div class="body">
-        <div class="target" style="grid-column:1/-1;position:relative">
-<div class="chart">
-          <svg viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 95 C60 80 90 88 140 60 S230 40 270 52 S350 20 400 18 V120 H0Z" fill="var(--red)" opacity=".18"/><path d="M0 95 C60 80 90 88 140 60 S230 40 270 52 S350 20 400 18" fill="none" stroke="var(--red)" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>
-        </div>
-          <div class="sel">
-      <div class="pad"></div>
-      <div class="tag">1240 × 680 · <em>pad 24</em></div>
-      <svg class="cross" style="color:#fff"><use href="#i-cross"/></svg>
-    </div>
-        </div>
-        <div class="card"><div class="ln" style="width:60%"></div><div class="ln"></div><div class="ln" style="width:80%;margin:0"></div></div>
-        <div class="card"><div class="ln" style="width:45%"></div><div class="ln"></div><div class="ln" style="width:70%;margin:0"></div></div>
-        <div class="hide-s" style="grid-column:1/-1"><div class="ln" style="width:92%"></div><div class="ln" style="width:84%"></div><div class="ln" style="width:60%"></div></div>
-      </div>
-    </div>
-    <div class="qa">
-      <div class="shot thumb"><div class="mini"><svg viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 95 C60 80 90 88 140 60 S230 40 270 52 S350 20 400 18 V120 H0Z" fill="var(--red)" opacity=".18"/><path d="M0 95 C60 80 90 88 140 60 S230 40 270 52 S350 20 400 18" fill="none" stroke="var(--red)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div></div>
+  <div class="intro">
+    <img class="appicon" src="icon.svg" alt="OpenShot app icon: a camera aperture" width="88" height="88">
+    <div>
+      <h1>OpenShot</h1>
+      <p class="lead">A screenshot and screen recording app for the macOS menu bar. It adds an even margin while you select, names the file after the window you captured, and can black out email addresses and API keys before you paste the image anywhere.</p>
+      <p class="dl">
+        <a class="btn" href="downloads/OpenShot-1.0.0.dmg">Download 1.0.0</a>
+        <span class="meta">2.4&nbsp;MB · macOS 15 or later · Apple silicon and Intel · free</span>
+      </p>
     </div>
   </div>
 
-  <!-- How it works -->
-  <section id="how" class="center">
-    <p class="kicker">How it works</p>
-    <h2>Four steps, about two seconds.</h2>
-    <ol class="steps4">
-      <li>
-        <div class="tile"><div class="keys3"><kbd>⌥</kbd><kbd>⇧</kbd><kbd>0</kbd></div></div>
-        <h3>Press the shortcut</h3>
-        <p>The crosshair opens in your favourite mode.</p>
-      </li>
-      <li>
-        <div class="tile"><div class="mini-sel"><svg><use href="#i-cross"/></svg></div></div>
-        <h3>Drag an area</h3>
-        <p>The dashed line is the even margin you'll get.</p>
-      </li>
-      <li>
-        <div class="tile">
-          <div class="qa">
-            <div class="shot"><div class="mini"><div class="ln" style="width:55%"></div><div class="ln"></div><div class="ln" style="width:75%"></div></div></div>
-            <div class="veil"><span class="pill">Copy</span><span class="pill">Save</span></div>
-          </div>
-        </div>
-        <h3>A card appears</h3>
-        <p>Drag it into any app, or hover for actions.</p>
-      </li>
-      <li>
-        <div class="tile">
-          <div class="acts">
-            <div class="act"><svg><use href="#i-copy"/></svg>Copy<kbd>⇧⌘C</kbd></div>
-            <div class="act"><svg><use href="#i-save"/></svg>Save<kbd>⌘S</kbd></div>
-            <div class="act"><svg><use href="#i-pen"/></svg>Annotate<kbd>2×</kbd></div>
-          </div>
-        </div>
-        <h3>Copy, save or annotate</h3>
-        <p>Or let it happen on its own. You choose.</p>
-      </li>
-    </ol>
-  </section>
-
-  <!-- Features -->
-  <section>
-    <div class="center">
-      <p class="kicker">What it does</p>
-      <h2>Small things you'd otherwise fix by hand.</h2>
-    </div>
-    <ul class="features">
-      <li><svg><use href="#f-pad"/></svg><h3>Auto-padding</h3><p>Equal margins on all four sides, shown while you drag.</p></li>
-      <li><svg><use href="#f-detect"/></svg><h3>Detect</h3><p>Point at a button, card or window and it outlines it for you.</p></li>
-      <li><svg><use href="#f-scroll"/></svg><h3>Scrolling capture</h3><p>A whole page in one image, with sticky headers kept once.</p></li>
-      <li><svg><use href="#f-redact"/></svg><h3>Redaction</h3><p>Emails, keys and card numbers covered with one key, on device.</p></li>
-      <li><svg><use href="#f-name"/></svg><h3>Useful file names</h3><p>App and window title in the name, filed by day, month or app.</p></li>
-      <li><svg><use href="#f-rec"/></svg><h3>Video and GIF</h3><p>Record an area or window with clicks, keys and webcam, then trim.</p></li>
-    </ul>
-  </section>
-
-  <!-- Editor -->
-  <section>
-    <div class="show">
-      <div class="copy">
-        <p class="kicker">Editor</p>
-        <h2>Mark it up, then share it.</h2>
-        <p>Arrows, shapes, text, numbered steps, highlighter, blur and crop. Add a backdrop with padding, rounded corners and a shadow.</p>
-        <ul class="keys">
-          <li><span><kbd>A</kbd> <kbd>R</kbd> <kbd>T</kbd></span><span>Arrow, rectangle, text</span></li>
-          <li><span><kbd>⇧⌘R</kbd></span><span>Redact sensitive text</span></li>
-          <li><span><kbd>⇧⌘B</kbd></span><span>Balance the padding</span></li>
-        </ul>
+  <figure class="fig">
+    <div class="desk scene" role="img" aria-label="A Mac desktop: an area of a document window is being selected, with a dashed outline showing the margin auto-padding will add. A Quick Access card sits in the bottom-right corner.">
+      <div class="menubar">
+        <b></b><b>Notes</b><span class="hide-s">File</span><span class="hide-s">Edit</span><span class="hide-s">View</span>
+        <span class="tray"><span class="on"><svg><use href="#i-status"/></svg></span><svg class="hide-s"><use href="#i-wifi"/></svg><svg><use href="#i-batt"/></svg><span>9:41</span></span>
       </div>
-      <div class="editor" role="img" aria-label="The OpenShot editor: a toolbar with drawing tools, colour swatches and Redact, Balance and Background buttons, and a screenshot on a gradient backdrop with an arrow, a numbered step and a redacted email address.">
-        <div class="win" style="box-shadow:var(--shadow)">
-          <div class="bar"><i></i><i></i><i></i><span>Notes – Q3 report.png</span></div>
-          <div class="tb">
-            <span class="t"><svg><use href="#i-select"/></svg></span>
-            <span class="t on"><svg><use href="#i-arrow"/></svg></span>
-            <span class="t"><svg><use href="#i-rect"/></svg></span>
-            <span class="t"><svg><use href="#i-hl"/></svg></span>
-            <span class="t"><svg><use href="#i-text"/></svg></span>
-            <span class="t"><svg><use href="#i-num"/></svg></span>
-            <span class="t"><svg><use href="#i-crop"/></svg></span>
-            <span class="sep"></span>
-            <span class="sw on" style="background:#ff3b30"></span><span class="sw" style="background:#ff9500"></span><span class="sw hide-s" style="background:#34c759"></span><span class="sw" style="background:#007aff"></span>
-            <span class="sep hide-s"></span>
-            <span class="lbl hide-s">Redact</span><span class="lbl hide-m">Balance</span>
-            <span class="grow"></span>
-            <span class="lbl">Copy</span><span class="lbl pri">Save</span>
-          </div>
-          <div class="canvas">
-            <div class="shot">
-              <div class="row"><div class="ln" style="max-width:45%;height:10px;background:var(--ink);opacity:.75"></div></div>
-              <div class="row"><div class="ln"></div></div>
-              <div class="row"><span>Contact</span><span class="redact"></span><div class="ln"></div></div>
-              <div class="row"><div class="ln" style="max-width:70%"></div></div>
-              <span class="btnmock">Publish</span>
-              <svg style="position:absolute;left:30%;top:24%;width:36%;overflow:visible" viewBox="0 0 100 50" aria-hidden="true">
-                <path d="M96 4 C80 30 50 44 8 44" fill="none" stroke="#ff3b30" stroke-width="3.2" stroke-linecap="round"/>
-                <path d="M16 36 L4 44 L16 52" fill="none" stroke="#ff3b30" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-              <span style="position:absolute;right:30%;top:8%;width:22px;height:22px;border-radius:50%;background:#ff3b30;color:#fff;font:700 12px var(--sans);display:grid;place-items:center">1</span>
-              <span style="position:absolute;left:5%;bottom:10%;width:30%;height:24%;border:2px solid #ff3b30;border-radius:6px"></span>
+      <div class="win doc">
+        <div class="bar"><i></i><i></i><i></i><span>Q3 report</span></div>
+        <div class="body">
+          <div class="target" style="grid-column:1/-1;position:relative">
+            <div class="chart">
+              <svg viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 95 C60 80 90 88 140 60 S230 40 270 52 S350 20 400 18 V120 H0Z" fill="var(--red)" opacity=".18"/><path d="M0 95 C60 80 90 88 140 60 S230 40 270 52 S350 20 400 18" fill="none" stroke="var(--red)" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>
+            </div>
+            <div class="sel">
+              <div class="pad"></div>
+              <div class="tag">1240 × 680 · <em>pad 24</em></div>
+              <svg class="cross" style="color:#fff"><use href="#i-cross"/></svg>
             </div>
           </div>
+          <div class="card"><div class="ln" style="width:60%"></div><div class="ln"></div><div class="ln" style="width:80%;margin:0"></div></div>
+          <div class="card"><div class="ln" style="width:45%"></div><div class="ln"></div><div class="ln" style="width:70%;margin:0"></div></div>
+          <div class="hide-s" style="grid-column:1/-1"><div class="ln" style="width:92%"></div><div class="ln" style="width:84%"></div><div class="ln" style="width:60%"></div></div>
+        </div>
+      </div>
+      <div class="qa">
+        <div class="shot thumb"><div class="mini"><svg viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 95 C60 80 90 88 140 60 S230 40 270 52 S350 20 400 18 V120 H0Z" fill="var(--red)" opacity=".18"/><path d="M0 95 C60 80 90 88 140 60 S230 40 270 52 S350 20 400 18" fill="none" stroke="var(--red)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div></div>
+      </div>
+    </div>
+    <figcaption>Selecting a chart with <kbd>⌥⇧1</kbd>. The dashed red line is the margin that will be added, the same on all four sides. The previous shot waits in the corner: drag it into a message, or hover it to copy or save.</figcaption>
+  </figure>
+
+  <div class="text">
+    <h2>What it does differently</h2>
+    <p>The built-in screenshot tool is fine for taking the picture. OpenShot is for what usually comes after: opening the image again to crop it, rename it or hide something in it.</p>
+    <dl class="list">
+      <dt>Padding</dt>
+      <dd>Captures get an even margin, so a button or dialog isn't jammed against the edge of the image. You see the margin while you drag. Turn it off in the menu if you don't want it.</dd>
+      <dt>Detect</dt>
+      <dd>Hover over a word, a button, a panel or a window and it gets outlined. Scroll to step up or down in size, then click instead of dragging.</dd>
+      <dt>File names</dt>
+      <dd><code>Safari – Pull requests 2026-11-18 at 14.02.07.png</code> instead of <code>Screenshot 2026-11-18 at 14.02.07.png</code>. Files can be sorted into folders by day, month or app.</dd>
+      <dt>Redaction</dt>
+      <dd>In the editor, <kbd>⇧⌘R</kbd> finds email addresses, phone and card numbers, IBANs and API keys with on-device text recognition and covers them.</dd>
+      <dt>Long pages</dt>
+      <dd>Scrolling capture stitches a page together while you scroll, and keeps a sticky header once instead of repeating it.</dd>
+      <dt>Recording</dt>
+      <dd>Video or GIF of an area or window, with clicks, keystrokes and a webcam bubble if you want them, and a trimmer for cutting the ends.</dd>
+    </dl>
+  </div>
+
+  <figure class="fig">
+    <div class="editor" role="img" aria-label="The OpenShot editor: a toolbar with drawing tools and colours, and a screenshot on a coloured backdrop with an arrow, a numbered step and a redacted email address.">
+      <div class="win">
+        <div class="bar"><i></i><i></i><i></i><span>Notes – Q3 report.png</span></div>
+        <div class="tb">
+          <span class="t"><svg><use href="#i-select"/></svg></span>
+          <span class="t on"><svg><use href="#i-arrow"/></svg></span>
+          <span class="t"><svg><use href="#i-rect"/></svg></span>
+          <span class="t"><svg><use href="#i-hl"/></svg></span>
+          <span class="t"><svg><use href="#i-text"/></svg></span>
+          <span class="t"><svg><use href="#i-num"/></svg></span>
+          <span class="t"><svg><use href="#i-crop"/></svg></span>
+          <span class="sep"></span>
+          <span class="sw on" style="background:#ff3b30"></span><span class="sw" style="background:#ff9500"></span><span class="sw hide-s" style="background:#34c759"></span><span class="sw" style="background:#007aff"></span>
+          <span class="sep hide-s"></span>
+          <span class="lbl hide-s">Redact</span><span class="lbl hide-m">Balance</span>
+          <span class="grow"></span>
+          <span class="lbl">Copy</span><span class="lbl pri">Save</span>
+        </div>
+        <div class="canvas">
+          <div class="shot">
+            <div class="row"><div class="ln" style="max-width:45%;height:10px;background:#2a2927;opacity:.75"></div></div>
+            <div class="row"><div class="ln"></div></div>
+            <div class="row"><span>Contact</span><span class="redact"></span><div class="ln"></div></div>
+            <div class="row"><div class="ln" style="max-width:70%"></div></div>
+            <span class="btnmock">Publish</span>
+            <svg style="position:absolute;left:30%;top:24%;width:36%;overflow:visible" viewBox="0 0 100 50" aria-hidden="true">
+              <path d="M96 4 C80 30 50 44 8 44" fill="none" stroke="#ff3b30" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M16 36 L4 44 L16 52" fill="none" stroke="#ff3b30" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span style="position:absolute;right:30%;top:8%;width:22px;height:22px;border-radius:50%;background:#ff3b30;color:#fff;font:700 12px var(--sans);display:grid;place-items:center">1</span>
+            <span style="position:absolute;left:5%;bottom:10%;width:30%;height:24%;border:2px solid #ff3b30;border-radius:6px"></span>
+          </div>
         </div>
       </div>
     </div>
-  </section>
+    <figcaption>Double-click the preview to open the editor: arrows, boxes, text, numbered steps, highlighter, blur and crop. <em>Background</em> puts the shot on a colour with rounded corners and a shadow.</figcaption>
+  </figure>
 
-  <!-- Scrolling -->
-  <section>
-    <div class="show flip">
-      <div class="copy">
-        <p class="kicker">Scrolling capture</p>
-        <h2>Long pages, no seams.</h2>
-        <p>Select the part that scrolls and scroll, or turn on Auto. OpenShot joins what it sees row by row and keeps fixed headers once.</p>
-        <ul class="keys">
-          <li><span><kbd>⌥⇧4</kbd></span><span>Start a scrolling capture</span></li>
-          <li><span>Too fast?</span><span>The bar turns orange. Scroll back a little.</span></li>
-        </ul>
-      </div>
-      <figure class="desk scroll-fig" style="margin:0;padding:6% 5%" role="img" aria-label="Three overlapping views of a page with a fixed header are joined into one tall image with the header once.">
-        <svg viewBox="0 0 520 330" aria-hidden="true">
-          <g stroke-width="1">
-            <g transform="translate(0 30)">
-              <rect class="f-frame" x="0" y="0" width="96" height="130" rx="6"/><rect class="f-head" x="0" y="0" width="96" height="18" rx="6"/>
-              <rect class="f-img" x="10" y="28" width="76" height="34" rx="3"/>
-              <rect class="f-ln" x="10" y="72" width="70" height="5" rx="2.5"/><rect class="f-ln" x="10" y="84" width="54" height="5" rx="2.5"/><rect class="f-ln" x="10" y="96" width="64" height="5" rx="2.5"/><rect class="f-ln" x="10" y="108" width="40" height="5" rx="2.5"/>
-            </g>
-            <g transform="translate(110 30)">
-              <rect class="f-frame" x="0" y="0" width="96" height="130" rx="6"/><rect class="f-head" x="0" y="0" width="96" height="18" rx="6"/>
-              <rect class="f-ln" x="10" y="30" width="64" height="5" rx="2.5"/><rect class="f-ln" x="10" y="42" width="40" height="5" rx="2.5"/>
-              <rect class="f-img" x="10" y="56" width="76" height="30" rx="3"/>
-              <rect class="f-ln" x="10" y="96" width="72" height="5" rx="2.5"/><rect class="f-ln" x="10" y="108" width="50" height="5" rx="2.5"/>
-            </g>
-            <g transform="translate(220 30)">
-              <rect class="f-frame" x="0" y="0" width="96" height="130" rx="6"/><rect class="f-head" x="0" y="0" width="96" height="18" rx="6"/>
-              <rect class="f-ln" x="10" y="30" width="72" height="5" rx="2.5"/><rect class="f-ln" x="10" y="42" width="50" height="5" rx="2.5"/>
-              <rect class="f-ln" x="10" y="58" width="66" height="5" rx="2.5"/><rect class="f-ln" x="10" y="70" width="58" height="5" rx="2.5"/>
-              <rect class="f-img" x="10" y="84" width="76" height="34" rx="3"/>
-            </g>
-            <text class="f-txt" x="0" y="186">WHILE YOU SCROLL</text>
-            <rect class="f-redfill" x="0" y="196" width="316" height="3" rx="1.5" opacity=".25"/>
-            <rect class="f-redfill" x="0" y="196" width="220" height="3" rx="1.5"/>
-            <path class="f-arrow" d="M338 95 h34 m-7 -6 l7 6 l-7 6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            <g transform="translate(394 0)">
-              <rect class="f-frame" x="0" y="0" width="120" height="312" rx="7"/><rect class="f-head" x="0" y="0" width="120" height="20" rx="7"/>
-              <rect class="f-img" x="12" y="32" width="96" height="42" rx="3"/>
-              <rect class="f-ln" x="12" y="86" width="88" height="5" rx="2.5"/><rect class="f-ln" x="12" y="98" width="68" height="5" rx="2.5"/><rect class="f-ln" x="12" y="110" width="80" height="5" rx="2.5"/><rect class="f-ln" x="12" y="122" width="50" height="5" rx="2.5"/>
-              <rect class="f-img" x="12" y="138" width="96" height="38" rx="3"/>
-              <rect class="f-ln" x="12" y="188" width="90" height="5" rx="2.5"/><rect class="f-ln" x="12" y="200" width="62" height="5" rx="2.5"/><rect class="f-ln" x="12" y="216" width="82" height="5" rx="2.5"/><rect class="f-ln" x="12" y="228" width="72" height="5" rx="2.5"/>
-              <rect class="f-img" x="12" y="244" width="96" height="42" rx="3"/>
-              <rect class="f-red" x="-4" y="-4" width="128" height="28" rx="9" stroke-width="1.5" stroke-dasharray="4 3"/>
-            </g>
-            <text class="f-txt" x="394" y="328">ONE IMAGE</text>
-          </g>
-        </svg>
-      </figure>
-    </div>
-  </section>
+  <div class="text">
+    <h2>Shortcuts</h2>
+    <p>The defaults. Each one can be changed or cleared in Settings.</p>
+    <table class="keys">
+      <tbody>
+        <tr><td><kbd>⌥⇧0</kbd></td><td>All-in-One: every mode from one crosshair</td></tr>
+        <tr><td><kbd>⌥⇧1</kbd></td><td>Area</td></tr>
+        <tr><td><kbd>⌥⇧2</kbd></td><td>Window</td></tr>
+        <tr><td><kbd>⌥⇧3</kbd></td><td>Whole screen</td></tr>
+        <tr><td><kbd>⌥⇧4</kbd></td><td>Scrolling capture</td></tr>
+        <tr><td><kbd>⌥⇧5</kbd></td><td>Start or stop a recording</td></tr>
+        <tr><td><kbd>⌥⇧6</kbd></td><td>Copy the text in an area</td></tr>
+      </tbody>
+    </table>
+  </div>
 
-  <!-- Menu bar -->
-  <section>
-    <div class="show">
-      <div class="copy">
-        <p class="kicker">Menu bar</p>
-        <h2>Everything is one click away.</h2>
-        <p>No Dock icon, no window. Every capture mode, recording, history and settings live in the menu bar. Pick what happens after each shot under <em>After Capture</em>: save, copy, or both.</p>
-      </div>
-      <div class="desk menu-scene" role="img" aria-label="The OpenShot menu-bar menu, listing All-in-One, the capture modes with their shortcuts, recording, history, After Capture with Save to folder, Copy to clipboard and Save and copy, Auto-Padding and Settings.">
-        <div class="menubar"><b></b><b>Finder</b><span class="tray"><span class="on"><svg><use href="#i-status"/></svg></span><svg><use href="#i-batt"/></svg><span>9:41</span></span></div>
-        <div class="menu">
-          <div><span>All-in-One</span><span>⌥⇧0</span></div>
-          <hr>
-          <div><span>Capture Area</span><span>⌥⇧1</span></div>
-          <div><span>Capture Window</span><span>⌥⇧2</span></div>
-          <div><span>Capture Screen</span><span>⌥⇧3</span></div>
-          <div><span>Scrolling Capture</span><span>⌥⇧4</span></div>
-          <div><span>Capture Text</span><span>⌥⇧6</span></div>
-          <div><span>Self-Timer</span><span>›</span></div>
-          <hr>
-          <div><span>Record Screen</span><span>⌥⇧5</span></div>
-          <div><span>Record GIF</span><span></span></div>
-          <hr>
-          <div><span>Capture History…</span><span></span></div>
-          <div class="hi"><span>After Capture</span><span>›</span>
+  <figure class="fig narrow">
+    <div class="desk menu-scene" role="img" aria-label="The OpenShot menu in the menu bar, listing All-in-One, the capture modes with their shortcuts, recording, history, After Capture with Save to folder, Copy to clipboard and Save and copy, Auto-Padding and Settings.">
+      <div class="menubar"><b></b><b>Finder</b><span class="tray"><span class="on"><svg><use href="#i-status"/></svg></span><svg><use href="#i-batt"/></svg><span>9:41</span></span></div>
+      <div class="menu">
+        <div><span>All-in-One</span><span>⌥⇧0</span></div>
+        <hr>
+        <div><span>Capture Area</span><span>⌥⇧1</span></div>
+        <div><span>Capture Window</span><span>⌥⇧2</span></div>
+        <div><span>Capture Screen</span><span>⌥⇧3</span></div>
+        <div><span>Scrolling Capture</span><span>⌥⇧4</span></div>
+        <div><span>Capture Text</span><span>⌥⇧6</span></div>
+        <div><span>Self-Timer</span><span>›</span></div>
+        <hr>
+        <div><span>Record Screen</span><span>⌥⇧5</span></div>
+        <div><span>Record GIF</span><span></span></div>
+        <hr>
+        <div><span>Capture History…</span><span></span></div>
+        <div class="hi"><span>After Capture</span><span>›</span>
           <div class="submenu">
-              <div><span>Save to folder</span><span></span></div>
-              <div><span>Copy to clipboard</span><span></span></div>
-              <div><span>✓ Save and copy</span><span></span></div>
-            </div>
+            <div><span>Save to folder</span><span></span></div>
+            <div><span>Copy to clipboard</span><span></span></div>
+            <div><span>✓ Save and copy</span><span></span></div>
           </div>
-          <div><span>✓ Auto-Padding</span><span></span></div>
-          <hr>
-          <div><span>Settings…</span><span>⌘,</span></div>
         </div>
+        <div><span>✓ Auto-Padding</span><span></span></div>
+        <hr>
+        <div><span>Settings…</span><span>⌘,</span></div>
       </div>
     </div>
-  </section>
+    <figcaption>No Dock icon, no main window: it all lives in this menu. <em>After Capture</em> sets whether a shot is saved, copied, or both.</figcaption>
+  </figure>
 
-  <!-- Download -->
-  <section id="get" class="get">
-    <img src="icon.svg" alt="" width="72" height="72" style="display:block;margin:0 auto 1.4rem">
-    <h2>Get OpenShot</h2>
-    <p class="sub" style="margin:0 auto 2rem">No account, no subscription, no network access. Everything stays on your Mac.</p>
-    <a class="btn" href="downloads/OpenShot-1.0.0.dmg"><svg><use href="#i-dl"/></svg>Download OpenShot 1.0.0</a>
-    <span class="meta">Universal · macOS 15 Sequoia or later · <a href="downloads/OpenShot-1.0.0.dmg.sha256">SHA-256</a></span>
+  <div class="text" id="install">
+    <h2>Install</h2>
     <ol>
-      <li><b>Drag to Applications.</b> Open the disk image and drop OpenShot on the folder.</li>
-      <li><b>Open it once.</b> If macOS can't verify the developer, use <em>Open Anyway</em> in Privacy &amp; Security.</li>
-      <li><b>Allow screen recording,</b> reopen, and press <kbd>⌥⇧0</kbd>.</li>
+      <li>Download <a href="downloads/OpenShot-1.0.0.dmg">OpenShot-1.0.0.dmg</a> (<a href="downloads/OpenShot-1.0.0.dmg.sha256">SHA-256</a>), open it and drag OpenShot to Applications.</li>
+      <li>Open it. This version isn't notarized by Apple yet, so macOS blocks it the first time: go to System Settings › Privacy &amp; Security and click <em>Open Anyway</em>.</li>
+      <li>Allow Screen Recording when asked, then quit and reopen OpenShot. The aperture icon appears in the menu bar.</li>
     </ol>
-    <p class="note">Every setting and shortcut is in the <a href="docs.html">manual</a>.</p>
-  </section>
+    <p>OpenShot makes no network connections and has no account. The <a href="docs.html">manual</a> covers every setting.</p>
+  </div>
 
   <footer>
     <span>OpenShot 1.0.0</span>
     <a href="docs.html">Manual</a>
-    <a href="#get">Download</a>
-    <span class="right">No scripts, trackers or web fonts on this page.</span>
+    <a href="downloads/OpenShot-1.0.0.dmg">Download</a>
   </footer>
 </div>
 </body>
