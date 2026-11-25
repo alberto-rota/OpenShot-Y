@@ -3,11 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OpenShot</title>
+<title>OpenShot for Mac</title>
 <meta name="description" content="OpenShot is a free screenshot and screen recording app for the macOS menu bar. Even margins, smart file names and redaction, done while you capture.">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f4f2ed" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="icon" href="/openshot/favicon.ico?v=2" sizes="32x32">
 <link rel="icon" href="/openshot/icon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/openshot/apple-touch-icon.png?v=2">
@@ -17,7 +19,7 @@
 <meta property="og:url" content="https://www.albertorota.dev/openshot">
 <link rel="canonical" href="https://www.albertorota.dev/openshot">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/openshot/style.css?v=3">
+<link rel="stylesheet" href="/openshot/style.css?v=4">
 </head>
 <body class="home">
 
@@ -40,7 +42,7 @@
 </svg>
 
 <header class="topbar">
-  <div class="wrap wide topbar-in">
+  <div class="topbar-in">
     <a class="name" href="/openshot/"><img src="/openshot/icon.svg" alt="" width="26" height="26">OpenShot</a>
     <nav aria-label="Main">
       <a href="#features">Features</a>
@@ -53,26 +55,30 @@
 
 <main>
   <section class="hero">
+    <div class="stars" aria-hidden="true"></div>
     <div class="wrap">
-      <img class="appicon" src="/openshot/icon.svg" alt="" width="76" height="76">
-      <h1>Screenshots that are ready to share.</h1>
-      <p class="lead">OpenShot lives in your Mac's menu bar. It adds an even margin while you select, names the file after what you captured, and blacks out emails and API keys before you paste.</p>
-      <div class="cta">
+      <p class="chip reveal"><span class="dot"></span>Version 1.0.0 · free for macOS</p>
+      <h1 class="reveal"><span class="visually-hidden">OpenShot</span><span class="decode" aria-hidden="true" data-text="OPENSHOT">OPENSHOT</span></h1>
+      <p class="tagline reveal">Screenshots that are ready to share.</p>
+      <p class="lead reveal">A menu-bar app that adds an even margin while you select, names the file after what you captured, and blacks out emails and API keys before you paste.</p>
+      <div class="cta reveal">
         <a class="btn" href="/openshot/downloads/OpenShot-1.0.0.dmg"><svg aria-hidden="true"><use href="#i-down"/></svg>Download for Mac</a>
         <a class="btn ghost" href="#features">See how it works</a>
       </div>
-      <p class="meta">Version 1.0.0 · 2.4&nbsp;MB · macOS 15 or later · Apple silicon and Intel</p>
-      <ul class="chips" aria-label="At a glance">
-        <li>Free</li><li>No account</li><li>Nothing leaves your Mac</li>
-      </ul>
+      <p class="keypill reveal"><kbd>⌥</kbd><kbd>⇧</kbd><kbd>1</kbd><span>capture an area</span></p>
+      <p class="meta reveal">2.4&nbsp;MB · macOS 15 or later · Apple silicon and Intel · no account · nothing leaves your Mac</p>
     </div>
-    <figure class="wrap wide hero-clip">
-      <video class="clip" src="/openshot/media/capture.mp4" poster="/openshot/media/capture.jpg" autoplay muted loop playsinline preload="metadata" width="1280" height="800" aria-label="Selecting a card on a dashboard. An even margin appears around the selection while dragging, and the finished screenshot slides into the corner of the screen."></video>
+    <figure class="wrap wide hero-clip reveal">
+      <div class="viewfinder">
+        <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+        <video class="clip" src="/openshot/media/capture.mp4" poster="/openshot/media/capture.jpg" autoplay muted loop playsinline preload="metadata" width="1280" height="800" aria-label="Selecting a card on a dashboard. An even margin appears around the selection while dragging, and the finished screenshot slides into the corner of the screen."></video>
+        <span class="dims" aria-hidden="true">1280 × 800 · 16 pt margin (auto)</span>
+      </div>
       <figcaption>Area capture with <kbd>⌥⇧1</kbd>: the margin you see while dragging is the one you get. The shot then waits in the corner, ready to drag into a message.</figcaption>
     </figure>
   </section>
 
-  <section class="intro-line">
+  <section class="intro-line reveal">
     <div class="wrap">
       <p>The built-in screenshot tool takes the picture. OpenShot handles what comes next: cropping it again, renaming it, hiding something in it.</p>
     </div>
@@ -81,13 +87,13 @@
   <div id="features">
     <section class="feature">
       <div class="wrap wide feature-in">
-        <div class="copy">
-          <p class="eyebrow">Detect · <kbd>⌥⇧9</kbd></p>
+        <div class="copy reveal">
+          <p class="chip"><span class="dot"></span>Detect · <kbd>⌥⇧9</kbd></p>
           <h2>Point at it instead of dragging.</h2>
           <p>Move the pointer and OpenShot outlines what's underneath: a paragraph, a button, a card, a window. Scroll to step up to the next size, click to capture.</p>
           <p class="note">No more pixel-hunting for the edge of a dialog.</p>
         </div>
-        <figure class="media">
+        <figure class="media reveal">
           <video class="clip" src="/openshot/media/detect.mp4" poster="/openshot/media/detect.jpg" muted loop playsinline preload="none" width="1280" height="800" aria-label="Detect mode: pointing at an email address outlines its paragraph, scrolling grows the outline to the section and then the whole card, and a click captures it."></video>
         </figure>
       </div>
@@ -95,13 +101,13 @@
 
     <section class="feature flip">
       <div class="wrap wide feature-in">
-        <div class="copy">
-          <p class="eyebrow">Editor</p>
+        <div class="copy reveal">
+          <p class="chip"><span class="dot"></span>Editor</p>
           <h2>Clean it up before anyone sees it.</h2>
           <p><strong>Redact</strong> (<kbd>⇧⌘R</kbd>) finds email addresses, phone and card numbers, IBANs and API keys with on-device text recognition and covers them. Add arrows, boxes, text or numbered steps.</p>
           <p><strong>Background</strong> puts the shot on a gradient, a colour or your wallpaper, with rounded corners and a shadow.</p>
         </div>
-        <figure class="media">
+        <figure class="media reveal">
           <video class="clip" src="/openshot/media/editor.mp4" poster="/openshot/media/editor.jpg" muted loop playsinline preload="none" width="1280" height="586" aria-label="The OpenShot editor: Redact covers an email address, a phone number and an API key, the screenshot gets a gradient background, and an arrow is drawn."></video>
         </figure>
       </div>
@@ -109,12 +115,12 @@
 
     <section class="feature">
       <div class="wrap wide feature-in">
-        <div class="copy">
-          <p class="eyebrow">Scrolling capture · <kbd>⌥⇧4</kbd></p>
+        <div class="copy reveal">
+          <p class="chip"><span class="dot"></span>Scrolling capture · <kbd>⌥⇧4</kbd></p>
           <h2>A whole page in one image.</h2>
           <p>Select the part that scrolls and scroll. OpenShot stitches the page together as you go, shows it growing on the side, and keeps a sticky header once instead of on every screen.</p>
         </div>
-        <figure class="media">
+        <figure class="media reveal">
           <video class="clip" src="/openshot/media/scrolling.mp4" poster="/openshot/media/scrolling.jpg" muted loop playsinline preload="none" width="1280" height="690" aria-label="Scrolling capture: a long table is scrolled while a preview strip grows into one tall screenshot."></video>
         </figure>
       </div>
@@ -123,8 +129,8 @@
 
   <section class="more">
     <div class="wrap wide">
-      <h2>Also in the menu</h2>
-      <ul class="grid">
+      <h2 class="reveal">Also in the menu</h2>
+      <ul class="grid reveal">
         <li><svg aria-hidden="true"><use href="#i-rec"/></svg><h3>Screen recording</h3><p>MP4 or GIF of an area or window, with clicks, keystrokes and a webcam bubble. Trim the ends afterwards.</p></li>
         <li><svg aria-hidden="true"><use href="#i-file"/></svg><h3>Useful file names</h3><p><code>Safari – Pull requests 2026-11-18.png</code>, sorted into folders by day, month or app if you like.</p></li>
         <li><svg aria-hidden="true"><use href="#i-text"/></svg><h3>Copy any text</h3><p>Select an area and the text in it goes to the clipboard, even from images and videos.</p></li>
@@ -139,7 +145,7 @@
 
   <section class="menu-sec">
     <div class="wrap wide menu-in">
-      <div class="copy">
+      <div class="copy reveal">
         <h2>Lives in the menu bar. Stays out of the way.</h2>
         <p>No Dock icon and no main window. Everything is one click on the aperture icon, or one shortcut away.</p>
         <table class="keys">
@@ -156,7 +162,7 @@
         </table>
         <p class="note">Every shortcut can be changed in Settings.</p>
       </div>
-      <figure class="media">
+      <figure class="media reveal">
         <div class="desk menu-scene" role="img" aria-label="The OpenShot menu in the menu bar, listing All-in-One, the capture modes with their shortcuts, recording, history, After Capture with Save to folder, Copy to clipboard and Save and copy, Auto-Padding and Settings.">
           <div class="menubar"><b></b><b>Finder</b><span class="tray"><span class="on"><svg><use href="#i-status"/></svg></span><svg><use href="#i-batt"/></svg><span>9:41</span></span></div>
           <div class="menu">
@@ -191,8 +197,8 @@
 
   <section class="install" id="install">
     <div class="wrap">
-      <h2>Install in a minute</h2>
-      <ol class="steps">
+      <h2 class="reveal">Install in a minute</h2>
+      <ol class="steps reveal">
         <li>
           <h3>Download and drag to Applications</h3>
           <p><a href="/openshot/downloads/OpenShot-1.0.0.dmg">OpenShot-1.0.0.dmg</a>, 2.4&nbsp;MB (<a href="/openshot/downloads/OpenShot-1.0.0.dmg.sha256">SHA-256</a>). Open it and drag OpenShot onto the Applications folder.</p>
@@ -203,7 +209,7 @@
           <p class="note">No such button, or macOS says the app is damaged? Run this once in Terminal, then open OpenShot again:</p>
           <div class="cmd">
             <code id="xattr">xattr -dr com.apple.quarantine /Applications/OpenShot.app</code>
-            <button type="button" class="copy" data-copy="xattr" aria-label="Copy command"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button>
+            <button type="button" class="copy reveal" data-copy="xattr" aria-label="Copy command"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button>
           </div>
         </li>
         <li>
@@ -217,7 +223,7 @@
 
   <section class="faq">
     <div class="wrap">
-      <h2>Questions</h2>
+      <h2 class="reveal">Questions</h2>
       <details>
         <summary>Is it really free?</summary>
         <p>Yes. No trial, no account, no subscription.</p>
@@ -264,6 +270,32 @@
       }
     }, { threshold: 0.1 });
     for (const v of clips) io.observe(v);
+  }
+
+  // Title "decodes" from random glyphs, like a frame coming into focus.
+  const title = document.querySelector('.decode');
+  if (title && !reduce) {
+    const target = title.dataset.text, glyphs = '█▓▒░<>/\\|_=+*#%&$@01';
+    const start = performance.now(), dur = 1100;
+    title.classList.add('busy');
+    const tick = now => {
+      const p = Math.min(1, (now - start) / dur);
+      title.textContent = [...target].map((ch, i) =>
+        i < Math.floor(p * target.length + 0.001) ? ch : glyphs[Math.floor(Math.random() * glyphs.length)]
+      ).join('');
+      if (p < 1) requestAnimationFrame(tick); else { title.textContent = target; title.classList.remove('busy'); }
+    };
+    requestAnimationFrame(tick);
+  }
+
+  // Sections fade up as they scroll into view.
+  const reveals = document.querySelectorAll('.reveal');
+  if (!reduce && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('js-reveal');
+    const ro = new IntersectionObserver(entries => {
+      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); }
+    }, { rootMargin: '0px 0px -8% 0px' });
+    for (const el of reveals) ro.observe(el);
   }
 
   // Copy buttons
