@@ -68,13 +68,13 @@ of repeating it on every screen.
 
 ## Install
 
-1. Download [OpenShot-1.0.0.dmg](https://albertorota.dev/openshot/download), open it and drag
+1. Download [OpenShot-Y-1.0.0.dmg](https://albertorota.dev/openshot/download), open it and drag
    OpenShot-Y into Applications.
 2. Open it. This version isn't notarized by Apple yet, so the first time macOS will refuse. Go to
    **System Settings › Privacy & Security** and click **Open Anyway**. If that button isn't there, or
    macOS says the app is damaged, run this once in Terminal and open it again:
    ```bash
-   xattr -dr com.apple.quarantine /Applications/OpenShot.app
+   xattr -dr com.apple.quarantine /Applications/OpenShot-Y.app
    ```
 3. Allow **Screen Recording** when asked, then quit and reopen OpenShot-Y.
 
@@ -121,7 +121,7 @@ and showing keystrokes.
 
 ```bash
 ./build.sh
-open build/OpenShot.app
+open build/OpenShot-Y.app
 ```
 
 You need macOS 15 and Xcode 16 or the Command Line Tools. Releasing, signing, the website and the

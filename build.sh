@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds OpenShot.app into ./build for local use.
+# Builds OpenShot-Y.app into ./build for local use.
 #   ./build.sh                 release build for this Mac, signed with a local identity
 #   CONFIG=debug ./build.sh
 #   SIGN_ID="Developer ID Application: Name (TEAMID)" ./build.sh
@@ -20,7 +20,8 @@ fi
 swift build -c "$CONFIG" ${ARCH_FLAGS:-}
 BIN_DIR="$(swift build -c "$CONFIG" ${ARCH_FLAGS:-} --show-bin-path)"
 
-APP="build/OpenShot.app"
+APP="build/OpenShot-Y.app"
+rm -rf build/OpenShot.app   # pre-rename bundle name
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN_DIR/OpenShot" "$APP/Contents/MacOS/OpenShot"

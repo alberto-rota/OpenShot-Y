@@ -230,13 +230,13 @@ enum Cleanup {
         guard !list.isEmpty else {
             let a = NSAlert()
             a.messageText = "Nothing to clean up"
-            a.informativeText = "No OpenShot captures older than \(days) days in \(Prefs.saveDirectory.path)."
+            a.informativeText = "No OpenShot-Y captures older than \(days) days in \(Prefs.saveDirectory.path)."
             a.runModal()
             return
         }
         let a = NSAlert()
         a.messageText = "Move \(list.count) capture\(list.count == 1 ? "" : "s") older than \(days) days to the Trash?"
-        a.informativeText = "Only files OpenShot created in your save folder are included. You can restore them from the Trash."
+        a.informativeText = "Only files OpenShot-Y created in your save folder are included. You can restore them from the Trash."
         a.addButton(withTitle: "Move to Trash")
         a.addButton(withTitle: "Cancel")
         guard a.runModal() == .alertFirstButtonReturn else { return }
@@ -260,7 +260,7 @@ enum DesktopTidy {
         guard let desktop = fm.urls(for: .desktopDirectory, in: .userDomainMask).first,
               let items = try? fm.contentsOfDirectory(at: desktop, includingPropertiesForKeys: nil, options: [.skipsHiddenFiles])
         else { return [] }
-        var prefixes = ["Screenshot ", "Screen Shot ", "Screen Recording ", "OpenShot ", "FrameGrab "]
+        var prefixes = ["Screenshot ", "Screen Shot ", "Screen Recording ", "OpenShot ", "OpenShot-Y ", "FrameGrab "]
         if let custom = UserDefaults(suiteName: "com.apple.screencapture")?.string(forKey: "name"), !custom.isEmpty {
             prefixes.append(custom + " ")
         }

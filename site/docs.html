@@ -51,9 +51,9 @@
     <section id="install">
       <h2><span class="hnum">01</span>Install</h2>
       <ol class="steps">
-        <li>Open <code>OpenShot-1.0.0.dmg</code> and drag OpenShot-Y onto Applications.</li>
+        <li>Open <code>OpenShot-Y-1.0.0.dmg</code> and drag OpenShot-Y onto Applications.</li>
         <li>Open it from Applications. An aperture icon appears in the menu bar. OpenShot-Y has no Dock icon and no main window.</li>
-        <li>If macOS says it can't verify the developer, click <em>Done</em>, go to System Settings › Privacy &amp; Security, scroll to <em>Security</em> and click <em>Open Anyway</em>, then confirm. You only do this once. (1.0.0 is signed but not yet notarized by Apple.) If there's no <em>Open Anyway</em> button, or macOS says OpenShot-Y is damaged, run <code>xattr -dr com.apple.quarantine /Applications/OpenShot.app</code> in Terminal and open it again. This only removes the "downloaded from the internet" flag from OpenShot-Y.</li>
+        <li>If macOS says it can't verify the developer, click <em>Done</em>, go to System Settings › Privacy &amp; Security, scroll to <em>Security</em> and click <em>Open Anyway</em>, then confirm. You only do this once. (1.0.0 is signed but not yet notarized by Apple.) If there's no <em>Open Anyway</em> button, or macOS says OpenShot-Y is damaged, run <code>xattr -dr com.apple.quarantine /Applications/OpenShot-Y.app</code> in Terminal and open it again. This only removes the "downloaded from the internet" flag from OpenShot-Y.</li>
         <li>To have it start when you log in: Settings › General › <em>Launch at login</em>.</li>
       </ol>
       <p>Requires macOS 15 Sequoia or later. The same download runs on Apple silicon and Intel Macs.</p>
@@ -254,7 +254,7 @@
       <h2><span class="hnum">14</span>Building from source</h2>
       <p>You need macOS 15 and Xcode 16 or the Xcode Command Line Tools. From the source folder:</p>
 <pre>./build.sh
-open build/OpenShot.app</pre>
+open build/OpenShot-Y.app</pre>
       <p>That builds and signs a copy for your own Mac. A build signed with your own certificate keeps its Screen Recording permission between rebuilds; an unsigned one asks again each time.</p>
     </section>
     </div>
@@ -263,7 +263,7 @@ open build/OpenShot.app</pre>
   <footer>
     <span>OpenShot-Y 1.0.0</span>
     <a href="/openshot/">Overview</a>
-    <a href="/openshot/downloads/OpenShot-1.0.0.dmg">Download</a>
+    <a href="/openshot/downloads/OpenShot-Y-1.0.0.dmg">Download</a>
   </footer>
 </div>
 </body>

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds a universal (Apple silicon + Intel) OpenShot.app, signs it, packs a DMG and, when
+# Builds a universal (Apple silicon + Intel) OpenShot-Y.app, signs it, packs a DMG and, when
 # configured, notarizes and staples it.
 #
 #   SIGN_ID="Developer ID Application: Your Name (TEAMID)" \
@@ -16,7 +16,7 @@ cd "$(dirname "$0")"
 VERSION="$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' Resources/Info.plist)"
 ARCH_FLAGS="--arch arm64 --arch x86_64" ./build.sh
 
-APP="build/OpenShot.app"
+APP="build/OpenShot-Y.app"
 if [[ -n "${SIGN_ID:-}" && "$SIGN_ID" == Developer\ ID* ]]; then
   # Re-sign with a secure timestamp, required for notarization.
   codesign --force --options runtime --timestamp --entitlements Resources/OpenShot.entitlements --sign "$SIGN_ID" "$APP"
@@ -25,7 +25,7 @@ codesign --verify --strict --verbose=2 "$APP"
 lipo -info "$APP/Contents/MacOS/OpenShot"
 
 mkdir -p dist
-DMG="dist/OpenShot-$VERSION.dmg"
+DMG="dist/OpenShot-Y-$VERSION.dmg"
 STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT
 cp -R "$APP" "$STAGE/"
@@ -39,7 +39,7 @@ tiffutil -cathidpicheck "$STAGE/.background/bg1.png" "$STAGE/.background/bg2.png
 rm "$STAGE/.background/"bg?.png
 
 # Writable image first, so Finder can store the window layout in its .DS_Store.
-VOLNAME="OpenShot $VERSION"
+VOLNAME="OpenShot-Y $VERSION"
 RW="$STAGE.rw.dmg"
 trap 'rm -rf "$STAGE" "$RW"' EXIT
 rm -f "$DMG"
@@ -62,7 +62,7 @@ tell application "Finder"
     set icon size of opts to 128
     set text size of opts to 13
     set background picture of opts to file ".background:background.tiff"
-    set position of item "OpenShot.app" of container window to {170, 190}
+    set position of item "OpenShot-Y.app" of container window to {170, 190}
     set position of item "Applications" of container window to {470, 190}
     update without registering applications
     delay 1
@@ -91,5 +91,5 @@ fi
 
 mkdir -p site/downloads
 cp "$DMG" site/downloads/
-(cd dist && shasum -a 256 "OpenShot-$VERSION.dmg") | tee "site/downloads/OpenShot-$VERSION.dmg.sha256"
+(cd dist && shasum -a 256 "OpenShot-Y-$VERSION.dmg") | tee "site/downloads/OpenShot-Y-$VERSION.dmg.sha256"
 echo "Release ready: $DMG"

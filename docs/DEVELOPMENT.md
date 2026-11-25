@@ -8,12 +8,12 @@ third-party dependencies and makes no network connections.
 You need macOS 15 and either Xcode 16+ or the Xcode Command Line Tools (Swift 6).
 
 ```bash
-./build.sh                  # build/OpenShot.app for this Mac
+./build.sh                  # build/OpenShot-Y.app for this Mac
 ./scripts/make-icon.sh      # regenerate Resources/AppIcon.icns from Resources/Icon/AppIcon.svg
-./release.sh                # universal app + dist/OpenShot-<version>.dmg (copied to site/downloads)
+./release.sh                # universal app + dist/OpenShot-Y-<version>.dmg (copied to site/downloads)
 ```
 
-Install your build with `cp -R build/OpenShot.app /Applications/`. Launch at login works best from
+Install your build with `cp -R build/OpenShot-Y.app /Applications/`. Launch at login works best from
 /Applications.
 
 Building with only the Command Line Tools (no Xcode) needs `@State` written out by hand; see the

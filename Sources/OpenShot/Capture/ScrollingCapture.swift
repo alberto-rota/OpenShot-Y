@@ -155,7 +155,7 @@ final class ScrollingCaptureSession: ObservableObject {
         if autoScroll { stopAutoScroll(); return }
         let opts = ["AXTrustedCheckOptionPrompt": true] as CFDictionary
         guard AXIsProcessTrustedWithOptions(opts) else {
-            Toast.show("Allow OpenShot in Accessibility settings to auto-scroll", symbol: "hand.raised")
+            Toast.show("Allow OpenShot-Y in Accessibility settings to auto-scroll", symbol: "hand.raised")
             return
         }
         autoScroll = true

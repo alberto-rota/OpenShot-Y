@@ -19,10 +19,12 @@
     }
   ],
   "redirects": [
-    { "source": "/openshot/download", "destination": "/openshot/downloads/OpenShot-1.0.0.dmg", "permanent": false },
-    { "source": "/openshot/downloads/latest", "destination": "/openshot/downloads/OpenShot-1.0.0.dmg", "permanent": false },
-    { "source": "/download", "destination": "/openshot/downloads/OpenShot-1.0.0.dmg", "permanent": false },
-    { "source": "/downloads/latest", "destination": "/openshot/downloads/OpenShot-1.0.0.dmg", "permanent": false }
+    { "source": "/openshot/downloads/OpenShot-1.0.0.dmg", "destination": "/openshot/downloads/OpenShot-Y-1.0.0.dmg", "permanent": true },
+    { "source": "/downloads/OpenShot-1.0.0.dmg", "destination": "/openshot/downloads/OpenShot-Y-1.0.0.dmg", "permanent": true },
+    { "source": "/openshot/download", "destination": "/openshot/downloads/OpenShot-Y-1.0.0.dmg", "permanent": false },
+    { "source": "/openshot/downloads/latest", "destination": "/openshot/downloads/OpenShot-Y-1.0.0.dmg", "permanent": false },
+    { "source": "/download", "destination": "/openshot/downloads/OpenShot-Y-1.0.0.dmg", "permanent": false },
+    { "source": "/downloads/latest", "destination": "/openshot/downloads/OpenShot-Y-1.0.0.dmg", "permanent": false }
   ],
   "rewrites": [
     { "source": "/openshot", "destination": "/index.html" },

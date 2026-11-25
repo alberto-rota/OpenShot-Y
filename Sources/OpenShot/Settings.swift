@@ -303,7 +303,7 @@ enum SettingsWindowController {
     static func show() {
         if window == nil {
             let w = NSWindow(contentViewController: NSHostingController(rootView: SettingsView()))
-            w.title = "OpenShot Settings"
+            w.title = "OpenShot-Y Settings"
             w.styleMask = [.titled, .closable]
             w.isReleasedWhenClosed = false
             w.center()
@@ -490,7 +490,7 @@ struct FilesPane: View {
             } header: {
                 Text("Cleanup")
             } footer: {
-                Text("Cleanup only touches files OpenShot saved in your save folder, and moves them to the Trash so you can restore them. Tidy Desktop moves macOS and OpenShot screenshots from the Desktop into Pictures › Screenshots, a folder per month.")
+                Text("Cleanup only touches files OpenShot-Y saved in your save folder, and moves them to the Trash so you can restore them. Tidy Desktop moves macOS and OpenShot-Y screenshots from the Desktop into Pictures › Screenshots, a folder per month.")
                     .font(.caption).foregroundStyle(.secondary)
             }
         }

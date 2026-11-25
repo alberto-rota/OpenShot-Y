@@ -3,9 +3,9 @@
 <plist version="1.0">
 <dict>
     <key>CFBundleName</key>
-    <string>OpenShot</string>
+    <string>OpenShot-Y</string>
     <key>CFBundleDisplayName</key>
-    <string>OpenShot</string>
+    <string>OpenShot-Y</string>
     <key>CFBundleIdentifier</key>
     <string>app.openshot.OpenShot</string>
     <key>CFBundleExecutable</key>
@@ -31,10 +31,10 @@
     <key>NSHumanReadableCopyright</key>
     <string>© 2026 OpenShot</string>
     <key>NSMicrophoneUsageDescription</key>
-    <string>OpenShot records your microphone during screen recordings when you turn it on.</string>
+    <string>OpenShot-Y records your microphone during screen recordings when you turn it on.</string>
     <key>NSCameraUsageDescription</key>
-    <string>OpenShot shows your camera as a bubble in screen recordings when you turn it on.</string>
+    <string>OpenShot-Y shows your camera as a bubble in screen recordings when you turn it on.</string>
     <key>NSScreenCaptureUsageDescription</key>
-    <string>OpenShot needs screen access to take screenshots and recordings.</string>
+    <string>OpenShot-Y needs screen access to take screenshots and recordings.</string>
 </dict>
 </plist>

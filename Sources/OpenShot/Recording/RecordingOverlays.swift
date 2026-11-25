@@ -55,7 +55,7 @@ final class KeystrokeOverlay {
     func start(region: CGRect) {
         let opts = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true] as CFDictionary
         if !AXIsProcessTrustedWithOptions(opts) {
-            Toast.show("Allow OpenShot in Accessibility settings to show keystrokes", symbol: "keyboard", duration: 3)
+            Toast.show("Allow OpenShot-Y in Accessibility settings to show keystrokes", symbol: "keyboard", duration: 3)
         }
         let h: CGFloat = 90
         let p = makeOverlayPanel(frame: CGRect(x: region.minX, y: region.minY + 20, width: region.width, height: h))
@@ -115,7 +115,7 @@ final class WebcamOverlay {
             granted = await AVCaptureDevice.requestAccess(for: .video)
         }
         guard granted else {
-            Toast.show("Camera access is off for OpenShot", symbol: "video.slash", duration: 3)
+            Toast.show("Camera access is off for OpenShot-Y", symbol: "video.slash", duration: 3)
             return
         }
         guard let device = AVCaptureDevice.default(for: .video),

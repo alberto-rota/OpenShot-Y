@@ -39,7 +39,7 @@ enum ApertureGlyph {
             return true
         }
         img.isTemplate = true
-        img.accessibilityDescription = "OpenShot"
+        img.accessibilityDescription = "OpenShot-Y"
         return img
     }
 }

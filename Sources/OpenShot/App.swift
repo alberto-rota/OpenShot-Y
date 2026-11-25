@@ -137,9 +137,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         hideIconsItem = hide
         menu.addItem(hide)
         menu.addItem(.separator())
-        menu.addItem(item("About OpenShot", #selector(about)))
+        menu.addItem(item("About OpenShot-Y", #selector(about)))
         menu.addItem(item("Settings…", #selector(openSettings), key: ","))
-        menu.addItem(item("Quit OpenShot", #selector(quit), key: "q"))
+        menu.addItem(item("Quit OpenShot-Y", #selector(quit), key: "q"))
         menu.delegate = self
         menu.autoenablesItems = false
         statusItem.menu = menu
@@ -248,7 +248,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let main = NSMenu()
         let appItem = NSMenuItem()
         let appMenu = NSMenu()
-        appMenu.addItem(withTitle: "Quit OpenShot", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        appMenu.addItem(withTitle: "Quit OpenShot-Y", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         appItem.submenu = appMenu
         main.addItem(appItem)
 
