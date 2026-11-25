@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OpenShot for Mac · Manual</title>
-<meta name="description" content="The OpenShot manual: installation, permissions, capture modes, shortcuts, auto-padding, scrolling capture, recording, editing, redaction and file handling.">
+<title>OpenShot-Y for Mac · Manual</title>
+<meta name="description" content="The OpenShot-Y manual: installation, permissions, capture modes, shortcuts, auto-padding, scrolling capture, recording, editing, redaction and file handling.">
 <link rel="icon" href="/openshot/favicon.ico?v=2" sizes="32x32">
 <link rel="icon" href="/openshot/icon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/openshot/apple-touch-icon.png?v=2">
@@ -19,7 +19,7 @@
 <body>
 <div class="wrap">
   <header class="nav">
-    <a class="name" href="/openshot/"><img src="/openshot/icon.svg" alt="">OpenShot</a>
+    <a class="name" href="/openshot/"><img src="/openshot/icon.svg" alt="">OpenShot-Y</a>
     <nav>
       <a href="/openshot/docs.html" aria-current="page">Manual</a>
       <a href="/openshot/#install">Install</a>
@@ -46,14 +46,14 @@
 
     <div>
     <h1>Manual</h1>
-    <p class="lead">Everything OpenShot does and where to change it. Settings are in the menu bar icon › <em>Settings…</em> (<kbd>⌘,</kbd>).</p>
+    <p class="lead">Everything OpenShot-Y does and where to change it. Settings are in the menu bar icon › <em>Settings…</em> (<kbd>⌘,</kbd>).</p>
 
     <section id="install">
       <h2><span class="hnum">01</span>Install</h2>
       <ol class="steps">
-        <li>Open <code>OpenShot-1.0.0.dmg</code> and drag OpenShot onto Applications.</li>
-        <li>Open it from Applications. An aperture icon appears in the menu bar. OpenShot has no Dock icon and no main window.</li>
-        <li>If macOS says it can't verify the developer, click <em>Done</em>, go to System Settings › Privacy &amp; Security, scroll to <em>Security</em> and click <em>Open Anyway</em>, then confirm. You only do this once. (1.0.0 is signed but not yet notarized by Apple.) If there's no <em>Open Anyway</em> button, or macOS says OpenShot is damaged, run <code>xattr -dr com.apple.quarantine /Applications/OpenShot.app</code> in Terminal and open it again. This only removes the "downloaded from the internet" flag from OpenShot.</li>
+        <li>Open <code>OpenShot-1.0.0.dmg</code> and drag OpenShot-Y onto Applications.</li>
+        <li>Open it from Applications. An aperture icon appears in the menu bar. OpenShot-Y has no Dock icon and no main window.</li>
+        <li>If macOS says it can't verify the developer, click <em>Done</em>, go to System Settings › Privacy &amp; Security, scroll to <em>Security</em> and click <em>Open Anyway</em>, then confirm. You only do this once. (1.0.0 is signed but not yet notarized by Apple.) If there's no <em>Open Anyway</em> button, or macOS says OpenShot-Y is damaged, run <code>xattr -dr com.apple.quarantine /Applications/OpenShot.app</code> in Terminal and open it again. This only removes the "downloaded from the internet" flag from OpenShot-Y.</li>
         <li>To have it start when you log in: Settings › General › <em>Launch at login</em>.</li>
       </ol>
       <p>Requires macOS 15 Sequoia or later. The same download runs on Apple silicon and Intel Macs.</p>
@@ -64,12 +64,12 @@
       <p>macOS asks for each permission the first time a feature needs it. You can review them in System Settings › Privacy &amp; Security.</p>
       <table>
         <tr><th>Permission</th><th>Needed for</th></tr>
-        <tr><td>Screen &amp; System Audio Recording</td><td>Every screenshot and recording. After allowing it, quit and reopen OpenShot.</td></tr>
+        <tr><td>Screen &amp; System Audio Recording</td><td>Every screenshot and recording. After allowing it, quit and reopen OpenShot-Y.</td></tr>
         <tr><td>Accessibility</td><td>Auto-scroll in scrolling captures, and showing keystrokes in recordings.</td></tr>
         <tr><td>Camera</td><td>The webcam bubble in recordings.</td></tr>
         <tr><td>Microphone</td><td>Recording your voice.</td></tr>
       </table>
-      <p class="note">OpenShot makes no network connections. Text recognition for redaction and copying text runs on device with Apple's Vision framework.</p>
+      <p class="note">OpenShot-Y makes no network connections. Text recognition for redaction and copying text runs on device with Apple's Vision framework.</p>
     </section>
 
     <section id="modes">
@@ -77,7 +77,7 @@
       <table>
         <tr><th>Mode</th><th>How it works</th></tr>
         <tr><td>Area</td><td>Drag a rectangle. Hold <kbd>⇧</kbd> for a square. Press <kbd>Space</kbd> to click a window instead, or <kbd>F</kbd> for the whole display.</td></tr>
-        <tr><td>Detect</td><td>Hover and OpenShot suggests what to capture: word, line, paragraph, button or card, section, panel, window, display. Scroll (or <kbd>↑</kbd> <kbd>↓</kbd>) to go bigger or smaller, click to capture, or drag for a custom area. The size you scroll to is kept as you move the pointer. With Accessibility allowed, real interface elements (buttons, text fields, lists) are suggested too.</td></tr>
+        <tr><td>Detect</td><td>Hover and OpenShot-Y suggests what to capture: word, line, paragraph, button or card, section, panel, window, display. Scroll (or <kbd>↑</kbd> <kbd>↓</kbd>) to go bigger or smaller, click to capture, or drag for a custom area. The size you scroll to is kept as you move the pointer. With Accessibility allowed, real interface elements (buttons, text fields, lists) are suggested too.</td></tr>
         <tr><td>Window</td><td>Hover to highlight a window and click it. Captured on its own, even when partly covered. Settings › General › <em>Include window shadow</em>.</td></tr>
         <tr><td>Screen</td><td>The display under the pointer.</td></tr>
         <tr><td>Previous area</td><td>The same rectangle as last time, with no selecting.</td></tr>
@@ -117,7 +117,7 @@
           <text x="10" y="216">AS DRAGGED</text><text x="370" y="216">AS SAVED</text></g>
         </svg>
       </figure>
-      <p>While you drag, OpenShot draws the finished frame in your accent color and the label shows the final pixel size and margin. <strong>Scroll while dragging</strong>, or press <kbd>↑</kbd> <kbd>↓</kbd> (<kbd>⇧</kbd> for bigger steps), to make the margin larger or smaller; the capture uses exactly what you see. If the background under your selection isn't a single color, the label says so and the capture is saved as you dragged it.</p>
+      <p>While you drag, OpenShot-Y draws the finished frame in your accent color and the label shows the final pixel size and margin. <strong>Scroll while dragging</strong>, or press <kbd>↑</kbd> <kbd>↓</kbd> (<kbd>⇧</kbd> for bigger steps), to make the margin larger or smaller; the capture uses exactly what you see. If the background under your selection isn't a single color, the label says so and the capture is saved as you dragged it.</p>
       <table>
         <tr><th>Where</th><th>How</th></tr>
         <tr><td>While selecting</td><td><kbd>B</kbd>, or the Auto-pad button on the All-in-One bar</td></tr>
@@ -134,7 +134,7 @@
         <li>Scroll at a normal pace, down, up, or both. Content above the starting point is added under any sticky header. The counter shows the height so far, and the strip next to the region shows the page.</li>
         <li>Click <em>Done</em>. The result goes through the usual after-capture steps.</li>
       </ol>
-      <p>Turn on <em>Auto</em> to let OpenShot scroll. It stops by itself when nothing new appears for a second and a half.</p>
+      <p>Turn on <em>Auto</em> to let OpenShot-Y scroll. It stops by itself when nothing new appears for a second and a half.</p>
       <p>If the bar turns orange (<em>Too fast</em>), the last two frames didn't overlap. Scroll back up a little and stitching continues. Fixed headers and footers are recognised and appear once.</p>
       <p class="note">Content that animates by itself (videos, carousels) can confuse the matching. Pause it first. Very long captures stop at 30,000 pixels.</p>
     </section>
@@ -178,7 +178,7 @@
 
     <section id="redact">
       <h2><span class="hnum">09</span>Redaction</h2>
-      <p>OpenShot reads the text in the image and covers matches. Choose what to look for in Settings › Privacy: email addresses, phone numbers, card numbers and IBANs (both checked against their checksums, so random digits aren't covered), IP addresses, labelled secrets such as <code>password=</code>, and API keys and tokens (known prefixes, JWTs, long random strings).</p>
+      <p>OpenShot-Y reads the text in the image and covers matches. Choose what to look for in Settings › Privacy: email addresses, phone numbers, card numbers and IBANs (both checked against their checksums, so random digits aren't covered), IP addresses, labelled secrets such as <code>password=</code>, and API keys and tokens (known prefixes, JWTs, long random strings).</p>
       <p>In the editor each cover is a separate shape you can move or delete. With <em>Redact automatically</em> on, matches are covered permanently before the image is copied or saved. Black boxes are the default because short blurred or pixelated text can sometimes be reconstructed.</p>
     </section>
 
@@ -187,7 +187,7 @@
       <h3>Names</h3>
       <p>Settings › Files sets the pattern. Tokens: <code>{app}</code>, <code>{window}</code>, <code>{type}</code>, <code>{date}</code>, <code>{time}</code>. Empty tokens are dropped along with the separator next to them. Default: <code>{app} – {window} {date} at {time}</code>.</p>
       <h3>Folders and cleanup</h3>
-      <p>Save into one folder, or a folder per day, month or app. <em>Move old captures to Trash</em> runs every few hours and only touches files OpenShot saved (they carry a private file tag). <em>Tidy Desktop Screenshots…</em> moves macOS and OpenShot screenshots from the Desktop into Pictures › Screenshots › year-month, after asking.</p>
+      <p>Save into one folder, or a folder per day, month or app. <em>Move old captures to Trash</em> runs every few hours and only touches files OpenShot-Y saved (they carry a private file tag). <em>Tidy Desktop Screenshots…</em> moves macOS and OpenShot-Y screenshots from the Desktop into Pictures › Screenshots › year-month, after asking.</p>
       <h3>Resolution</h3>
       <p>Settings › General › Saving:</p>
       <table>
@@ -239,15 +239,15 @@
     <section id="trouble">
       <h2><span class="hnum">13</span>Troubleshooting</h2>
       <h3>Captures fail or only show the wallpaper</h3>
-      <p>Screen Recording isn't granted, or macOS hasn't picked it up yet. Turn OpenShot on in System Settings › Privacy &amp; Security › Screen &amp; System Audio Recording, then quit and reopen it. If it's already on, remove it with the minus button and add it again.</p>
+      <p>Screen Recording isn't granted, or macOS hasn't picked it up yet. Turn OpenShot-Y on in System Settings › Privacy &amp; Security › Screen &amp; System Audio Recording, then quit and reopen it. If it's already on, remove it with the minus button and add it again.</p>
       <h3>A shortcut does nothing</h3>
       <p>Another app probably uses the same combination, and macOS gives it to whichever app asked first. Pick a different one in Settings › Shortcuts.</p>
       <h3>Scrolling capture keeps saying “Too fast”</h3>
       <p>Select only the scrolling part (no toolbars beside it), scroll more slowly, or use Auto.</p>
       <h3>Detect suggests the wrong thing</h3>
-      <p>Scroll to step to the next size, or drag your own area. Detect reads the frozen screen image; allowing OpenShot in Accessibility adds the app's real interface elements to the suggestions. Pages that move by themselves can't be matched.</p>
+      <p>Scroll to step to the next size, or drag your own area. Detect reads the frozen screen image; allowing OpenShot-Y in Accessibility adds the app's real interface elements to the suggestions. Pages that move by themselves can't be matched.</p>
       <h3>Coming from FrameGrab</h3>
-      <p>OpenShot is the new name. Settings and history are imported on first launch. macOS ties permissions to the app's identity, so grant Screen Recording (and Accessibility, Camera) again for OpenShot.</p>
+      <p>OpenShot-Y is the new name. Settings and history are imported on first launch. macOS ties permissions to the app's identity, so grant Screen Recording (and Accessibility, Camera) again for OpenShot-Y.</p>
     </section>
 
     <section id="build">
@@ -261,7 +261,7 @@ open build/OpenShot.app</pre>
   </div>
 
   <footer>
-    <span>OpenShot 1.0.0</span>
+    <span>OpenShot-Y 1.0.0</span>
     <a href="/openshot/">Overview</a>
     <a href="/openshot/downloads/OpenShot-1.0.0.dmg">Download</a>
   </footer>
