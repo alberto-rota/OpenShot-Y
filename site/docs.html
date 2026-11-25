@@ -173,7 +173,7 @@
 
     <section id="redact">
       <h2><span class="hnum">09</span>Redaction</h2>
-      <p>OpenShot reads the text in the image and covers matches. Choose what to look for in Settings › Privacy: email addresses, phone numbers, card numbers (Luhn-checked), IBANs (mod-97 checked), IP addresses, labelled secrets such as <code>password=</code>, and API keys and tokens (known prefixes, JWTs, long random strings).</p>
+      <p>OpenShot reads the text in the image and covers matches. Choose what to look for in Settings › Privacy: email addresses, phone numbers, card numbers and IBANs (both checked against their checksums, so random digits aren't covered), IP addresses, labelled secrets such as <code>password=</code>, and API keys and tokens (known prefixes, JWTs, long random strings).</p>
       <p>In the editor each cover is a separate shape you can move or delete. With <em>Redact automatically</em> on, matches are covered permanently before the image is copied or saved. Black boxes are the default because short blurred or pixelated text can sometimes be reconstructed.</p>
     </section>
 
@@ -236,7 +236,7 @@
       <h3>Captures fail or only show the wallpaper</h3>
       <p>Screen Recording isn't granted, or macOS hasn't picked it up yet. Turn OpenShot on in System Settings › Privacy &amp; Security › Screen &amp; System Audio Recording, then quit and reopen it. If it's already on, remove it with the minus button and add it again.</p>
       <h3>A shortcut does nothing</h3>
-      <p>Another app may own that combination. The log shows <code>failed to register hotkey</code>. Pick a different one in Settings › Shortcuts.</p>
+      <p>Another app probably uses the same combination, and macOS gives it to whichever app asked first. Pick a different one in Settings › Shortcuts.</p>
       <h3>Scrolling capture keeps saying “Too fast”</h3>
       <p>Select only the scrolling part (no toolbars beside it), scroll more slowly, or use Auto.</p>
       <h3>Detect suggests the wrong thing</h3>
@@ -247,12 +247,10 @@
 
     <section id="build">
       <h2><span class="hnum">14</span>Building from source</h2>
-      <p>Needs the Xcode Command Line Tools (Swift 6).</p>
-<pre>./build.sh                    # build/OpenShot.app for this Mac
-./scripts/make-icon.sh        # regenerate AppIcon.icns from the SVG
-SIGN_ID="Developer ID Application: Name (TEAMID)" \
-NOTARY_PROFILE=openshot-notary ./release.sh   # universal, notarized DMG</pre>
-      <p><code>release.sh</code> builds for Apple silicon and Intel, signs with the hardened runtime, packs <code>dist/OpenShot-&lt;version&gt;.dmg</code>, notarizes and staples it if a notary profile is set, and copies it into <code>site/downloads</code>.</p>
+      <p>You need macOS 15 and Xcode 16 or the Xcode Command Line Tools. From the source folder:</p>
+<pre>./build.sh
+open build/OpenShot.app</pre>
+      <p>That builds and signs a copy for your own Mac. A build signed with your own certificate keeps its Screen Recording permission between rebuilds; an unsigned one asks again each time.</p>
     </section>
     </div>
   </div>

@@ -272,3 +272,10 @@ pre code { background: none; padding: 0; }
 .qa .shot:not(.thumb) { padding: 12% 10%; }
 .qa .shot:not(.thumb) .mini { height: 100%; border-radius: 6px; background: var(--win); padding: 10%; }
 .qa .shot .ln { height: 5px; margin-bottom: 7px; }
+
+/* Screen recordings */
+.clip {
+  display: block; width: 100%; height: auto;
+  background: var(--desk); border: 1px solid var(--rule); border-radius: 10px;
+  box-shadow: var(--shadow);
+}
