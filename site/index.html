@@ -20,6 +20,7 @@
 <link rel="canonical" href="https://www.albertorota.dev/openshot">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/openshot/style.css?v=5">
+<link rel="stylesheet" href="/openshot/demo.css?v=2">
 </head>
 <body class="home">
 
@@ -63,18 +64,17 @@
       <p class="lead">A menu-bar app that adds an even margin while you select, names the file after what you captured, and blacks out emails and API keys before you paste.</p>
       <div class="cta">
         <a class="btn" href="/openshot/downloads/OpenShot-Y-1.0.0.dmg"><svg aria-hidden="true"><use href="#i-down"/></svg>Download for Mac</a>
-        <a class="btn ghost" href="#features">See how it works</a>
+        <a class="btn ghost" href="#try">Try the demo</a>
       </div>
-      <p class="keypill"><kbd>⌥</kbd><kbd>⇧</kbd><kbd>1</kbd><span>capture an area</span></p>
+      <p class="keypill"><kbd>⌥</kbd><kbd>⇧</kbd><kbd>1</kbd><span>capture an area</span><span class="kp-try">or press <kbd>1</kbd> to try it on this page</span></p>
       <p class="meta">2.7&nbsp;MB · macOS 15 or later · Apple silicon and Intel · no account · nothing leaves your Mac</p>
     </div>
-    <figure class="wrap wide hero-clip">
+    <figure class="wrap wide hero-clip demo" data-demo-figure id="try">
       <div class="viewfinder">
         <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
-        <video class="clip" src="/openshot/media/capture.mp4" poster="/openshot/media/capture.jpg" autoplay muted loop playsinline preload="metadata" width="1280" height="800" aria-label="Selecting a card on a dashboard. An even margin appears around the selection while dragging, and the finished screenshot slides into the corner of the screen."></video>
-        <span class="dims" aria-hidden="true">1280 × 800 · 16 pt margin (auto)</span>
+        <div class="stage" data-modes="area,window,ocr,detect" data-start="area" data-content="billing" role="application" aria-label="Interactive OpenShot-Y demo: a mock Mac screen. Use the buttons below or press 1, 2, 6 or 9."><img class="stage-fallback" src="/openshot/media/capture.jpg" alt="" width="1280" height="800"></div>
       </div>
-      <figcaption>Area capture with <kbd>⌥⇧1</kbd>: the margin you see while dragging is the one you get. The shot then waits in the corner, ready to drag into a message.</figcaption>
+      <div class="demo-bar"><p class="demo-hint" aria-live="polite"></p><div class="demo-modes" role="group" aria-label="Try it"></div></div>
     </figure>
   </section>
 
@@ -93,8 +93,12 @@
           <p>Move the pointer and OpenShot-Y outlines what's underneath: a paragraph, a button, a card, a window. Scroll to step up to the next size, click to capture.</p>
           <p class="note">No more pixel-hunting for the edge of a dialog.</p>
         </div>
-        <figure class="media reveal">
-          <video class="clip" src="/openshot/media/detect.mp4" poster="/openshot/media/detect.jpg" muted loop playsinline preload="none" width="1280" height="800" aria-label="Detect mode: pointing at an email address outlines its paragraph, scrolling grows the outline to the section and then the whole card, and a click captures it."></video>
+        <figure class="media demo-mini reveal" data-demo-figure>
+          <div class="viewfinder">
+            <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+            <div class="stage" data-modes="detect,area" data-start="detect" data-content="billing" role="application" aria-label="Interactive demo of Detect: point at something on a mock Mac screen, scroll to pick its size, click to capture."><img class="stage-fallback" src="/openshot/media/detect.jpg" alt="" width="1280" height="800"></div>
+          </div>
+          <div class="demo-bar"><p class="demo-hint" aria-live="polite"></p><div class="demo-modes" role="group" aria-label="Try it"></div></div>
         </figure>
       </div>
     </section>
@@ -107,8 +111,12 @@
           <p><strong>Redact</strong> (<kbd>⇧⌘R</kbd>) finds email addresses, phone and card numbers, IBANs and API keys with on-device text recognition and covers them. Add arrows, boxes, text or numbered steps.</p>
           <p><strong>Background</strong> puts the shot on a gradient, a colour or your wallpaper, with rounded corners and a shadow.</p>
         </div>
-        <figure class="media reveal">
-          <video class="clip" src="/openshot/media/editor.mp4" poster="/openshot/media/editor.jpg" muted loop playsinline preload="none" width="1280" height="586" aria-label="The OpenShot-Y editor: Redact covers an email address, a phone number and an API key, the screenshot gets a gradient background, and an arrow is drawn."></video>
+        <figure class="media demo-mini reveal" data-demo-figure>
+          <div class="viewfinder">
+            <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+            <div class="stage" data-modes="editor,area" data-start="editor" data-content="billing" role="application" aria-label="Interactive demo of the OpenShot-Y editor on a mock Mac screen: redact, background and drawing tools."><img class="stage-fallback" src="/openshot/media/editor.jpg" alt="" width="1280" height="800"></div>
+          </div>
+          <div class="demo-bar"><p class="demo-hint" aria-live="polite"></p><div class="demo-modes" role="group" aria-label="Try it"></div></div>
         </figure>
       </div>
     </section>
@@ -120,8 +128,12 @@
           <h2>A whole page in one image.</h2>
           <p>Select the part that scrolls and scroll. OpenShot-Y stitches the page together as you go, shows it growing on the side, and keeps a sticky header once instead of on every screen.</p>
         </div>
-        <figure class="media reveal">
-          <video class="clip" src="/openshot/media/scrolling.mp4" poster="/openshot/media/scrolling.jpg" muted loop playsinline preload="none" width="1280" height="690" aria-label="Scrolling capture: a long table is scrolled while a preview strip grows into one tall screenshot."></video>
+        <figure class="media demo-mini reveal" data-demo-figure>
+          <div class="viewfinder">
+            <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+            <div class="stage" data-modes="scrolling,area" data-start="scrolling" data-content="activity" role="application" aria-label="Interactive demo of scrolling capture: select a list on a mock Mac screen and scroll it."><img class="stage-fallback" src="/openshot/media/scrolling.jpg" alt="" width="1280" height="800"></div>
+          </div>
+          <div class="demo-bar"><p class="demo-hint" aria-live="polite"></p><div class="demo-modes" role="group" aria-label="Try it"></div></div>
         </figure>
       </div>
     </section>
@@ -256,6 +268,8 @@
 </footer>
 
 <script src="/openshot/title-morph.js?v=1" defer></script>
+<script src="/openshot/demo-editor.js?v=1" defer></script>
+<script src="/openshot/demo.js?v=2" defer></script>
 <script>
   // Clips play only while visible (saves battery); people who ask for reduced motion get the still
   // poster and normal video controls instead.
