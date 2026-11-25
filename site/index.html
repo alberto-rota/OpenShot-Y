@@ -4,8 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OpenShot</title>
-<meta name="description" content="OpenShot is a free screenshot and screen recording app for the macOS menu bar.">
+<meta name="description" content="OpenShot is a free screenshot and screen recording app for the macOS menu bar. Even margins, smart file names and redaction, done while you capture.">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f4f2ed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/openshot/favicon.ico?v=2" sizes="32x32">
 <link rel="icon" href="/openshot/icon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/openshot/apple-touch-icon.png?v=2">
@@ -15,149 +17,264 @@
 <meta property="og:url" content="https://www.albertorota.dev/openshot">
 <link rel="canonical" href="https://www.albertorota.dev/openshot">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/openshot/style.css">
+<link rel="stylesheet" href="/openshot/style.css?v=3">
 </head>
-<body>
+<body class="home">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <!-- Same drawing as the app's menu-bar glyph (Sources/OpenShot/Extras/ApertureGlyph.swift) -->
     <symbol id="i-status" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="12" r="9" stroke-width="2"/><path stroke-width="1.6" d="M14.81 10.38L6 5.29M12 8.76L3.19 13.85M9.19 10.38L9.19 20.55M9.19 13.62L18 18.71M12 15.24L20.81 10.15M14.81 13.62L14.81 3.45"/></g></symbol>
     <symbol id="i-batt" viewBox="0 0 24 24"><rect x="2" y="7" width="18" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="4" y="9" width="12" height="6" rx="1" fill="currentColor"/><path d="M22 10.5v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11m-5-5l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-rec" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 10.5l5-3v9l-5-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-text" viewBox="0 0 24 24"><path d="M4 7V5h16v2M12 5v14M9 19h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 3h6l-1 6 4 4H6l4-4zM12 13v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 8v4.5l3 1.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-desk" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 21h6M12 17v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
   </defs>
 </svg>
 
-<div class="wrap">
-  <header class="nav">
-    <a class="name" href="/openshot/"><img src="/openshot/icon.svg" alt="">OpenShot</a>
-    <nav>
-      <a href="/openshot/docs.html">Manual</a>
+<header class="topbar">
+  <div class="wrap wide topbar-in">
+    <a class="name" href="/openshot/"><img src="/openshot/icon.svg" alt="" width="26" height="26">OpenShot</a>
+    <nav aria-label="Main">
+      <a href="#features">Features</a>
       <a href="#install">Install</a>
+      <a href="/openshot/docs.html">Manual</a>
+      <a class="btn small" href="/openshot/downloads/OpenShot-1.0.0.dmg">Download</a>
     </nav>
-  </header>
+  </div>
+</header>
 
-  <div class="intro">
-    <img class="appicon" src="/openshot/icon.svg" alt="OpenShot app icon: a camera aperture" width="88" height="88">
-    <div>
-      <h1>OpenShot</h1>
-      <p class="lead">A screenshot and screen recording app for the macOS menu bar. It adds an even margin while you select, names the file after the window you captured, and can black out email addresses and API keys before you paste the image anywhere.</p>
-      <p class="dl">
-        <a class="btn" href="/openshot/downloads/OpenShot-1.0.0.dmg">Download 1.0.0</a>
-        <span class="meta">2.4&nbsp;MB · macOS 15 or later · Apple silicon and Intel · free</span>
-      </p>
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <img class="appicon" src="/openshot/icon.svg" alt="" width="76" height="76">
+      <h1>Screenshots that are ready to share.</h1>
+      <p class="lead">OpenShot lives in your Mac's menu bar. It adds an even margin while you select, names the file after what you captured, and blacks out emails and API keys before you paste.</p>
+      <div class="cta">
+        <a class="btn" href="/openshot/downloads/OpenShot-1.0.0.dmg"><svg aria-hidden="true"><use href="#i-down"/></svg>Download for Mac</a>
+        <a class="btn ghost" href="#features">See how it works</a>
+      </div>
+      <p class="meta">Version 1.0.0 · 2.4&nbsp;MB · macOS 15 or later · Apple silicon and Intel</p>
+      <ul class="chips" aria-label="At a glance">
+        <li>Free</li><li>No account</li><li>Nothing leaves your Mac</li>
+      </ul>
     </div>
+    <figure class="wrap wide hero-clip">
+      <video class="clip" src="/openshot/media/capture.mp4" poster="/openshot/media/capture.jpg" autoplay muted loop playsinline preload="metadata" width="1280" height="800" aria-label="Selecting a card on a dashboard. An even margin appears around the selection while dragging, and the finished screenshot slides into the corner of the screen."></video>
+      <figcaption>Area capture with <kbd>⌥⇧1</kbd>: the margin you see while dragging is the one you get. The shot then waits in the corner, ready to drag into a message.</figcaption>
+    </figure>
+  </section>
+
+  <section class="intro-line">
+    <div class="wrap">
+      <p>The built-in screenshot tool takes the picture. OpenShot handles what comes next: cropping it again, renaming it, hiding something in it.</p>
+    </div>
+  </section>
+
+  <div id="features">
+    <section class="feature">
+      <div class="wrap wide feature-in">
+        <div class="copy">
+          <p class="eyebrow">Detect · <kbd>⌥⇧9</kbd></p>
+          <h2>Point at it instead of dragging.</h2>
+          <p>Move the pointer and OpenShot outlines what's underneath: a paragraph, a button, a card, a window. Scroll to step up to the next size, click to capture.</p>
+          <p class="note">No more pixel-hunting for the edge of a dialog.</p>
+        </div>
+        <figure class="media">
+          <video class="clip" src="/openshot/media/detect.mp4" poster="/openshot/media/detect.jpg" muted loop playsinline preload="none" width="1280" height="800" aria-label="Detect mode: pointing at an email address outlines its paragraph, scrolling grows the outline to the section and then the whole card, and a click captures it."></video>
+        </figure>
+      </div>
+    </section>
+
+    <section class="feature flip">
+      <div class="wrap wide feature-in">
+        <div class="copy">
+          <p class="eyebrow">Editor</p>
+          <h2>Clean it up before anyone sees it.</h2>
+          <p><strong>Redact</strong> (<kbd>⇧⌘R</kbd>) finds email addresses, phone and card numbers, IBANs and API keys with on-device text recognition and covers them. Add arrows, boxes, text or numbered steps.</p>
+          <p><strong>Background</strong> puts the shot on a gradient, a colour or your wallpaper, with rounded corners and a shadow.</p>
+        </div>
+        <figure class="media">
+          <video class="clip" src="/openshot/media/editor.mp4" poster="/openshot/media/editor.jpg" muted loop playsinline preload="none" width="1280" height="586" aria-label="The OpenShot editor: Redact covers an email address, a phone number and an API key, the screenshot gets a gradient background, and an arrow is drawn."></video>
+        </figure>
+      </div>
+    </section>
+
+    <section class="feature">
+      <div class="wrap wide feature-in">
+        <div class="copy">
+          <p class="eyebrow">Scrolling capture · <kbd>⌥⇧4</kbd></p>
+          <h2>A whole page in one image.</h2>
+          <p>Select the part that scrolls and scroll. OpenShot stitches the page together as you go, shows it growing on the side, and keeps a sticky header once instead of on every screen.</p>
+        </div>
+        <figure class="media">
+          <video class="clip" src="/openshot/media/scrolling.mp4" poster="/openshot/media/scrolling.jpg" muted loop playsinline preload="none" width="1280" height="690" aria-label="Scrolling capture: a long table is scrolled while a preview strip grows into one tall screenshot."></video>
+        </figure>
+      </div>
+    </section>
   </div>
 
-  <figure class="fig">
-    <video class="clip" src="/openshot/media/capture.mp4" poster="/openshot/media/capture.jpg" autoplay muted loop playsinline preload="metadata" width="1280" height="800" aria-label="Selecting a card on a dashboard. A margin appears around the selection while dragging, and the finished screenshot slides into the corner of the screen."></video>
-    <figcaption>Selecting an area with <kbd>⌥⇧1</kbd>. The margin you see while dragging is what gets added, the same on all four sides. The finished shot waits in the corner: drag it into a message, or hover it to copy or save.</figcaption>
-  </figure>
+  <section class="more">
+    <div class="wrap wide">
+      <h2>Also in the menu</h2>
+      <ul class="grid">
+        <li><svg aria-hidden="true"><use href="#i-rec"/></svg><h3>Screen recording</h3><p>MP4 or GIF of an area or window, with clicks, keystrokes and a webcam bubble. Trim the ends afterwards.</p></li>
+        <li><svg aria-hidden="true"><use href="#i-file"/></svg><h3>Useful file names</h3><p><code>Safari – Pull requests 2026-11-18.png</code>, sorted into folders by day, month or app if you like.</p></li>
+        <li><svg aria-hidden="true"><use href="#i-text"/></svg><h3>Copy any text</h3><p>Select an area and the text in it goes to the clipboard, even from images and videos.</p></li>
+        <li><svg aria-hidden="true"><use href="#i-grid"/></svg><h3>All-in-One</h3><p><kbd>⌥⇧0</kbd> opens every mode from one crosshair. Switch with the number keys.</p></li>
+        <li><svg aria-hidden="true"><use href="#i-pin"/></svg><h3>Pin</h3><p>Keep a screenshot floating above your windows while you copy values from it.</p></li>
+        <li><svg aria-hidden="true"><use href="#i-history"/></svg><h3>History</h3><p>Your last 100 captures, ready to copy, pin or open again.</p></li>
+        <li><svg aria-hidden="true"><use href="#i-clock"/></svg><h3>Self-timer</h3><p>Select first, then a 3, 5 or 10 second countdown so you can open a menu.</p></li>
+        <li><svg aria-hidden="true"><use href="#i-desk"/></svg><h3>Hide desktop icons</h3><p>Clean full-screen shots without touching Finder.</p></li>
+      </ul>
+    </div>
+  </section>
 
-  <div class="text">
-    <h2>What it does differently</h2>
-    <p>The built-in screenshot tool is fine for taking the picture. OpenShot is for what usually comes after: opening the image again to crop it, rename it or hide something in it.</p>
-    <dl class="list">
-      <dt>Padding</dt>
-      <dd>Captures get an even margin, so a button or dialog isn't jammed against the edge of the image. Scroll while dragging to change it, or turn it off in the menu.</dd>
-      <dt>Detect</dt>
-      <dd>Hover over a word, a button, a panel or a window and it gets outlined. Scroll to step up or down in size, then click instead of dragging.</dd>
-      <dt>File names</dt>
-      <dd><code>Safari – Pull requests 2026-11-18 at 14.02.07.png</code> instead of <code>Screenshot 2026-11-18 at 14.02.07.png</code>. Files can be sorted into folders by day, month or app.</dd>
-      <dt>Redaction</dt>
-      <dd>In the editor, <kbd>⇧⌘R</kbd> finds email addresses, phone and card numbers, IBANs and API keys and covers them. The text recognition runs on your Mac.</dd>
-      <dt>Long pages</dt>
-      <dd>Scrolling capture stitches a page together while you scroll, and keeps a sticky header once instead of repeating it.</dd>
-      <dt>Recording</dt>
-      <dd>Video or GIF of an area or window, with clicks, keystrokes and a webcam bubble if you want them, and a trimmer for cutting the ends.</dd>
-    </dl>
-  </div>
-
-  <figure class="fig">
-    <video class="clip" src="/openshot/media/detect.mp4" poster="/openshot/media/detect.jpg" autoplay muted loop playsinline preload="metadata" width="1280" height="800" aria-label="Detect mode: pointing at an email address outlines its paragraph, scrolling grows the outline to the section and then the whole card, and a click captures it."></video>
-    <figcaption>Detect (<kbd>⌥⇧9</kbd>): point at something and it's outlined. Scroll to go from a paragraph to its section to the whole card, then click.</figcaption>
-  </figure>
-
-  <figure class="fig">
-    <video class="clip" src="/openshot/media/editor.mp4" poster="/openshot/media/editor.jpg" autoplay muted loop playsinline preload="metadata" width="1280" height="586" aria-label="The OpenShot editor: Redact covers an email address, a phone number and an API key, the screenshot gets a gradient background, and an arrow is drawn."></video>
-    <figcaption>Double-click the preview to open the editor. <em>Redact</em> covers personal details and keys, then arrows, boxes, text and numbered steps. <em>Background</em> puts the shot on a colour with rounded corners and a shadow.</figcaption>
-  </figure>
-
-  <figure class="fig">
-    <video class="clip" src="/openshot/media/scrolling.mp4" poster="/openshot/media/scrolling.jpg" autoplay muted loop playsinline preload="metadata" width="1280" height="690" aria-label="Scrolling capture: a long table is scrolled while a preview strip grows into one tall screenshot."></video>
-    <figcaption>Scrolling capture (<kbd>⌥⇧4</kbd>): select the part that scrolls, then scroll. The preview on the side shows the stitched image as it grows.</figcaption>
-  </figure>
-
-  <div class="text">
-    <h2>Shortcuts</h2>
-    <p>The defaults. Each one can be changed or cleared in Settings.</p>
-    <table class="keys">
-      <tbody>
-        <tr><td><kbd>⌥⇧0</kbd></td><td>All-in-One: every mode from one crosshair</td></tr>
-        <tr><td><kbd>⌥⇧1</kbd></td><td>Area</td></tr>
-        <tr><td><kbd>⌥⇧2</kbd></td><td>Window</td></tr>
-        <tr><td><kbd>⌥⇧3</kbd></td><td>Whole screen</td></tr>
-        <tr><td><kbd>⌥⇧4</kbd></td><td>Scrolling capture</td></tr>
-        <tr><td><kbd>⌥⇧5</kbd></td><td>Start or stop a recording</td></tr>
-        <tr><td><kbd>⌥⇧6</kbd></td><td>Copy the text in an area</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <figure class="fig narrow">
-    <div class="desk menu-scene" role="img" aria-label="The OpenShot menu in the menu bar, listing All-in-One, the capture modes with their shortcuts, recording, history, After Capture with Save to folder, Copy to clipboard and Save and copy, Auto-Padding and Settings.">
-      <div class="menubar"><b></b><b>Finder</b><span class="tray"><span class="on"><svg><use href="#i-status"/></svg></span><svg><use href="#i-batt"/></svg><span>9:41</span></span></div>
-      <div class="menu">
-        <div><span>All-in-One</span><span>⌥⇧0</span></div>
-        <hr>
-        <div><span>Capture Area</span><span>⌥⇧1</span></div>
-        <div><span>Capture Window</span><span>⌥⇧2</span></div>
-        <div><span>Capture Screen</span><span>⌥⇧3</span></div>
-        <div><span>Scrolling Capture</span><span>⌥⇧4</span></div>
-        <div><span>Capture Text</span><span>⌥⇧6</span></div>
-        <div><span>Self-Timer</span><span>›</span></div>
-        <hr>
-        <div><span>Record Screen</span><span>⌥⇧5</span></div>
-        <div><span>Record GIF</span><span></span></div>
-        <hr>
-        <div><span>Capture History…</span><span></span></div>
-        <div class="hi"><span>After Capture</span><span>›</span>
-          <div class="submenu">
-            <div><span>Save to folder</span><span></span></div>
-            <div><span>Copy to clipboard</span><span></span></div>
-            <div><span>✓ Save and copy</span><span></span></div>
+  <section class="menu-sec">
+    <div class="wrap wide menu-in">
+      <div class="copy">
+        <h2>Lives in the menu bar. Stays out of the way.</h2>
+        <p>No Dock icon and no main window. Everything is one click on the aperture icon, or one shortcut away.</p>
+        <table class="keys">
+          <caption class="visually-hidden">Default shortcuts</caption>
+          <tbody>
+            <tr><td><kbd>⌥⇧1</kbd></td><td>Area</td></tr>
+            <tr><td><kbd>⌥⇧2</kbd></td><td>Window</td></tr>
+            <tr><td><kbd>⌥⇧3</kbd></td><td>Whole screen</td></tr>
+            <tr><td><kbd>⌥⇧4</kbd></td><td>Scrolling capture</td></tr>
+            <tr><td><kbd>⌥⇧5</kbd></td><td>Start or stop a recording</td></tr>
+            <tr><td><kbd>⌥⇧6</kbd></td><td>Copy the text in an area</td></tr>
+            <tr><td><kbd>⌥⇧9</kbd></td><td>Detect</td></tr>
+          </tbody>
+        </table>
+        <p class="note">Every shortcut can be changed in Settings.</p>
+      </div>
+      <figure class="media">
+        <div class="desk menu-scene" role="img" aria-label="The OpenShot menu in the menu bar, listing All-in-One, the capture modes with their shortcuts, recording, history, After Capture with Save to folder, Copy to clipboard and Save and copy, Auto-Padding and Settings.">
+          <div class="menubar"><b></b><b>Finder</b><span class="tray"><span class="on"><svg><use href="#i-status"/></svg></span><svg><use href="#i-batt"/></svg><span>9:41</span></span></div>
+          <div class="menu">
+            <div><span>All-in-One</span><span>⌥⇧0</span></div>
+            <hr>
+            <div><span>Capture Area</span><span>⌥⇧1</span></div>
+            <div><span>Capture Window</span><span>⌥⇧2</span></div>
+            <div><span>Capture Screen</span><span>⌥⇧3</span></div>
+            <div><span>Scrolling Capture</span><span>⌥⇧4</span></div>
+            <div><span>Capture Text</span><span>⌥⇧6</span></div>
+            <div><span>Self-Timer</span><span>›</span></div>
+            <hr>
+            <div><span>Record Screen</span><span>⌥⇧5</span></div>
+            <div><span>Record GIF</span><span></span></div>
+            <hr>
+            <div><span>Capture History…</span><span></span></div>
+            <div class="hi"><span>After Capture</span><span>›</span>
+              <div class="submenu">
+                <div><span>Save to folder</span><span></span></div>
+                <div><span>Copy to clipboard</span><span></span></div>
+                <div><span>✓ Save and copy</span><span></span></div>
+              </div>
+            </div>
+            <div><span>✓ Auto-Padding</span><span></span></div>
+            <hr>
+            <div><span>Settings…</span><span>⌘,</span></div>
           </div>
         </div>
-        <div><span>✓ Auto-Padding</span><span></span></div>
-        <hr>
-        <div><span>Settings…</span><span>⌘,</span></div>
-      </div>
+      </figure>
     </div>
-    <figcaption>No Dock icon, no main window: it all lives in this menu. <em>After Capture</em> sets whether a shot is saved, copied, or both.</figcaption>
-  </figure>
+  </section>
 
-  <div class="text" id="install">
-    <h2>Install</h2>
-    <ol>
-      <li>Download <a href="/openshot/downloads/OpenShot-1.0.0.dmg">OpenShot-1.0.0.dmg</a> (<a href="/openshot/downloads/OpenShot-1.0.0.dmg.sha256">SHA-256</a>), open it and drag OpenShot to Applications.</li>
-      <li>Open it. This version isn't notarized by Apple yet, so macOS blocks it the first time: go to System Settings › Privacy &amp; Security and click <em>Open Anyway</em>. If there's no such button, or macOS says the app is damaged, run this once in Terminal and open it again:
-        <pre><code>xattr -dr com.apple.quarantine /Applications/OpenShot.app</code></pre></li>
-      <li>Allow Screen Recording when asked, then quit and reopen OpenShot. The aperture icon appears in the menu bar.</li>
-    </ol>
-    <p>OpenShot makes no network connections and has no account. The <a href="/openshot/docs.html">manual</a> covers every setting.</p>
+  <section class="install" id="install">
+    <div class="wrap">
+      <h2>Install in a minute</h2>
+      <ol class="steps">
+        <li>
+          <h3>Download and drag to Applications</h3>
+          <p><a href="/openshot/downloads/OpenShot-1.0.0.dmg">OpenShot-1.0.0.dmg</a>, 2.4&nbsp;MB (<a href="/openshot/downloads/OpenShot-1.0.0.dmg.sha256">SHA-256</a>). Open it and drag OpenShot onto the Applications folder.</p>
+        </li>
+        <li>
+          <h3>Allow it to open</h3>
+          <p>This version isn't notarized by Apple yet, so macOS blocks it the first time. Go to <strong>System Settings › Privacy &amp; Security</strong> and click <strong>Open Anyway</strong>.</p>
+          <p class="note">No such button, or macOS says the app is damaged? Run this once in Terminal, then open OpenShot again:</p>
+          <div class="cmd">
+            <code id="xattr">xattr -dr com.apple.quarantine /Applications/OpenShot.app</code>
+            <button type="button" class="copy" data-copy="xattr" aria-label="Copy command"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button>
+          </div>
+        </li>
+        <li>
+          <h3>Allow Screen Recording</h3>
+          <p>macOS asks the first time you capture. Allow it, then quit and reopen OpenShot. The aperture icon appears in the menu bar.</p>
+        </li>
+      </ol>
+      <p class="cta-again"><a class="btn" href="/openshot/downloads/OpenShot-1.0.0.dmg"><svg aria-hidden="true"><use href="#i-down"/></svg>Download OpenShot 1.0.0</a></p>
+    </div>
+  </section>
+
+  <section class="faq">
+    <div class="wrap">
+      <h2>Questions</h2>
+      <details>
+        <summary>Is it really free?</summary>
+        <p>Yes. No trial, no account, no subscription.</p>
+      </details>
+      <details>
+        <summary>Does it upload my screenshots anywhere?</summary>
+        <p>No. OpenShot makes no network connections at all. Text recognition for redaction and copying text runs on your Mac with Apple's Vision framework.</p>
+      </details>
+      <details>
+        <summary>Why does macOS say it can't check the app?</summary>
+        <p>1.0.0 is signed but not yet notarized by Apple. The install steps above show how to open it anyway; you only do it once.</p>
+      </details>
+      <details>
+        <summary>Which permissions does it need?</summary>
+        <p>Screen Recording for any capture. Microphone, Camera and Accessibility only if you use voice recording, the webcam bubble, auto-scroll or keystroke display. The <a href="/openshot/docs.html#permissions">manual</a> lists them all.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap wide footer-in">
+    <a class="name" href="/openshot/"><img src="/openshot/icon.svg" alt="" width="20" height="20">OpenShot 1.0.0</a>
+    <nav aria-label="Footer">
+      <a href="/openshot/docs.html">Manual</a>
+      <a href="/openshot/downloads/OpenShot-1.0.0.dmg">Download</a>
+      <a href="https://www.albertorota.dev">Made by Alberto Rota</a>
+    </nav>
   </div>
+</footer>
 
-  <footer>
-    <span>OpenShot 1.0.0</span>
-    <a href="/openshot/docs.html">Manual</a>
-    <a href="/openshot/downloads/OpenShot-1.0.0.dmg">Download</a>
-  </footer>
-</div>
 <script>
-  // People who ask for reduced motion get the still poster; a click plays the clip.
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    for (const v of document.querySelectorAll('video.clip')) {
-      v.removeAttribute('autoplay'); v.pause(); v.controls = true;
-    }
+  // Clips play only while visible (saves battery); people who ask for reduced motion get the still
+  // poster and normal video controls instead.
+  const clips = document.querySelectorAll('video.clip');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) {
+    for (const v of clips) { v.removeAttribute('autoplay'); v.pause(); v.controls = true; }
+  } else if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      for (const e of entries) {
+        if (e.isIntersecting) { e.target.preload = 'auto'; e.target.play().catch(() => {}); }
+        else e.target.pause();
+      }
+    }, { threshold: 0.1 });
+    for (const v of clips) io.observe(v);
+  }
+
+  // Copy buttons
+  for (const b of document.querySelectorAll('button.copy')) {
+    b.addEventListener('click', async () => {
+      const text = document.getElementById(b.dataset.copy).textContent;
+      const label = b.querySelector('span');
+      try { await navigator.clipboard.writeText(text); label.textContent = 'Copied'; }
+      catch { label.textContent = 'Press ⌘C'; getSelection().selectAllChildren(document.getElementById(b.dataset.copy)); }
+      setTimeout(() => { label.textContent = 'Copy'; }, 1800);
+    });
   }
 </script>
 </body>
