@@ -49,14 +49,22 @@ Before each release, bump `CFBundleShortVersionString` and `CFBundleVersion` in 
 
 ## Website
 
-The site in `site/` is static HTML with no build step. Vercel deploys it from GitHub (project
-`openshot`, root directory `site`): every push to `main` goes to production, other branches and pull
-requests get preview URLs.
+The site in `site/` is static HTML with no build step, published at
+https://www.albertorota.dev/openshot. Every page links to its files with absolute `/openshot/...`
+paths, so it works under that prefix.
+
+- Vercel deploys it from GitHub (project `openshot`, root directory `site`). Every push to `main` goes
+  to production at openshot-eight.vercel.app; other branches and pull requests get preview URLs.
+  `site/vercel.json` maps `/openshot/...` back onto the files, so the site also answers on that
+  domain under the same paths.
+- The personal site (repo `albertorotadotdev2.0`) proxies `/openshot` and `/openshot/*` to
+  `openshot-eight.vercel.app/openshot/...` with a rewrite in its `next.config.mjs`. Visitors stay on
+  albertorota.dev.
 
 After `./release.sh`, commit the new DMG in `site/downloads`, update the version in the links in
 `site/index.html`, `site/docs.html` and `site/vercel.json`, and push.
 
-Preview locally with `python3 -m http.server 8642 --directory site` and open http://localhost:8642.
+Preview locally with `python3 scripts/serve-site.py` and open http://localhost:8642/openshot/.
 Deploy by hand from the repo root with `npx vercel deploy --prod`.
 
 ## Demo clips

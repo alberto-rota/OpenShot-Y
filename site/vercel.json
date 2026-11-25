@@ -4,7 +4,7 @@
   "trailingSlash": false,
   "headers": [
     {
-      "source": "/downloads/(.*)\\.dmg",
+      "source": "/(openshot/)?downloads/(.*)\\.dmg",
       "headers": [
         { "key": "Content-Type", "value": "application/x-apple-diskimage" },
         { "key": "Content-Disposition", "value": "attachment" },
@@ -12,14 +12,20 @@
       ]
     },
     {
-      "source": "/downloads/(.*)\\.sha256",
+      "source": "/(openshot/)?downloads/(.*)\\.sha256",
       "headers": [
         { "key": "Content-Type", "value": "text/plain; charset=utf-8" }
       ]
     }
   ],
   "redirects": [
-    { "source": "/download", "destination": "/downloads/OpenShot-1.0.0.dmg", "permanent": false },
-    { "source": "/downloads/latest", "destination": "/downloads/OpenShot-1.0.0.dmg", "permanent": false }
+    { "source": "/openshot/download", "destination": "/openshot/downloads/OpenShot-1.0.0.dmg", "permanent": false },
+    { "source": "/openshot/downloads/latest", "destination": "/openshot/downloads/OpenShot-1.0.0.dmg", "permanent": false },
+    { "source": "/download", "destination": "/openshot/downloads/OpenShot-1.0.0.dmg", "permanent": false },
+    { "source": "/downloads/latest", "destination": "/openshot/downloads/OpenShot-1.0.0.dmg", "permanent": false }
+  ],
+  "rewrites": [
+    { "source": "/openshot", "destination": "/index.html" },
+    { "source": "/openshot/:path*", "destination": "/:path*" }
   ]
 }

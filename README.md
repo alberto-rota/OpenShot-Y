@@ -10,9 +10,9 @@
 </p>
 
 <p align="center">
-  <a href="https://openshot-eight.vercel.app/download"><b>Download for macOS</b></a> ·
-  <a href="https://openshot-eight.vercel.app">Website</a> ·
-  <a href="https://openshot-eight.vercel.app/docs.html">Manual</a>
+  <a href="https://albertorota.dev/openshot/download"><b>Download for macOS</b></a> ·
+  <a href="https://albertorota.dev/openshot">Website</a> ·
+  <a href="https://albertorota.dev/openshot/docs.html">Manual</a>
 </p>
 
 <p align="center">
@@ -68,7 +68,7 @@ of repeating it on every screen.
 
 ## Install
 
-1. Download [OpenShot-1.0.0.dmg](https://openshot-eight.vercel.app/download), open it and drag
+1. Download [OpenShot-1.0.0.dmg](https://albertorota.dev/openshot/download), open it and drag
    OpenShot into Applications.
 2. Open it. This version isn't notarized by Apple yet, so the first time macOS will refuse. Go to
    **System Settings › Privacy & Security** and click **Open Anyway**. If that button isn't there, or
@@ -96,7 +96,7 @@ Needs macOS 15 Sequoia or later. Runs on Apple silicon and Intel.
 | <kbd>⌥⇧6</kbd> | Copy the text in an area |
 | <kbd>⌥⇧9</kbd> | Detect: point at something to capture it |
 
-Change any of them in **Settings › Shortcuts**. The [manual](https://openshot-eight.vercel.app/docs.html)
+Change any of them in **Settings › Shortcuts**. The [manual](https://albertorota.dev/openshot/docs.html)
 lists the keys that work while you're selecting and in the editor.
 
 ## Privacy
