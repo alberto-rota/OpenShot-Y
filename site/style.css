@@ -135,7 +135,7 @@ h3 { font-size: 1rem; font-weight: 600; margin: 0 0 0.3rem; }
 .hero .chip { margin-bottom: 1.8rem; }
 .hero h1 { font-size: clamp(3.6rem, 12.5vw, 10rem); line-height: 0.85; letter-spacing: 0.03em; margin: 0 0 0.8rem; }
 .decode { display: inline-block; background: linear-gradient(180deg, #fff 30%, #ffd9cc 75%, var(--red-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.decode.busy { background: none; color: var(--red); text-shadow: 0 0 24px rgba(255, 109, 80, 0.45); }
+.iris-title { display: block; width: 3.963em; height: 0.73em; margin: 0.18em auto 0.12em; overflow: visible; -webkit-tap-highlight-color: transparent; }
 .tagline { font: 400 clamp(1.6rem, 3.4vw, 2.4rem)/1.05 var(--display); letter-spacing: 0.06em; text-transform: uppercase; margin: 0 0 1.2rem; }
 .hero .lead { margin: 0 auto 2.2rem; max-width: 37rem; font-size: 1.12rem; text-wrap: pretty; }
 .cta { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 1.8rem; }

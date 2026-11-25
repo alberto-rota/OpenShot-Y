@@ -19,7 +19,7 @@
 <meta property="og:url" content="https://www.albertorota.dev/openshot">
 <link rel="canonical" href="https://www.albertorota.dev/openshot">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/openshot/style.css?v=4">
+<link rel="stylesheet" href="/openshot/style.css?v=5">
 </head>
 <body class="home">
 
@@ -255,6 +255,7 @@
   </div>
 </footer>
 
+<script src="/openshot/title-morph.js?v=1" defer></script>
 <script>
   // Clips play only while visible (saves battery); people who ask for reduced motion get the still
   // poster and normal video controls instead.
@@ -270,22 +271,6 @@
       }
     }, { threshold: 0.1 });
     for (const v of clips) io.observe(v);
-  }
-
-  // Title "decodes" from random glyphs, like a frame coming into focus.
-  const title = document.querySelector('.decode');
-  if (title && !reduce) {
-    const target = title.dataset.text, glyphs = '█▓▒░<>/\\|_=+*#%&$@01';
-    const start = performance.now(), dur = 1100;
-    title.classList.add('busy');
-    const tick = now => {
-      const p = Math.min(1, (now - start) / dur);
-      title.textContent = [...target].map((ch, i) =>
-        i < Math.floor(p * target.length + 0.001) ? ch : glyphs[Math.floor(Math.random() * glyphs.length)]
-      ).join('');
-      if (p < 1) requestAnimationFrame(tick); else { title.textContent = target; title.classList.remove('busy'); }
-    };
-    requestAnimationFrame(tick);
   }
 
   // Sections fade up as they scroll into view.
