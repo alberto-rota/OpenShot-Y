@@ -64,7 +64,12 @@ paths, so it works under that prefix.
 After `./release.sh`, commit the new DMG in `site/downloads`, update the version in the links in
 `site/index.html`, `site/docs.html` and `site/vercel.json`, and push.
 
-Preview locally with `python3 scripts/serve-site.py` and open http://localhost:8642/openshot/.
+Preview locally with `npm install` once, then `npm run dev`: it opens http://localhost:5173/openshot/.
+Saving a `.css` file updates the page in place (the demos keep their state); saving `.html` or `.js`
+reloads it. Vite is only the local dev server (`vite.config.js`, `package.json` at the repo root):
+the site has no build step and Vercel still serves `site/` as is.
+Without Node, `python3 scripts/serve-site.py` serves the same thing at http://localhost:8642/openshot/
+and reloads the page on every save.
 Deploy by hand from the repo root with `npx vercel deploy --prod`.
 
 ## Demo clips

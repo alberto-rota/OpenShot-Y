@@ -19,8 +19,8 @@
 <meta property="og:url" content="https://www.albertorota.dev/openshot">
 <link rel="canonical" href="https://www.albertorota.dev/openshot">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/openshot/style.css?v=5">
-<link rel="stylesheet" href="/openshot/demo.css?v=2">
+<link rel="stylesheet" href="/openshot/style.css?v=7">
+<link rel="stylesheet" href="/openshot/demo.css?v=3">
 </head>
 <body class="home">
 
@@ -60,19 +60,20 @@
     <div class="wrap">
       <p class="chip"><span class="dot"></span>Version 1.0.0 · free for macOS</p>
       <h1><span class="visually-hidden">OpenShot-Y</span><span class="decode" aria-hidden="true" data-text="OPENSHOT-Y">OPENSHOT-Y</span></h1>
-      <p class="tagline">Screenshots that are ready to share.</p>
-      <p class="lead">A menu-bar app that adds an even margin while you select, names the file after what you captured, and blacks out emails and API keys before you paste.</p>
+      <!-- <p class="tagline">Screenshots that are ready to share.</p> -->
+      <p class="price"><s aria-label="Usually $35 ">$35</s><span class="price-arrow" aria-hidden="true">→</span><b>Free forever</b></p>
+      <p class="lead">Screenshots on a Mac are tricky, but a good screenshot tool on your Mac shouldn't cost 35$. OpenShot-Y is a free, open source alternative to the most popular screenshot tool for Mac, with its same features and more.</p>
       <div class="cta">
         <a class="btn" href="/openshot/downloads/OpenShot-Y-1.0.0.dmg"><svg aria-hidden="true"><use href="#i-down"/></svg>Download for Mac</a>
         <a class="btn ghost" href="#try">Try the demo</a>
       </div>
       <p class="keypill"><kbd>⌥</kbd><kbd>⇧</kbd><kbd>1</kbd><span>capture an area</span><span class="kp-try">or press <kbd>1</kbd> to try it on this page</span></p>
-      <p class="meta">2.7&nbsp;MB · macOS 15 or later · Apple silicon and Intel · no account · nothing leaves your Mac</p>
+      <p class="meta">2.7&nbsp;MB · macOS 15 or later · Apple silicon and Intel ⋅ <a href="/openshot/downloads/OpenShot-Y-1.0.0.dmg.sha256"> SHA-256 </a></p>
     </div>
-    <figure class="wrap wide hero-clip demo" data-demo-figure id="try">
+    <figure class="wrap wide hero-clip demo" data-demo-figure data-tour id="try">
       <div class="viewfinder">
         <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
-        <div class="stage" data-modes="area,window,ocr,detect" data-start="area" data-content="billing" role="application" aria-label="Interactive OpenShot-Y demo: a mock Mac screen. Use the buttons below or press 1, 2, 6 or 9."><img class="stage-fallback" src="/openshot/media/capture.jpg" alt="" width="1280" height="800"></div>
+        <div class="stage" data-modes="area,window,ocr,detect,allinone" data-start="area" data-content="billing" role="application" aria-label="Interactive OpenShot-Y demo: a mock Mac screen. Use the buttons below or press 1, 2, 6, 9 or 0."><img class="stage-fallback" src="/openshot/media/capture.jpg" alt="" width="1280" height="800"></div>
       </div>
       <div class="demo-bar"><p class="demo-hint" aria-live="polite"></p><div class="demo-modes" role="group" aria-label="Try it"></div></div>
     </figure>
@@ -80,7 +81,9 @@
 
   <section class="intro-line reveal">
     <div class="wrap">
-      <p>The built-in screenshot tool takes the picture. OpenShot-Y handles what comes next: cropping it again, renaming it, hiding something in it.</p>
+      <p> Screenshots are one of the few things you still don't ask AI to do (yet)</p>
+      <br>
+      <p class="accent">Do it well then</p>
     </div>
   </section>
 
@@ -88,10 +91,30 @@
     <section class="feature">
       <div class="wrap wide feature-in">
         <div class="copy reveal">
+          <p class="chip"><span class="dot"></span>Area · <kbd>⌥⇧1</kbd></p>
+          <h2>Be messy, we'll align everything for you. </h2>
+          <p class="lede">Drag loosely around a card or a dialog. OpenShot-Y will ensure that what the content is well positioned in the center of the screenshot</p>
+          <ol class="how" aria-label="How it works"><li><kbd>⌥⇧1</kbd><span>Drag around it, roughly</span></li><li><kbd>scroll</kbd><span>Make the margin bigger or smaller</span></li><li><kbd>release</kbd><span>Saved, named, and waiting in the corner</span></li></ol>
+          <ul class="facts"><li>The margin is the average of the four you dragged, and at least 16&nbsp;pt.</li><li>The blue frame is exactly what you’ll get, down to the pixel size in the label.</li><li>Not on a plain background? It’s saved just as you dragged it.</li><li><kbd>Space</kbd> switches to a window, <kbd>F</kbd> takes the whole display, <kbd>B</kbd> turns auto-padding off.</li></ul>
+        </div>
+        <figure class="media demo-mini reveal" data-demo-figure>
+          <div class="viewfinder">
+            <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+            <div class="stage" data-modes="area,autopad" data-start="area" data-content="billing" role="application" aria-label="Interactive demo of area capture with auto-padding on a mock Mac screen."><img class="stage-fallback" src="/openshot/media/capture.jpg" alt="" width="1280" height="800"></div>
+          </div>
+          <div class="demo-bar"><p class="demo-hint" aria-live="polite"></p><div class="demo-modes" role="group" aria-label="Try it"></div></div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="feature flip">
+      <div class="wrap wide feature-in">
+        <div class="copy reveal">
           <p class="chip"><span class="dot"></span>Detect · <kbd>⌥⇧9</kbd></p>
           <h2>Point at it instead of dragging.</h2>
-          <p>Move the pointer and OpenShot-Y outlines what's underneath: a paragraph, a button, a card, a window. Scroll to step up to the next size, click to capture.</p>
-          <p class="note">No more pixel-hunting for the edge of a dialog.</p>
+          <p class="lede">OpenShot-Y can detect  </p>
+          <ol class="how" aria-label="How it works"><li><kbd>⌥⇧9</kbd><span>Point at anything</span></li><li><kbd>scroll</kbd><span>Step from a line up to the card, the panel, the window</span></li><li><kbd>click</kbd><span>Capture it, with even margins</span></li></ol>
+          <ul class="facts"><li>Suggestions go from a word up to the whole display.</li><li>The size you scroll to stays as you move to the next thing.</li><li>With Accessibility allowed, real buttons, fields and lists are suggested too.</li><li>Drag instead of clicking for a custom area.</li></ul>
         </div>
         <figure class="media demo-mini reveal" data-demo-figure>
           <div class="viewfinder">
@@ -103,13 +126,14 @@
       </div>
     </section>
 
-    <section class="feature flip">
+    <section class="feature">
       <div class="wrap wide feature-in">
         <div class="copy reveal">
           <p class="chip"><span class="dot"></span>Editor</p>
           <h2>Clean it up before anyone sees it.</h2>
-          <p><strong>Redact</strong> (<kbd>⇧⌘R</kbd>) finds email addresses, phone and card numbers, IBANs and API keys with on-device text recognition and covers them. Add arrows, boxes, text or numbered steps.</p>
-          <p><strong>Background</strong> puts the shot on a gradient, a colour or your wallpaper, with rounded corners and a shadow.</p>
+          <p class="lede">Click the pencil on a capture to open it. Cover what’s private, point at what matters, put it on a background.</p>
+          <ol class="how" aria-label="How it works"><li><kbd>⇧⌘R</kbd><span>Redact emails, phone numbers and keys</span></li><li><kbd>A R T N</kbd><span>Arrows, boxes, text, numbered steps</span></li><li><kbd>⌥⌘B</kbd><span>Background, corners and shadow</span></li></ol>
+          <ul class="facts"><li>Redact reads the text on your Mac and covers emails, phone and card numbers, IBANs, IP addresses, passwords and API keys. Card numbers and IBANs are checked, so random digits stay.</li><li>Covers are solid boxes: a short blurred word can sometimes be read back.</li><li>13 tools, each on a single key, with undo, crop, blur and pixelate.</li><li>Turn on <strong>Redact automatically</strong> and private data is covered before anything is copied or saved.</li></ul>
         </div>
         <figure class="media demo-mini reveal" data-demo-figure>
           <div class="viewfinder">
@@ -121,12 +145,14 @@
       </div>
     </section>
 
-    <section class="feature">
+    <section class="feature flip">
       <div class="wrap wide feature-in">
         <div class="copy reveal">
           <p class="chip"><span class="dot"></span>Scrolling capture · <kbd>⌥⇧4</kbd></p>
           <h2>A whole page in one image.</h2>
-          <p>Select the part that scrolls and scroll. OpenShot-Y stitches the page together as you go, shows it growing on the side, and keeps a sticky header once instead of on every screen.</p>
+          <p class="lede">Select the part that scrolls and scroll. OpenShot-Y stitches the page together as you go and shows it growing on the side.</p>
+          <ol class="how" aria-label="How it works"><li><kbd>⌥⇧4</kbd><span>Select the part that scrolls</span></li><li><kbd>scroll</kbd><span>Down, up, or both, at a normal pace</span></li><li><kbd>Done</kbd><span>One tall image, ready to share</span></li></ol>
+          <ul class="facts"><li>Fixed headers and footers appear once, not on every screen.</li><li>Scrolled too fast? The bar turns orange: scroll back a little and it carries on.</li><li><strong>Auto</strong> scrolls for you and stops when nothing new appears.</li><li>Up to 30,000 pixels tall.</li></ul>
         </div>
         <figure class="media demo-mini reveal" data-demo-figure>
           <div class="viewfinder">
@@ -137,6 +163,7 @@
         </figure>
       </div>
     </section>
+
   </div>
 
   <section class="more">
@@ -268,8 +295,8 @@
 </footer>
 
 <script src="/openshot/title-morph.js?v=1" defer></script>
-<script src="/openshot/demo-editor.js?v=1" defer></script>
-<script src="/openshot/demo.js?v=2" defer></script>
+<script src="/openshot/demo-editor.js?v=2" defer></script>
+<script src="/openshot/demo.js?v=3" defer></script>
 <script>
   // Clips play only while visible (saves battery); people who ask for reduced motion get the still
   // poster and normal video controls instead.

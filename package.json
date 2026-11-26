@@ -1,0 +1,12 @@
+{
+  "name": "openshot-y-site",
+  "private": true,
+  "description": "Local dev server for the website in site/. The site itself is plain HTML, CSS and JS with no build step; Vercel serves site/ as is.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite"
+  },
+  "devDependencies": {
+    "vite": "^8.3.8"
+  }
+}

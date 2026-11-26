@@ -15,3 +15,6 @@ site/.vercel/
 
 # Local editor / agent settings
 .claude/settings.local.json
+
+# Node (local dev server only)
+node_modules/

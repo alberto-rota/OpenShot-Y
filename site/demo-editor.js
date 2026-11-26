@@ -239,8 +239,9 @@
       view.comp.style.transform = `scale(${f})`;
       box.replaceChildren(view.comp);
       syncToolbar();
+      api.changed?.();
     }
-    function redrawMarks() { if (view) { drawMarks(view.marks, view.fx, true); syncToolbar(); } }
+    function redrawMarks() { if (view) { drawMarks(view.marks, view.fx, true); syncToolbar(); api.changed?.(); } }
     const imgPt = e => { const r = view.wrap.getBoundingClientRect(); return [((e.clientX - r.left) / r.width) * st.size.w, ((e.clientY - r.top) / r.height) * st.size.h]; };
     const checkpoint = () => { st.undo.push(snapshot()); if (st.undo.length > 80) st.undo.shift(); st.redo = []; };
     const snapshot = () => JSON.stringify({ anns: st.anns, rect: st.rect, size: st.size, balanced: st.balanced, margin: st.margin });
@@ -337,8 +338,10 @@
       st.redacting = true; syncToolbar();
       setTimeout(() => {
         st.redacting = false;
+        st.tried = true;
+        api.done?.('redact');
         const found = secretsInImage();
-        if (!found.length) { syncToolbar(); return api.toast('No sensitive info found', 'shield'); }
+        if (!found.length) { syncToolbar(); api.changed?.(); return api.toast('No sensitive info found', 'shield'); }
         checkpoint();
         for (const f of found) st.anns.push({ kind: 'filledRect', start: [f.r.x - 3, f.r.y - 3], end: [f.r.x + f.r.w + 3, f.r.y + f.r.h + 3], color: '#000000', width: st.lineWidth, fontSize: fontSize() });
         const order = ['email', 'phone number', 'card number', 'IBAN', 'IP address', 'secret', 'token'];
@@ -346,6 +349,7 @@
         const summary = order.filter(c => counts[c]).map(c => `${counts[c]} ${c}${counts[c] === 1 ? '' : 's'}`).join(', ');
         redrawMarks();
         api.toast(`Redacted ${summary} · ⌘Z to undo`, 'eye', 2.5);
+        api.done?.('redact');
         api.say('Covered with solid boxes, which can’t be reversed like a blur can. Now try <b>Background</b> (next to the eye), and pick a gradient in the side panel.');
       }, 380);
     }
@@ -428,8 +432,10 @@
         const ex = exportItem();
         item.size = ex.size;
         item.rendered = ex.make;
+        st.saved = true;
         if (item.icon) api.addDesktopIcon(item);
         api.toast(`Saved ${item.name || 'image.png'}`);
+        api.changed?.();
         api.say('Saved over the file on the Desktop: its icon shows the new version. Close the editor with the red button.');
       }
     }
@@ -464,7 +470,7 @@
           ${sliderRow('Padding', 'padding', 0, 200, b.padding, 'pt')}${sliderRow('Corners', 'corners', 0, 48, b.corners, 'pt')}${sliderRow('Shadow', 'shadow', 0, 100, b.shadow * 100, '%')}
           <div class="ed-row"><span>Ratio</span><select data-aspect>${ASPECTS.map(([id, l]) => `<option value="${id}"${b.aspect === id ? ' selected' : ''}>${l}</option>`).join('')}</select></div></section>` : ''}`;
     }
-    const setBd = (k, v) => { st.bd[k] = v; st.bd.enabled = true; render(); renderInspector(); };
+    const setBd = (k, v) => { st.bd[k] = v; st.bd.enabled = true; st.picked = true; render(); renderInspector(); };
     insp.addEventListener('input', e => {
       const t = e.target;
       if (t.dataset.k) {
@@ -528,7 +534,11 @@
     new ResizeObserver(() => render()).observe(canvas);
     renderInspector();
     render();
-    return { close, key, isOpen: () => open_ };
+    // What the page's guide needs to know.
+    const isCover = a => a.kind === 'filledRect' && a.color === '#000000';
+    const state = () => ({ redacted: st.anns.some(isCover), tried: !!st.tried, secrets: secretsInImage().length, bg: st.bd.enabled, picked: !!st.picked,
+      drew: st.anns.some(a => !isCover(a)), saved: !!st.saved, tool: st.tool, redacting: st.redacting });
+    return { close, key, state, el, isOpen: () => open_ };
   }
 
   window.OpenShotEditor = { open };
