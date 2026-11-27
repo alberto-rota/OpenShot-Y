@@ -1,4 +1,4 @@
-// The OpenShot-Y editor, for the mock screens in demo.js. Built after EditorWindow.swift (toolbar),
+// The OpenShot Y editor, for the mock screens in demo.js. Built after EditorWindow.swift (toolbar),
 // EditorInspector.swift (side panel), Backdrop.swift (backgrounds), AnnotationRenderer.swift (how
 // marks are drawn) and Redactor.swift (what Redact covers and how it reports it).
 (() => {

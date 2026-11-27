@@ -1,4 +1,4 @@
-// Interactive OpenShot-Y mocks: the hero and each feature section get their own mock Mac screen.
+// Interactive OpenShot Y mocks: the hero and each feature section get their own mock Mac screen.
 // They follow the app's own code as closely as a web page can: SelectionOverlay.swift (dim, white
 // border, accent frame, label and hint pills, crosshair, magnifier, detect stepping, auto-padding
 // preview), ScrollingCapture.swift (border, controls, preview strip), QuickAccess.swift, Toast.swift,
@@ -85,7 +85,7 @@
       <div class="desk" data-d="Screen">
         <div class="mb">
           <b class="mb-apple"></b><b>Acme Cloud</b><span>File</span><span>Edit</span><span>View</span><span>Window</span>
-          <span class="mb-tray"><button type="button" class="mb-icon" aria-label="OpenShot-Y menu"><svg><use href="#i-status"/></svg></button><svg><use href="#i-batt"/></svg><span>9:41</span></span>
+          <span class="mb-tray"><button type="button" class="mb-icon" aria-label="OpenShot Y menu"><svg><use href="#i-status"/></svg></button><svg><use href="#i-batt"/></svg><span>9:41</span></span>
         </div>
         ${content === 'activity' ? ACTIVITY : BILLING}
       </div>
@@ -510,7 +510,7 @@
     function route(r) {
       if (r.intent === 'ocr') return recognizeText(r.full ? BOUNDS : r.rect);
       if (r.intent === 'scrolling') return startScroll(r.rect);
-      if (r.intent === 'record' || r.intent === 'recordGIF') return toast('Recording isn’t part of this demo. Download OpenShot-Y to record');
+      if (r.intent === 'record' || r.intent === 'recordGIF') return toast('Recording isn’t part of this demo. Download OpenShot Y to record');
       if (r.intent === 'timer') return countdown(r);
       if (r.window || (windowMode && r.window)) return deliver(windowItem());
       if (r.full) return deliver(areaItem(BOUNDS));
@@ -909,7 +909,7 @@
       if (a === 'closeall') return [...cards].forEach(c => dismiss(c));
       if (a === 'autopad') { autoPad = !autoPad; syncMenu(); syncButtons(); return toast(autoPad ? 'Auto-padding on' : 'Auto-padding off', 'pad', 1.2); }
       if (a === 'editor') return openEditor(editorSample());
-      toast('Download OpenShot-Y to try this one');
+      toast('Download OpenShot Y to try this one');
     }
 
     // ---------- editor (demo-editor.js) ----------
@@ -1114,7 +1114,7 @@
       fin.className = 'finale';
       fin.innerHTML = `<div class="finale-card" role="dialog" aria-label="Demo complete">
           <img src="/openshot/icon.svg" alt="" width="84" height="84">
-          <h3>That’s OpenShot-Y.</h3>
+          <h3>That’s OpenShot Y.</h3>
           <p>Even margins while you drag, an editor that hides what’s private, text straight off the screen, and Detect instead of pixel-hunting. All from the menu bar, all one shortcut away.</p>
           <p class="finale-price"><s>$35/year</s> <b>Free forever</b></p>
           <div class="finale-cta"><a class="btn" href="/openshot/downloads/OpenShot-Y-1.0.0.dmg"><svg aria-hidden="true"><use href="#i-down"/></svg>Download for Mac</a><button type="button" class="btn ghost" data-keep>Keep playing</button></div>
@@ -1136,7 +1136,7 @@
       if (li) li.classList.add('done');
       tourEl.dataset.count = `${doneSet.size} of ${TOUR.length}`;
       if (doneSet.size === TOUR.length) setTimeout(maybeFinale, 900);
-      tourEl.parentElement.querySelector('.tour-count').textContent = doneSet.size === TOUR.length ? 'All done. That’s OpenShot-Y.' : `${doneSet.size} of ${TOUR.length} done`;
+      tourEl.parentElement.querySelector('.tour-count').textContent = doneSet.size === TOUR.length ? 'All done. That’s OpenShot Y.' : `${doneSet.size} of ${TOUR.length} done`;
     }
     if (tourEl) {
       const wrap = document.createElement('div');
