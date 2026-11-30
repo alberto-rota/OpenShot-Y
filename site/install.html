@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenShot Y for Mac · Install</title>
+<meta name="description" content="How to install OpenShot Y on your Mac: download the DMG, allow it to open, and grant Screen Recording.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="icon" href="/openshot/favicon.ico?v=2" sizes="32x32">
+<link rel="icon" href="/openshot/icon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/openshot/apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://www.albertorota.dev/openshot/install.html">
+<link rel="stylesheet" href="/openshot/style.css?v=11">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11m-5-5l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="name" href="/openshot/"><img src="/openshot/icon.svg" alt="" width="26" height="26">OpenShot Y</a>
+    <nav aria-label="Main">
+      <a href="/openshot/#features">Features</a>
+      <a href="/openshot/install.html" aria-current="page">Install</a>
+      <a href="/openshot/docs.html">Manual</a>
+      <a class="btn small" href="/openshot/downloads/OpenShot-Y-0.1.1.dmg">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="install" id="install">
+    <div class="wrap">
+      <h1 class="visually-hidden">Install OpenShot Y</h1>
+      <h2>Install in a minute</h2>
+      <ol class="steps">
+        <li>
+          <h3>Download and drag to Applications</h3>
+          <p><a href="/openshot/downloads/OpenShot-Y-0.1.1.dmg">OpenShot-Y-0.1.1.dmg</a>, 3.4&nbsp;MB (<a href="/openshot/downloads/OpenShot-Y-0.1.1.dmg.sha256">SHA-256</a>). Open it and drag OpenShot Y onto the Applications folder.</p>
+        </li>
+        <li>
+          <h3>Allow it to open</h3>
+          <p>This version isn't notarized by Apple yet, so macOS blocks it the first time. Go to <strong>System Settings › Privacy &amp; Security</strong> and click <strong>Open Anyway</strong>.</p>
+          <p class="note">No such button, or macOS says the app is damaged? Run this once in Terminal, then open OpenShot Y again:</p>
+          <div class="cmd">
+            <code id="xattr">xattr -dr com.apple.quarantine /Applications/OpenShot-Y.app</code>
+            <button type="button" class="copy" data-copy="xattr" aria-label="Copy command"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button>
+          </div>
+        </li>
+        <li>
+          <h3>Allow Screen Recording</h3>
+          <p>macOS asks the first time you capture. Allow it, then quit and reopen OpenShot Y. The aperture icon appears in the menu bar.</p>
+        </li>
+      </ol>
+      <p class="cta-again"><a class="btn" href="/openshot/downloads/OpenShot-Y-0.1.1.dmg"><svg aria-hidden="true"><use href="#i-down"/></svg>Download OpenShot Y 0.1.1</a></p>
+      <p class="meta" style="text-align:center;margin-top:1.2rem">macOS 15 or later · Apple silicon and Intel · <a href="/openshot/docs.html#permissions">Permissions</a> and more in the <a href="/openshot/docs.html">manual</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap wide footer-in">
+    <a class="name" href="/openshot/"><img src="/openshot/icon.svg" alt="" width="20" height="20">OpenShot Y 0.1.1</a>
+    <nav aria-label="Footer">
+      <a href="/openshot/docs.html">Manual</a>
+      <a href="/openshot/downloads/OpenShot-Y-0.1.1.dmg">Download</a>
+      <a href="https://www.albertorota.dev">Made by Alberto Rota</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  for (const b of document.querySelectorAll('button.copy')) {
+    b.addEventListener('click', async () => {
+      const text = document.getElementById(b.dataset.copy).textContent;
+      const label = b.querySelector('span');
+      try { await navigator.clipboard.writeText(text); label.textContent = 'Copied'; }
+      catch { label.textContent = 'Press ⌘C'; getSelection().selectAllChildren(document.getElementById(b.dataset.copy)); }
+      setTimeout(() => { label.textContent = 'Copy'; }, 1800);
+    });
+  }
+</script>
+</body>
+</html>

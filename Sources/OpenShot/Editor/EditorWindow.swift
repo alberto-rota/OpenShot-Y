@@ -20,141 +20,159 @@ struct EditorView: View {
     }
 
     var body: some View {
-        VStack(spacing: 0) {
-            HStack(alignment: .top, spacing: 10) {
-                ForEach(ToolGroup.allCases) { group in
-                    ToolbarSection(group.title) {
-                        ForEach(group.tools) { toolButton($0) }
-                        if group == .adjust, model.tool == .crop, model.cropRect != nil {
-                            Button("Apply") { model.applyCrop() }
-                                .controlSize(.small)
-                                .help("Apply the crop (Return)")
-                        }
-                        if group == .privacy { redactButton }
-                    }
-                }
+        HStack(spacing: 0) {
+            CanvasRepresentable(model: model)
+            Divider()
+            sidebar.frame(width: 288)
+        }
+    }
 
-                ToolbarSection("Style") {
+    // MARK: Sidebar
+
+    /// Every tool and option, grouped by feature; the history and sharing controls stay pinned at the bottom.
+    private var sidebar: some View {
+        VStack(spacing: 0) {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 14) {
+                    ForEach(ToolGroup.allCases) { group in
+                        SidebarSection(group.title, symbol: group.symbol) {
+                            HStack(spacing: 4) {
+                                ForEach(group.tools) { toolButton($0) }
+                                if group == .privacy { redactButton }
+                                Spacer(minLength: 0)
+                                if group == .adjust, model.tool == .crop, model.cropRect != nil {
+                                    Button("Apply Crop") { model.applyCrop() }
+                                        .controlSize(.small)
+                                        .help("Apply the crop (Return)")
+                                }
+                            }
+                        }
+                    }
+                    Divider()
+                    styleSection
+                    Divider()
+                    EditorInspector(model: model)
+                }
+                .padding(14)
+            }
+            Divider()
+            footer
+        }
+        .frame(maxHeight: .infinity)
+        .background(.background.secondary)
+    }
+
+    private var styleSection: some View {
+        SidebarSection("Style", symbol: "paintpalette") {
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(spacing: 7) {
                     ForEach(swatches, id: \.self) { c in
                         Circle()
                             .fill(Color(nsColor: c))
-                            .frame(width: 15, height: 15)
+                            .frame(width: 18, height: 18)
                             .overlay(Circle().stroke(model.color == c ? Color.accentColor : Color.gray.opacity(0.5), lineWidth: model.color == c ? 2 : 1))
                             .contentShape(Circle())
                             .onTapGesture { model.color = c }
                     }
-                    ColorPicker("", selection: colorBinding).labelsHidden().fixedSize().padding(.leading, 2).help("Custom color")
-                    Image(systemName: "lineweight").foregroundStyle(.secondary).help("Line width")
-                    Slider(value: $model.lineWidth, in: 1...16).frame(width: 64).help("Line width")
+                    ColorPicker("", selection: colorBinding).labelsHidden().fixedSize().help("Custom color")
                 }
-
-                ToolbarSection("Layout") {
-                    Toggle(isOn: Binding(get: { model.isBalanced }, set: { _ in model.toggleBalance() })) {
-                        Label("Margins", systemImage: "rectangle.center.inset.filled")
-                    }
-                    .labelStyle(.iconOnly)
-                    .toggleStyle(.button)
-                    .keyboardShortcut("b", modifiers: [.command, .shift])
-                    .help("Even margins: the same space around the content on every side (⇧⌘B). Adjust in the side panel.")
-
-                    Toggle(isOn: $model.backdrop.enabled) {
-                        Label("Background", systemImage: model.backdrop.enabled ? "photo.fill.on.rectangle.fill" : "photo.on.rectangle")
-                    }
-                    .labelStyle(.iconOnly)
-                    .toggleStyle(.button)
-                    .keyboardShortcut("b", modifiers: [.command, .option])
-                    .help("Show the image on a background (⌥⌘B). Pick it in the side panel.")
-
-                    Button { model.showInspector.toggle() } label: { Image(systemName: "sidebar.right") }
-                        .keyboardShortcut("i", modifiers: [.command, .option])
-                        .help(model.showInspector ? "Hide the side panel (⌥⌘I)" : "Show margins and background options (⌥⌘I)")
+                HStack(spacing: 8) {
+                    Text("Width").frame(width: 58, alignment: .leading)
+                    Slider(value: $model.lineWidth, in: 1...16)
+                    Text("\(Int(model.lineWidth.rounded())) pt")
+                        .font(.caption.monospacedDigit()).foregroundStyle(.secondary)
+                        .frame(width: 42, alignment: .trailing)
                 }
-
-                Spacer(minLength: 8)
-
-                ToolbarSection("History") {
-                    Button { model.undo() } label: { Image(systemName: "arrow.uturn.backward") }
-                        .keyboardShortcut("z", modifiers: .command).help("Undo (⌘Z)")
-                    Button { model.redo() } label: { Image(systemName: "arrow.uturn.forward") }
-                        .keyboardShortcut("z", modifiers: [.command, .shift]).help("Redo (⇧⌘Z)")
-                }
-
-                ToolbarSection("Share") {
-                    Button { actions.pin() } label: { Image(systemName: "pin") }.help("Pin to screen")
-                    Image(systemName: "hand.draw")
-                        .frame(width: 24, height: 22)
-                        .help("Drag out to another app")
-                        .onDrag {
-                            guard let url = actions.drag() else { return NSItemProvider() }
-                            return NSItemProvider(object: url as NSURL)
-                        }
-                    Button("Copy") { actions.copy() }.keyboardShortcut("c", modifiers: [.command, .shift]).help("Copy image (⇧⌘C)")
-                    Button("Save As…") { actions.saveAs() }.keyboardShortcut("s", modifiers: [.command, .shift])
-                    Button("Save") { actions.save() }.keyboardShortcut("s", modifiers: .command).buttonStyle(.borderedProminent)
-                }
-            }
-            .padding(.horizontal, 10)
-            .padding(.top, 6)
-            .padding(.bottom, 4)
-            .background(.bar)
-            Divider()
-            HStack(spacing: 0) {
-                CanvasRepresentable(model: model)
-                if model.showInspector {
-                    Divider()
-                    EditorInspector(model: model).frame(width: 280)
-                }
+                .help("Line width")
             }
         }
+    }
+
+    private var footer: some View {
+        VStack(spacing: 8) {
+            HStack(spacing: 4) {
+                Button { model.undo() } label: { Image(systemName: "arrow.uturn.backward").frame(width: 22) }
+                    .keyboardShortcut("z", modifiers: .command).help("Undo (⌘Z)")
+                Button { model.redo() } label: { Image(systemName: "arrow.uturn.forward").frame(width: 22) }
+                    .keyboardShortcut("z", modifiers: [.command, .shift]).help("Redo (⇧⌘Z)")
+                Spacer()
+                Button { actions.pin() } label: { Image(systemName: "pin").frame(width: 22) }.help("Pin to screen")
+                Image(systemName: "hand.draw")
+                    .frame(width: 30, height: 22)
+                    .background(Color.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 5))
+                    .help("Drag out to another app")
+                    .onDrag {
+                        guard let url = actions.drag() else { return NSItemProvider() }
+                        return NSItemProvider(object: url as NSURL)
+                    }
+            }
+            HStack(spacing: 6) {
+                Button { actions.copy() } label: { Text("Copy").frame(maxWidth: .infinity) }
+                    .keyboardShortcut("c", modifiers: [.command, .shift]).help("Copy image (⇧⌘C)")
+                Button { actions.saveAs() } label: { Text("Save As…").frame(maxWidth: .infinity) }
+                    .keyboardShortcut("s", modifiers: [.command, .shift])
+                Button { actions.save() } label: { Text("Save").frame(maxWidth: .infinity) }
+                    .keyboardShortcut("s", modifiers: .command).buttonStyle(.borderedProminent)
+            }
+        }
+        .padding(12)
     }
 
     private func toolButton(_ tool: Tool) -> some View {
         Button { model.tool = tool } label: {
             Image(systemName: tool.symbol)
-                .frame(width: 26, height: 24)
+                .font(.system(size: 14))
+                .frame(width: 34, height: 30)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .foregroundStyle(model.tool == tool ? Color.accentColor : Color.primary)
-        .background(model.tool == tool ? Color.accentColor.opacity(0.22) : .clear, in: RoundedRectangle(cornerRadius: 5))
+        .background(model.tool == tool ? Color.accentColor.opacity(0.22) : Color.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 7))
         .help(tool.label)
     }
 
     private var redactButton: some View {
         Button { model.redactSensitive() } label: {
-            if model.redacting {
-                ProgressView().controlSize(.small).frame(width: 16, height: 16)
-            } else {
-                Label("Redact", systemImage: "eye.slash")
+            Group {
+                if model.redacting {
+                    ProgressView().controlSize(.small)
+                } else {
+                    Label("Redact", systemImage: "eye.slash").font(.system(size: 12, weight: .medium))
+                }
             }
+            .padding(.horizontal, 10)
+            .frame(height: 30)
+            .contentShape(Rectangle())
         }
-        .labelStyle(.iconOnly)
+        .buttonStyle(.plain)
+        .background(Color.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 7))
         .keyboardShortcut("r", modifiers: [.command, .shift])
         .help("Auto-redact: hide emails, keys, card numbers and other sensitive text (⇧⌘R). Runs on this Mac.")
     }
 }
 
-/// A captioned cluster of toolbar controls: the controls sit on a soft rounded plate with the
-/// feature name underneath, so related tools read as one group.
-private struct ToolbarSection<Content: View>: View {
+/// One feature group in the editor sidebar: a small header with the group's controls underneath.
+struct SidebarSection<Content: View>: View {
     let title: String
+    let symbol: String
+    let accessory: AnyView?
     @ViewBuilder let content: Content
 
-    init(_ title: String, @ViewBuilder content: () -> Content) {
+    init(_ title: String, symbol: String, accessory: AnyView? = nil, @ViewBuilder content: () -> Content) {
         self.title = title
+        self.symbol = symbol
+        self.accessory = accessory
         self.content = content()
     }
 
     var body: some View {
-        VStack(spacing: 2) {
-            HStack(spacing: 2) { content }
-                .padding(.horizontal, 3)
-                .frame(height: 28)
-                .background(Color.primary.opacity(0.05), in: RoundedRectangle(cornerRadius: 7))
-            Text(title)
-                .font(.system(size: 9, weight: .medium))
-                .foregroundStyle(.secondary)
-                .fixedSize()
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Label(title, systemImage: symbol).font(.system(size: 12, weight: .semibold))
+                Spacer()
+                if let accessory { accessory }
+            }
+            content
         }
     }
 }
@@ -176,8 +194,7 @@ final class EditorWindowController: NSWindowController, NSWindowDelegate {
         model = EditorModel(item: item)
         let vf = NSScreen.underMouse.visibleFrame
         let s = item.pointSize
-        let panel: CGFloat = model.showInspector ? 280 : 0
-        let size = CGSize(width: min(max(s.width + 48, 1100) + panel, vf.width * 0.9),
+        let size = CGSize(width: min(max(s.width + 48, 640) + 288, vf.width * 0.9),
                           height: min(max(s.height + 100, 520), vf.height * 0.9))
         let window = NSWindow(contentRect: CGRect(origin: .zero, size: size),
                               styleMask: [.titled, .closable, .resizable, .miniaturizable],
@@ -186,7 +203,7 @@ final class EditorWindowController: NSWindowController, NSWindowDelegate {
         window.title = item.fileURL?.lastPathComponent ?? "Annotate"
         window.isReleasedWhenClosed = false
         window.delegate = self
-        window.minSize = CGSize(width: 1000, height: 420)
+        window.minSize = CGSize(width: 760, height: 520)
 
         let actions = EditorActions(
             copy: { [weak self] in self?.copy() },

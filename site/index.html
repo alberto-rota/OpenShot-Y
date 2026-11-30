@@ -19,8 +19,8 @@
 <meta property="og:url" content="https://www.albertorota.dev/openshot">
 <link rel="canonical" href="https://www.albertorota.dev/openshot">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/openshot/style.css?v=8">
-<link rel="stylesheet" href="/openshot/demo.css?v=3">
+<link rel="stylesheet" href="/openshot/style.css?v=11">
+<link rel="stylesheet" href="/openshot/demo.css?v=7">
 </head>
 <body class="home">
 
@@ -47,9 +47,9 @@
     <a class="name" href="/openshot/"><img src="/openshot/icon.svg" alt="" width="26" height="26">OpenShot Y</a>
     <nav aria-label="Main">
       <a href="#features">Features</a>
-      <a href="#install">Install</a>
+      <a href="/openshot/install.html">Install</a>
       <a href="/openshot/docs.html">Manual</a>
-      <a class="btn small" href="/openshot/downloads/OpenShot-Y-1.0.0.dmg">Download</a>
+      <a class="btn small" href="/openshot/downloads/OpenShot-Y-0.1.1.dmg">Download</a>
     </nav>
   </div>
 </header>
@@ -58,17 +58,17 @@
   <section class="hero">
     <div class="stars" aria-hidden="true"></div>
     <div class="wrap">
-      <p class="chip"><span class="dot"></span>Version 1.0.0 · free for macOS</p>
+      <p class="chip"><span class="dot"></span>Version 0.1.1 · free for macOS</p>
       <h1><span class="visually-hidden">OpenShot Y</span><span class="decode" aria-hidden="true" data-text="OPENSHOT Y">OPENSHOT Y</span></h1>
       <!-- <p class="tagline">Screenshots that are ready to share.</p> -->
       <p class="price"><s aria-label="Usually $35 ">$35</s><span class="price-arrow" aria-hidden="true">→</span><b>Free forever</b></p>
       <p class="lead">Screenshots on a Mac are tricky, but a good screenshot tool shouldn't cost 35$. OpenShot Y is a free, open source alternative to the most popular screenshot tool for Mac, with its same features and more.</p>
       <div class="cta">
-        <a class="btn" href="/openshot/downloads/OpenShot-Y-1.0.0.dmg"><svg aria-hidden="true"><use href="#i-down"/></svg>Download for Mac</a>
+        <a class="btn" href="/openshot/downloads/OpenShot-Y-0.1.1.dmg"><svg aria-hidden="true"><use href="#i-down"/></svg>Download for Mac</a>
         <a class="btn ghost" href="#try">Try the demo</a>
       </div>
       <p class="keypill"><kbd>⌥</kbd><kbd>⇧</kbd><kbd>1</kbd><span>capture an area</span><span class="kp-try">or press <kbd>1</kbd> to try it on this page</span></p>
-      <p class="meta">2.7&nbsp;MB · macOS 15 or later · Apple silicon and Intel ⋅ <a href="/openshot/downloads/OpenShot-Y-1.0.0.dmg.sha256"> SHA-256 </a></p>
+      <p class="meta">3.4&nbsp;MB · macOS 15 or later · Apple silicon and Intel ⋅ <a href="/openshot/downloads/OpenShot-Y-0.1.1.dmg.sha256"> SHA-256 </a></p>
     </div>
     <figure class="wrap wide hero-clip demo" data-demo-figure data-tour id="try">
       <div class="viewfinder">
@@ -88,7 +88,7 @@
   </section>
 
   <div id="features">
-    <section class="feature">
+    <section class="feature" id="f-area" data-nav="Area">
       <div class="wrap wide feature-in">
         <div class="copy reveal">
           <p class="chip"><span class="dot"></span>Area · <kbd>⌥⇧1</kbd></p>
@@ -107,7 +107,7 @@
       </div>
     </section>
 
-    <section class="feature flip">
+    <section class="feature flip" id="f-detect" data-nav="Detect">
       <div class="wrap wide feature-in">
         <div class="copy reveal">
           <p class="chip"><span class="dot"></span>Detect · <kbd>⌥⇧9</kbd></p>
@@ -126,17 +126,17 @@
       </div>
     </section>
 
-    <section class="feature">
+    <section class="feature" id="f-editor" data-nav="Editor">
       <div class="wrap wide feature-in">
         <div class="copy reveal">
           <p class="chip"><span class="dot"></span>Editor</p>
           <h2>The final touches.</h2>
-          <p class="lede">Click the pencil on a capture to open it. Cover what’s private, point at what matters, put it on a background.</p>
+          <p class="lede">Click the pencil on a capture to open it and edit it by adding annotations, covering secrets or add a backdrop.</p>
           <ol class="how" aria-label="How it works"><li><kbd>⇧⌘R</kbd><span>Redact emails, phone numbers and keys</span></li><li><kbd>A R T N</kbd><span>Arrows, boxes, text, numbered steps</span></li><li><kbd>⌥⌘B</kbd><span>Background, corners and shadow</span></li></ol>
-          <ul class="facts"><li>Covers are solid boxes: a short blurred word can sometimes be read back.</li><li>13 tools, each on a single key, with undo, crop, blur and pixelate.</li><li>Turn on <strong>Redact automatically</strong> and private data is covered before anything is copied or saved.</li></ul>
+          <ul class="facts"><li>Covers are solid boxes: a short blurred word can sometimes be read back.</li><li>16 tools, each on a single key, in one sidebar grouped by what they do: shapes, drawing, text, focus and privacy.</li><li>Turn on <strong>Redact automatically</strong> and private data is covered before anything is copied or saved.</li></ul>
         </div>
         <figure class="media demo-mini reveal" data-demo-figure>
-          <div class="viewfinder">
+          <div class="viewfinder">  
             <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
             <div class="stage" data-modes="editor,area" data-start="editor" data-content="billing" role="application" aria-label="Interactive demo of the OpenShot Y editor on a mock Mac screen: redact, background and drawing tools."><img class="stage-fallback" src="/openshot/media/editor.jpg" alt="" width="1280" height="800"></div>
           </div>
@@ -145,7 +145,26 @@
       </div>
     </section>
 
-    <section class="feature flip">
+    <section class="feature flip" id="f-frames" data-nav="Frames">
+      <div class="wrap wide feature-in">
+        <div class="copy reveal">
+          <p class="chip"><span class="dot"></span>Editor · Frames and focus</p>
+          <h2>Dress it up. Point it out.</h2>
+          <p class="lede">Put the screenshot in a macOS window with a title of your choice, on a gradient, your wallpaper or behind frosted glass. Then dim everything that doesn't matter.</p>
+          <ol class="how" aria-label="How it works"><li><kbd>Window</kbd><span>Title bar, traffic lights and an editable title</span></li><li><kbd>Glass</kbd><span>A frosted border that blurs what's behind it</span></li><li><kbd>S M K</kbd><span>Spotlight, magnifier and callout bubbles</span></li></ol>
+          <ul class="facts"><li>Gradients come linear, radial or as a soft mesh, in 25 presets or your own two colours.</li><li>Light or dark title bar, with the traffic lights on the left or the right.</li><li><strong>Wallpaper</strong> uses what's actually on your desktop, including dynamic and Photos wallpapers.</li><li>Window and glass also work with no background at all, for a transparent PNG.</li><li>Spotlights merge into one dimmed area; arrows and text stay bright on top.</li></ul>
+        </div>
+        <figure class="media demo-mini reveal" data-demo-figure>
+          <div class="viewfinder">
+            <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+            <div class="stage" data-modes="frames" data-start="frames" data-content="billing" role="application" aria-label="Interactive demo of the editor's window frame, glass frame, spotlight, callout and magnifier on a mock Mac screen."></div>
+          </div>
+          <div class="demo-bar"><p class="demo-hint" aria-live="polite"></p><div class="demo-modes" role="group" aria-label="Try it"></div></div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="feature" id="f-scrolling" data-nav="Scrolling">
       <div class="wrap wide feature-in">
         <div class="copy reveal">
           <p class="chip"><span class="dot"></span>Scrolling capture · <kbd>⌥⇧4</kbd></p>
@@ -164,6 +183,26 @@
       </div>
     </section>
 
+
+    <section class="feature flip" id="f-pin" data-nav="Pin">
+      <div class="wrap wide feature-in">
+        <div class="copy reveal">
+          <p class="chip"><span class="dot"></span>Pin</p>
+          <h2>Keep it in view while you work.</h2>
+          <p class="lede">Pin a screenshot and it floats above every window. Copy an invoice into an expense form, follow a design while you build it, or keep the error message in sight while you search for it.</p>
+          <ol class="how" aria-label="How it works"><li><kbd>⌥⇧1</kbd><span>Capture what you need to keep in sight</span></li><li><kbd>pin</kbd><span>Click the pin on the preview</span></li><li><kbd>drag</kbd><span>Move it, scroll to resize, double-click to close</span></li></ol>
+          <ul class="facts"><li>Stays on top on every Space, even over full-screen apps.</li><li>Right-click for Copy, Save, Annotate, opacity and actual size.</li><li>Pin as many as you like, from the preview, the editor or History.</li></ul>
+        </div>
+        <figure class="media demo-mini reveal" data-demo-figure>
+          <div class="viewfinder">
+            <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+            <div class="stage" data-modes="area" data-start="pin" data-content="expense" role="application" aria-label="Interactive demo of Pin: capture the invoices on a mock Mac screen, pin them, then fill in an expense form that covers the original window."></div>
+          </div>
+          <div class="demo-bar"><p class="demo-hint" aria-live="polite"></p><div class="demo-modes" role="group" aria-label="Try it"></div></div>
+        </figure>
+      </div>
+    </section>
+
   </div>
 
   <section class="more">
@@ -174,7 +213,7 @@
         <li><svg aria-hidden="true"><use href="#i-file"/></svg><h3>Useful file names</h3><p><code>Safari – Pull requests 2026-11-18.png</code>, sorted into folders by day, month or app if you like.</p></li>
         <li><svg aria-hidden="true"><use href="#i-text"/></svg><h3>Copy any text</h3><p>Select an area and the text in it goes to the clipboard, even from images and videos.</p></li>
         <li><svg aria-hidden="true"><use href="#i-grid"/></svg><h3>All-in-One</h3><p><kbd>⌥⇧0</kbd> opens every mode from one crosshair. Switch with the number keys.</p></li>
-        <li><svg aria-hidden="true"><use href="#i-pin"/></svg><h3>Pin</h3><p>Keep a screenshot floating above your windows while you copy values from it.</p></li>
+        <li><svg aria-hidden="true"><use href="#i-status"/></svg><h3>Only when you need it</h3><p>Turn off <em>Stay in menu bar</em>: the app opens for a capture and quits after. Shortcuts still work.</p></li>
         <li><svg aria-hidden="true"><use href="#i-history"/></svg><h3>History</h3><p>Your last 100 captures, ready to copy, pin or open again.</p></li>
         <li><svg aria-hidden="true"><use href="#i-clock"/></svg><h3>Self-timer</h3><p>Select first, then a 3, 5 or 10 second countdown so you can open a menu.</p></li>
         <li><svg aria-hidden="true"><use href="#i-desk"/></svg><h3>Hide desktop icons</h3><p>Clean full-screen shots without touching Finder.</p></li>
@@ -187,6 +226,7 @@
       <div class="copy reveal">
         <h2>Lives in the menu bar. Stays out of the way.</h2>
         <p>No Dock icon and no main window. Everything is one click on the aperture icon, or one shortcut away.</p>
+        <p>Rather not have it running at all? Turn off <strong>Stay in menu bar</strong>: opening the app starts a capture, and it quits a few seconds after you're done. Your shortcuts keep working, through a tiny background helper.</p>
         <table class="keys">
           <caption class="visually-hidden">Default shortcuts</caption>
           <tbody>
@@ -234,31 +274,6 @@
     </div>
   </section>
 
-  <section class="install" id="install">
-    <div class="wrap">
-      <h2 class="reveal">Install in a minute</h2>
-      <ol class="steps reveal">
-        <li>
-          <h3>Download and drag to Applications</h3>
-          <p><a href="/openshot/downloads/OpenShot-Y-1.0.0.dmg">OpenShot-Y-1.0.0.dmg</a>, 2.7&nbsp;MB (<a href="/openshot/downloads/OpenShot-Y-1.0.0.dmg.sha256">SHA-256</a>). Open it and drag OpenShot Y onto the Applications folder.</p>
-        </li>
-        <li>
-          <h3>Allow it to open</h3>
-          <p>This version isn't notarized by Apple yet, so macOS blocks it the first time. Go to <strong>System Settings › Privacy &amp; Security</strong> and click <strong>Open Anyway</strong>.</p>
-          <p class="note">No such button, or macOS says the app is damaged? Run this once in Terminal, then open OpenShot Y again:</p>
-          <div class="cmd">
-            <code id="xattr">xattr -dr com.apple.quarantine /Applications/OpenShot-Y.app</code>
-            <button type="button" class="copy reveal" data-copy="xattr" aria-label="Copy command"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button>
-          </div>
-        </li>
-        <li>
-          <h3>Allow Screen Recording</h3>
-          <p>macOS asks the first time you capture. Allow it, then quit and reopen OpenShot Y. The aperture icon appears in the menu bar.</p>
-        </li>
-      </ol>
-      <p class="cta-again"><a class="btn" href="/openshot/downloads/OpenShot-Y-1.0.0.dmg"><svg aria-hidden="true"><use href="#i-down"/></svg>Download OpenShot Y 1.0.0</a></p>
-    </div>
-  </section>
 
   <section class="faq">
     <div class="wrap">
@@ -273,7 +288,11 @@
       </details>
       <details>
         <summary>Why does macOS say it can't check the app?</summary>
-        <p>1.0.0 is signed but not yet notarized by Apple. The install steps above show how to open it anyway; you only do it once.</p>
+        <p>0.1.1 is signed but not yet notarized by Apple. The <a href="/openshot/install.html">install steps</a> show how to open it anyway; you only do it once.</p>
+      </details>
+      <details>
+        <summary>Does it have to keep running?</summary>
+        <p>No. By default it lives in the menu bar, but with <em>Stay in menu bar</em> turned off it only runs while you capture: it opens, shows the preview, and quits once the preview, editor and any pins are closed. A small helper keeps your keyboard shortcuts working in the meantime. Hold <kbd>⌥</kbd> while opening the app to get Settings.</p>
       </details>
       <details>
         <summary>Which permissions does it need?</summary>
@@ -285,18 +304,20 @@
 
 <footer class="site-footer">
   <div class="wrap wide footer-in">
-    <a class="name" href="/openshot/"><img src="/openshot/icon.svg" alt="" width="20" height="20">OpenShot Y 1.0.0</a>
+    <a class="name" href="/openshot/"><img src="/openshot/icon.svg" alt="" width="20" height="20">OpenShot Y 0.1.1</a>
     <nav aria-label="Footer">
+      <a href="/openshot/install.html">Install</a>
       <a href="/openshot/docs.html">Manual</a>
-      <a href="/openshot/downloads/OpenShot-Y-1.0.0.dmg">Download</a>
+      <a href="/openshot/downloads/OpenShot-Y-0.1.1.dmg">Download</a>
       <a href="https://www.albertorota.dev">Made by Alberto Rota</a>
     </nav>
   </div>
 </footer>
 
 <script src="/openshot/capture-title.js?v=1" defer></script>
-<script src="/openshot/demo-editor.js?v=2" defer></script>
-<script src="/openshot/demo.js?v=3" defer></script>
+<script src="/openshot/feature-nav.js?v=2" defer></script>
+<script src="/openshot/demo-editor.js?v=5" defer></script>
+<script src="/openshot/demo.js?v=10" defer></script>
 <script>
   // Clips play only while visible (saves battery); people who ask for reduced motion get the still
   // poster and normal video controls instead.

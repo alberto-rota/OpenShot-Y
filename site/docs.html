@@ -14,17 +14,22 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="canonical" href="https://www.albertorota.dev/openshot/docs.html">
-<link rel="stylesheet" href="/openshot/style.css?v=4">
+<link rel="stylesheet" href="/openshot/style.css?v=11">
 </head>
 <body>
-<div class="wrap">
-  <header class="nav">
-    <a class="name" href="/openshot/"><img src="/openshot/icon.svg" alt="">OpenShot Y</a>
-    <nav>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="name" href="/openshot/"><img src="/openshot/icon.svg" alt="" width="26" height="26">OpenShot Y</a>
+    <nav aria-label="Main">
+      <a href="/openshot/#features">Features</a>
+      <a href="/openshot/install.html">Install</a>
       <a href="/openshot/docs.html" aria-current="page">Manual</a>
-      <a href="/openshot/#install">Install</a>
+      <a class="btn small" href="/openshot/downloads/OpenShot-Y-0.1.1.dmg">Download</a>
     </nav>
-  </header>
+  </div>
+</header>
+
+<div class="wrap">
 
   <div class="manual">
     <ol class="toc">
@@ -51,11 +56,11 @@
     <section id="install">
       <h2><span class="hnum">01</span>Install</h2>
       <ol class="steps">
-        <li>Open <code>OpenShot-Y-1.0.0.dmg</code> and drag OpenShot Y onto Applications.</li>
+        <li>Open <code>OpenShot-Y-0.1.1.dmg</code> and drag OpenShot Y onto Applications.</li>
         <li>Open it from Applications. An aperture icon appears in the menu bar. OpenShot Y has no Dock icon and no main window.</li>
-        <li>If macOS says it can't verify the developer, click <em>Done</em>, go to System Settings › Privacy &amp; Security, scroll to <em>Security</em> and click <em>Open Anyway</em>, then confirm. You only do this once. (1.0.0 is signed but not yet notarized by Apple.) If there's no <em>Open Anyway</em> button, or macOS says OpenShot Y is damaged, run <code>xattr -dr com.apple.quarantine /Applications/OpenShot-Y.app</code> in Terminal and open it again. This only removes the "downloaded from the internet" flag from OpenShot Y.</li>
+        <li>If macOS says it can't verify the developer, click <em>Done</em>, go to System Settings › Privacy &amp; Security, scroll to <em>Security</em> and click <em>Open Anyway</em>, then confirm. You only do this once. (0.1.1 is signed but not yet notarized by Apple.) If there's no <em>Open Anyway</em> button, or macOS says OpenShot Y is damaged, run <code>xattr -dr com.apple.quarantine /Applications/OpenShot-Y.app</code> in Terminal and open it again. This only removes the "downloaded from the internet" flag from OpenShot Y.</li>
         <li>To have it start when you log in: Settings › General › <em>Launch at login</em>.</li>
-        <li>Don't want it running all the time? Turn off Settings › General › <em>Stay in menu bar</em>. Opening OpenShot-Y then starts a capture straight away, and the app quits once the screenshot is saved. Your keyboard shortcuts keep working: a small invisible helper (listed as a login item) listens for them and opens the app when you press one. Hold <kbd>⌥</kbd> while opening it to get Settings instead.</li>
+        <li>Don't want it running all the time? Turn off Settings › General › <em>Stay in menu bar</em>. Opening OpenShot-Y then starts a capture straight away, and the app quits a few seconds after the preview card, editor and any pins are closed (its menu bar icon works until then). Your keyboard shortcuts keep working: a small invisible helper (listed as a login item) listens for them and opens the app when you press one. Hold <kbd>⌥</kbd> while opening it to get Settings instead.</li>
       </ol>
       <p>Requires macOS 15 Sequoia or later. The same download runs on Apple silicon and Intel Macs.</p>
     </section>
@@ -167,14 +172,16 @@
         <tr><td><kbd>A</kbd> <kbd>L</kbd></td><td>Arrow, line</td></tr>
         <tr><td><kbd>R</kbd> <kbd>F</kbd> <kbd>O</kbd></td><td>Rectangle, filled rectangle, ellipse</td></tr>
         <tr><td><kbd>P</kbd> <kbd>H</kbd></td><td>Pen, highlighter</td></tr>
-        <tr><td><kbd>T</kbd> <kbd>N</kbd></td><td>Text, numbered counter</td></tr>
+        <tr><td><kbd>T</kbd> <kbd>K</kbd> <kbd>N</kbd></td><td>Text, callout bubble, numbered counter</td></tr>
+        <tr><td><kbd>S</kbd> <kbd>M</kbd></td><td>Spotlight (dims everything else), magnifier (drag from the centre outwards)</td></tr>
         <tr><td><kbd>B</kbd> <kbd>X</kbd></td><td>Blur, pixelate</td></tr>
         <tr><td><kbd>C</kbd></td><td>Crop (<kbd>Return</kbd> applies)</td></tr>
         <tr><td><kbd>⇧⌘R</kbd> <kbd>⇧⌘B</kbd></td><td>Redact sensitive text, balance padding</td></tr>
         <tr><td><kbd>⌘Z</kbd> <kbd>⇧⌘Z</kbd></td><td>Undo, redo</td></tr>
         <tr><td><kbd>⇧⌘C</kbd> <kbd>⌘S</kbd> <kbd>⇧⌘S</kbd></td><td>Copy, save, save as</td></tr>
       </table>
-      <p><em>Background</em> puts the screenshot on a backdrop with padding, rounded corners, shadow and a fixed aspect ratio if you need one.</p>
+      <p>Every tool and option is in the sidebar on the right, grouped by feature, with Undo, Copy and Save at the bottom.</p>
+      <p><em>Background</em> puts the screenshot on a gradient (linear, radial or mesh), a colour, a picture, your wallpaper or a blurred copy of itself, with padding, rounded corners, shadow and a fixed aspect ratio if you need one. <em>Window</em> puts it in a macOS-style window with the traffic lights on the left or right, a light or dark title bar and a title you can edit. <em>Glass Frame</em> adds a frosted border that blurs the background behind it.</p>
     </section>
 
     <section id="redact">
@@ -262,9 +269,9 @@ open build/OpenShot-Y.app</pre>
   </div>
 
   <footer>
-    <span>OpenShot Y 1.0.0</span>
+    <span>OpenShot Y 0.1.1</span>
     <a href="/openshot/">Overview</a>
-    <a href="/openshot/downloads/OpenShot-Y-1.0.0.dmg">Download</a>
+    <a href="/openshot/downloads/OpenShot-Y-0.1.1.dmg">Download</a>
   </footer>
 </div>
 </body>

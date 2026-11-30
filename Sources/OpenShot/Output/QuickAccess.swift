@@ -11,6 +11,7 @@ final class QuickAccess {
     private let maxPanels = 6
 
     var canRestore: Bool { !recentlyClosed.isEmpty }
+    var isShowing: Bool { !panels.isEmpty }
 
     func show(_ item: CaptureItem) {
         if panels.isEmpty { screen = NSScreen.underMouse }

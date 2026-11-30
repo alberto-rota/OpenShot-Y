@@ -46,7 +46,8 @@ underneath it. Scroll to step up to the next size, click to take it.
 Double-click the preview to open the editor: arrows, boxes, text, numbered steps, highlighter, blur
 and crop. **Redact** (<kbd>⇧⌘R</kbd>) finds email addresses, phone and card numbers, IBANs and API
 keys and covers them. **Background** puts the shot on a gradient, a colour or your wallpaper, with
-rounded corners and a shadow.
+rounded corners and a shadow. Put it in a macOS-style window with a title you choose, add a frosted glass
+frame, and use **Spotlight**, the **magnifier** and **callouts** to point at what matters.
 
 ### Whole pages in one image
 
@@ -69,7 +70,7 @@ of repeating it on every screen.
 
 ## Install
 
-1. Download [OpenShot-Y-1.0.0.dmg](https://albertorota.dev/openshot/download), open it and drag
+1. Download [OpenShot-Y-0.1.1.dmg](https://albertorota.dev/openshot/download), open it and drag
    OpenShot-Y into Applications.
 2. Open it. This version isn't notarized by Apple yet, so the first time macOS will refuse. Go to
    **System Settings › Privacy & Security** and click **Open Anyway**. If that button isn't there, or

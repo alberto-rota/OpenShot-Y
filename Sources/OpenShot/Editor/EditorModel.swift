@@ -3,7 +3,7 @@ import CoreImage
 import CoreImage.CIFilterBuiltins
 
 enum Tool: String, CaseIterable, Identifiable {
-    case select, arrow, line, rect, filledRect, ellipse, pen, highlighter, text, counter, blur, pixelate, crop
+    case select, arrow, line, rect, filledRect, ellipse, pen, highlighter, text, callout, counter, spotlight, magnifier, blur, pixelate, crop
 
     var id: String { rawValue }
 
@@ -18,7 +18,10 @@ enum Tool: String, CaseIterable, Identifiable {
         case .pen: return "pencil.tip"
         case .highlighter: return "highlighter"
         case .text: return "textformat"
+        case .callout: return "text.bubble"
         case .counter: return "1.circle"
+        case .spotlight: return "flashlight.on.fill"
+        case .magnifier: return "plus.magnifyingglass"
         case .blur: return "drop.halffull"
         case .pixelate: return "square.grid.3x3.fill"
         case .crop: return "crop"
@@ -36,7 +39,10 @@ enum Tool: String, CaseIterable, Identifiable {
         case .pen: return "Pen (P)"
         case .highlighter: return "Highlighter (H)"
         case .text: return "Text (T)"
+        case .callout: return "Callout: text in a bubble (K)"
         case .counter: return "Counter (N)"
+        case .spotlight: return "Spotlight: dim everything else (S)"
+        case .magnifier: return "Magnifier: drag from the centre outwards (M)"
         case .blur: return "Blur (B)"
         case .pixelate: return "Pixelate (X)"
         case .crop: return "Crop (C), Return to apply"
@@ -54,7 +60,10 @@ enum Tool: String, CaseIterable, Identifiable {
         case .pen: return "p"
         case .highlighter: return "h"
         case .text: return "t"
+        case .callout: return "k"
         case .counter: return "n"
+        case .spotlight: return "s"
+        case .magnifier: return "m"
         case .blur: return "b"
         case .pixelate: return "x"
         case .crop: return "c"
@@ -73,6 +82,8 @@ enum Tool: String, CaseIterable, Identifiable {
         case .highlighter: return .highlighter
         case .blur: return .blur
         case .pixelate: return .pixelate
+        case .spotlight: return .spotlight
+        case .magnifier: return .magnifier
         default: return nil
         }
     }
@@ -80,7 +91,7 @@ enum Tool: String, CaseIterable, Identifiable {
 
 /// Feature groups the editor toolbar shows tools in, left to right.
 enum ToolGroup: String, CaseIterable, Identifiable {
-    case adjust, shapes, draw, annotate, privacy
+    case adjust, shapes, draw, annotate, focus, privacy
 
     var id: String { rawValue }
 
@@ -90,7 +101,19 @@ enum ToolGroup: String, CaseIterable, Identifiable {
         case .shapes: return "Shapes"
         case .draw: return "Draw"
         case .annotate: return "Annotate"
+        case .focus: return "Focus"
         case .privacy: return "Privacy"
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .adjust: return "crop"
+        case .shapes: return "square.on.circle"
+        case .draw: return "pencil.tip"
+        case .annotate: return "textformat"
+        case .focus: return "scope"
+        case .privacy: return "eye.slash"
         }
     }
 
@@ -99,7 +122,8 @@ enum ToolGroup: String, CaseIterable, Identifiable {
         case .adjust: return [.select, .crop]
         case .shapes: return [.arrow, .line, .rect, .filledRect, .ellipse]
         case .draw: return [.pen, .highlighter]
-        case .annotate: return [.text, .counter]
+        case .annotate: return [.text, .callout, .counter]
+        case .focus: return [.spotlight, .magnifier]
         case .privacy: return [.blur, .pixelate]
         }
     }
@@ -107,7 +131,7 @@ enum ToolGroup: String, CaseIterable, Identifiable {
 
 /// One annotation. All geometry is in image pixel coordinates, top-left origin.
 struct Annotation: Identifiable {
-    enum Kind { case arrow, line, rect, filledRect, ellipse, pen, highlighter, text, counter, blur, pixelate }
+    enum Kind { case arrow, line, rect, filledRect, ellipse, pen, highlighter, text, callout, counter, spotlight, magnifier, blur, pixelate }
 
     let id: UUID
     var kind: Kind
@@ -139,6 +163,8 @@ struct Annotation: Identifiable {
     }
 
     var counterRadius: CGFloat { fontSize * 0.75 }
+    /// Magnifier: `start` is the centre, `end` a point on the edge.
+    var magnifierRadius: CGFloat { hypot(end.x - start.x, end.y - start.y) }
 
     var bounds: CGRect {
         switch kind {
@@ -149,6 +175,11 @@ struct Annotation: Identifiable {
             return CGRect(x: minX, y: minY, width: maxX - minX, height: maxY - minY).insetBy(dx: -pad, dy: -pad)
         case .text:
             return CGRect(origin: start, size: AnnotationRenderer.textSize(self))
+        case .callout:
+            return AnnotationRenderer.calloutRect(self)
+        case .magnifier:
+            let r = magnifierRadius
+            return CGRect(x: start.x - r, y: start.y - r, width: 2 * r, height: 2 * r).insetBy(dx: -width, dy: -width)
         case .counter:
             let r = counterRadius
             return CGRect(x: start.x - r, y: start.y - r, width: 2 * r, height: 2 * r)
@@ -160,6 +191,7 @@ struct Annotation: Identifiable {
     var isMeaningful: Bool {
         switch kind {
         case .pen, .highlighter: return points.count > 1
+        case .magnifier: return magnifierRadius > 8
         default: return hypot(end.x - start.x, end.y - start.y) > 3
         }
     }
@@ -283,6 +315,16 @@ final class EditorModel: ObservableObject {
         self.item = item
         self.scale = item.scale
         self.baseImage = item.image
+        backdrop.windowTitle = item.context.window ?? item.context.app ?? "Untitled"
+        // The wallpaper file often can't be read (deleted, dynamic, photos); capture it as shown instead.
+        if Backdrop.wallpaperFile() == nil {
+            Task { @MainActor [weak self] in
+                guard await Backdrop.captureWallpaper() != nil, let self else { return }
+                self.backgroundCache = nil
+                self.objectWillChange.send()
+                self.redraw?()
+            }
+        }
     }
 
     /// Font size in points, derived from the stroke width.
@@ -347,8 +389,10 @@ final class EditorModel: ObservableObject {
     func renderContent(extra: Annotation? = nil) {
         NSImage(cgImage: baseImage, size: imageRect.size)
             .draw(in: imageRect, from: .zero, operation: .copy, fraction: 1, respectFlipped: true, hints: nil)
-        for a in annotations { AnnotationRenderer.draw(a, base: baseImage, effects: effects, scale: scale) }
-        if let extra { AnnotationRenderer.draw(extra, base: baseImage, effects: effects, scale: scale) }
+        let all = annotations + (extra.map { [$0] } ?? [])
+        // Spotlights first, all together, so the other annotations stay bright on top of the dimming.
+        AnnotationRenderer.drawSpotlights(all.filter { $0.kind == .spotlight }, in: imageRect, scale: scale)
+        for a in all where a.kind != .spotlight { AnnotationRenderer.draw(a, base: baseImage, effects: effects, scale: scale) }
     }
 
     /// The final image with annotations burned in.
@@ -451,16 +495,23 @@ final class EditorModel: ObservableObject {
 
     /// What the canvas shows, in image pixels: the full output size and where the screenshot sits in it.
     var composition: (size: CGSize, imageRect: CGRect) {
-        backdrop.enabled ? backdrop.layout(imageSize: imageRect.size, scale: scale) : (imageRect.size, imageRect)
+        backdrop.isActive ? backdrop.layout(imageSize: imageRect.size, scale: scale) : (imageRect.size, imageRect)
+    }
+
+    /// The screenshot's rounded shape in image pixels: taller than the image when a window title bar sits above it.
+    var contentClipRect: CGRect {
+        guard backdrop.isActive else { return imageRect }
+        let t = backdrop.titleBarHeight(scale: scale)
+        return CGRect(x: 0, y: -t, width: imageRect.width, height: imageRect.height + t)
     }
 
     var contentCornerRadius: CGFloat {
-        backdrop.enabled ? backdrop.cornerRadiusPixels(scale: scale, imageSize: imageRect.size) : 0
+        backdrop.isActive ? backdrop.cornerRadiusPixels(scale: scale, imageSize: imageRect.size) : 0
     }
 
     /// The background (fill + shadow) at a preview resolution, cached until a setting or the image changes.
     func backgroundPreview() -> CGImage? {
-        guard backdrop.enabled else { return nil }
+        guard backdrop.isActive else { return nil }
         let comp = composition
         let key = BackgroundKey(backdrop: backdrop, size: comp.size, base: ObjectIdentifier(baseImage))
         if let c = backgroundCache, c.key == key { return c.image }

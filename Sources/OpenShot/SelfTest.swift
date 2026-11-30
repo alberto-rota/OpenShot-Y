@@ -1,5 +1,6 @@
 #if SELFTEST
 import AppKit
+import SwiftUI
 import UniformTypeIdentifiers
 
 /// Test-only entry points, compiled with -DSELFTEST. Never part of a release build.
@@ -207,6 +208,39 @@ enum SelfTest {
             model.backdrop.aspect = .sixteenNine
             model.backdrop.angle = 45
             try? await Task.sleep(for: .milliseconds(200)); shot("gradient-169")
+            model.backdrop.aspect = .auto
+            model.backdrop.window = true
+            model.backdrop.windowTitle = "Safari — Pull requests"
+            model.backdrop.gradientStyle = .mesh
+            model.backdrop.preset = 11
+            try? await Task.sleep(for: .milliseconds(200)); shot("window-mesh")
+            model.backdrop.enabled = false      // window frame alone: no background fill
+            try? await Task.sleep(for: .milliseconds(200)); shot("window-no-background")
+            log("window without background active: \(model.backdrop.isActive)")
+            model.backdrop.enabled = true
+            model.backdrop.glass = 20
+            model.backdrop.windowAppearance = .dark
+            model.backdrop.lightsOnRight = true
+            model.backdrop.gradientStyle = .radial
+            try? await Task.sleep(for: .milliseconds(200)); shot("glass-dark-radial")
+            let px = s
+            model.annotations = [
+                Annotation(kind: .spotlight, start: CGPoint(x: 60 * px, y: 40 * px), end: CGPoint(x: 260 * px, y: 120 * px),
+                           color: .systemRed, width: 4 * px, fontSize: 24 * px),
+                Annotation(kind: .magnifier, start: CGPoint(x: 420 * px, y: 200 * px), end: CGPoint(x: 480 * px, y: 200 * px),
+                           color: .systemOrange, width: 4 * px, fontSize: 24 * px),
+                Annotation(kind: .callout, start: CGPoint(x: 280 * px, y: 50 * px), color: .systemBlue,
+                           width: 4 * px, fontSize: 24 * px, text: "Look here"),
+            ]
+            try? await Task.sleep(for: .milliseconds(200)); shot("annotations")
+            let panel = NSHostingView(rootView: EditorInspector(model: model).frame(width: 260).padding(14)
+                .background(Color(nsColor: .windowBackgroundColor)))
+            panel.frame = CGRect(origin: .zero, size: panel.fittingSize)
+            panel.layoutSubtreeIfNeeded()
+            if let r = panel.bitmapImageRepForCachingDisplay(in: panel.bounds) {
+                panel.cacheDisplay(in: panel.bounds, to: r)
+                try? r.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: a[1] + "/sidebar-lower.png"))
+            }
             log("editor rendered")
             window.close()
         default:

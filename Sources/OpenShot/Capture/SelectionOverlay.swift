@@ -418,6 +418,7 @@ final class SelectionView: NSView {
     private var detectCandidates: [DetectCandidate] = []
     private var detectIndex = 0
     private static var preferredKind: String?   // the size the user last scrolled to, kept while moving
+    private var detectStepped = false            // the current candidate was scrolled to, not picked automatically
     private var scrollAccumulator: CGFloat = 0
     var isDragging: Bool { selection != nil }
     var detectCandidateCount: Int { detectCandidates.count }
@@ -657,6 +658,7 @@ final class SelectionView: NSView {
 
     func intentChanged() {
         detectCandidates = []
+        detectStepped = false
         if overlay?.intent == .detect, let m = mouse { requestDetect(at: m) }
         needsDisplay = true
     }
@@ -666,6 +668,7 @@ final class SelectionView: NSView {
         guard !detectCandidates.isEmpty else { return }
         detectIndex = max(0, min(detectCandidates.count - 1, detectIndex + delta))
         Self.preferredKind = detectCandidates[detectIndex].kind
+        detectStepped = true
         if let t = padTarget { requestPadPreview(t) }
         needsDisplay = true
     }
@@ -700,8 +703,11 @@ final class SelectionView: NSView {
         guard overlay?.intent == .detect else { return }
         let previous = currentCandidate
         detectCandidates = list
-        if let prev = previous, let same = list.firstIndex(of: prev) {
-            detectIndex = same                                     // still over the same thing
+        // Keep the current candidate only if the user scrolled to it. An automatic pick made on the way in
+        // (the pointer often crosses a panel's empty space first) would otherwise stick as the pointer moves
+        // onto a line inside that panel, since the panel is still one of the candidates there.
+        if detectStepped, let prev = previous, let same = list.firstIndex(of: prev) {
+            detectIndex = same                                     // still over the size the user picked
         } else if let kind = Self.preferredKind, let i = list.firstIndex(where: { $0.kind == kind }) {
             detectIndex = i                                        // keep the size the user picked
         } else {

@@ -14,6 +14,10 @@ enum OneShot {
     static let mainID = "app.openshot.OpenShot"
     private static let helper = SMAppService.loginItem(identifier: "app.openshot.OpenShot.Helper")
     private static var timer: Timer?
+    /// When the app last had something on screen; it quits a few seconds after, so the menu bar icon
+    /// can still be clicked (Settings, another capture).
+    private static var lastBusy = Date()
+    private static let grace: TimeInterval = 4
 
     /// True while the helper owns the global shortcuts, so this app must not register them too.
     static var helperOwnsHotKeys: Bool { isActive && helper.status == .enabled }
@@ -44,7 +48,12 @@ enum OneShot {
     /// The app was opened again while still running (e.g. the editor is open).
     static func reopen() {
         guard isActive else { return }
-        perform(.allInOne)
+        if NSEvent.modifierFlags.contains(.option) {
+            SettingsWindowController.show()
+            watch()
+        } else {
+            perform(.allInOne)
+        }
     }
 
     private static func perform(_ a: ShortcutAction) {
@@ -91,6 +100,7 @@ enum OneShot {
 
     /// Polls in the default run-loop mode, so it pauses while the status menu is open.
     private static func watch() {
+        lastBusy = Date()
         guard timer == nil else { return }
         let t = Timer(timeInterval: 0.4, repeats: true) { _ in
             MainActor.assumeIsolated { quitIfIdle() }
@@ -100,11 +110,14 @@ enum OneShot {
     }
 
     private static func quitIfIdle() {
-        guard isActive, CaptureCoordinator.shared.isIdle, !Toast.isShowing, NSApp.modalWindow == nil else { return }
+        guard isActive else { return }
         let userWindowOpen = NSApp.windows.contains { w in
             w.isVisible && (w.styleMask.contains(.titled) || w is PinWindow)
         }
-        guard !userWindowOpen else { return }
+        let busy = !CaptureCoordinator.shared.isIdle || Toast.isShowing || NSApp.modalWindow != nil
+            || QuickAccess.shared.isShowing || userWindowOpen
+        if busy { lastBusy = Date(); return }
+        guard Date().timeIntervalSince(lastBusy) >= grace else { return }
         timer?.invalidate()
         timer = nil
         NSApp.terminate(nil)

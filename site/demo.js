@@ -80,6 +80,20 @@
         </div>
       </div>
     </div>`;
+  // Pin demo: the expense app that opens on top of Billing, so the invoices are out of sight.
+  const EXPENSE = `
+    <div class="win xp" hidden>
+      <div class="win-bar"><i></i><i></i><i></i><span>Expenses — New report</span></div>
+      <div class="xp-body">
+        <h4>New expense</h4>
+        <p class="muted">Get reimbursed for the Acme Cloud subscription.</p>
+        <div class="xp-f"><span>Vendor</span><div class="xp-in done">Acme Cloud</div></div>
+        <div class="xp-f"><span>Invoice number</span><button type="button" class="xp-in" data-val="INV-1042"></button></div>
+        <div class="xp-f"><span>Invoice date</span><button type="button" class="xp-in" data-val="Nov 1, 2026"></button></div>
+        <div class="xp-f"><span>Amount</span><button type="button" class="xp-in" data-val="$1,280.00"></button></div>
+        <div class="xp-actions"><span class="xp-note">Copy the details from the invoice.</span><button type="button" class="xp-submit" disabled>Submit report</button></div>
+      </div>
+    </div>`;
   const SCREEN = content => `
     <div class="scr">
       <div class="desk" data-d="Screen">
@@ -88,6 +102,7 @@
           <span class="mb-tray"><button type="button" class="mb-icon" aria-label="OpenShot Y menu"><svg><use href="#i-status"/></svg></button><svg><use href="#i-batt"/></svg><span>9:41</span></span>
         </div>
         ${content === 'activity' ? ACTIVITY : BILLING}
+        ${content === 'expense' ? EXPENSE : ''}
       </div>
       <div class="icons"></div>
       <div class="pins"></div>
@@ -239,7 +254,8 @@
     // ---------- overlay state (SelectionView) ----------
     let intent = null, windowMode = false, modeBar = false;
     let mouse = null, dragStart = null, selection = null, hovered = null, pad = null;
-    let cands = [], ci = 0, preferredKind = null, scrollAcc = 0;
+    // stepped: the current size was picked by scrolling, so it's kept while the pointer stays over it.
+    let cands = [], ci = 0, preferredKind = null, scrollAcc = 0, stepped = false;
     const TITLES = { area: 'Capture Area', window: 'Capture Window', detect: 'Detect & Capture', ocr: 'Capture Text (OCR)', scrolling: 'Scrolling Capture', timer: 'Self-Timer Capture', record: 'Record Screen', recordGIF: 'Record GIF' };
     const supportsAutoPadFor = i => i === 'area' || i === 'detect';
     const autoPadActive = () => supportsAutoPadFor(intent) && !windowMode && autoPad;
@@ -272,14 +288,15 @@
       intent = newIntent;
       windowMode = ['window', 'record', 'recordGIF'].includes(newIntent);
       selection = dragStart = hovered = pad = null;
-      cands = []; customPadding = null;
+      cands = []; customPadding = null; stepped = false;
       loupeIn.replaceChildren(cloneDesk());
       ov.hidden = false;
       stage.dataset.mode = newIntent;
       syncButtons();
       renderBar();
-      const r = stage.getBoundingClientRect();
-      if (r.top < 0 || r.bottom > innerHeight) stage.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      // Bring the screen fully into view, counting the page's fixed top bar.
+      const r = stage.getBoundingClientRect(), bar = document.querySelector('.topbar')?.getBoundingClientRect().bottom || 0;
+      if (r.top < bar || r.bottom > innerHeight) stage.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
       coach();
       refresh();
     }
@@ -307,7 +324,7 @@
       intent = m;
       windowMode = ['window', 'record', 'recordGIF'].includes(m);
       stage.dataset.mode = m;
-      cands = []; selection = null; pad = null;
+      cands = []; selection = null; pad = null; stepped = false;
       if (m === 'detect') detect();
       refreshHover(); updatePad(); renderBar(); coach(); refresh();
     }
@@ -395,7 +412,9 @@
       list.push({ el: desk, kind: 'Display', rect: BOUNDS });
       const prev = cands[ci];
       cands = list;
-      let i = prev ? list.findIndex(c => c.el === prev.el) : -1;
+      // Keep the suggestion only if it was scrolled to. Otherwise a panel picked up on the way in (the
+      // pointer crosses the gaps first) would stick as the pointer moves onto a line inside it.
+      let i = prev && stepped ? list.findIndex(c => c.el === prev.el) : -1;
       if (i < 0 && preferredKind) i = list.findIndex(c => c.kind === preferredKind);
       if (i < 0) i = list.findIndex(c => c.rect.w * c.rect.h >= 5000 && c.rect.w >= 80);
       ci = i < 0 ? list.length - 1 : i;
@@ -405,6 +424,7 @@
       if (!cands.length) return;
       ci = Math.max(0, Math.min(cands.length - 1, ci + d));
       preferredKind = cands[ci].kind;
+      stepped = true;
       updatePad();
       refresh();
     }
@@ -439,7 +459,7 @@
           const how = detectRect ? '⌥-scroll or −/+ to adjust' : 'scroll to adjust';
           text = `${px(output)} · ${m} pt margin` + (customPadding !== null ? ' · Delete: auto' : ` (auto) · ${how}`);
           if (detectC) text = `${detectC.kind} · ${ci + 1}/${cands.length}  ·  ` + text;
-        } else if (pad && pad.fail) text += ` · ${pad.fail}`;
+        } else if (pad && pad.fail) text = (detectC ? `${detectC.kind} · ${ci + 1}/${cands.length}  ·  ` : '') + text + ` · ${pad.fail}`;
         else if (detectC) text = `${detectC.kind} · ${px(detectC.rect)}  ·  ${ci + 1}/${cands.length}  ·  scroll ↕`;
         lbl.textContent = text;
         const anchor = output ? union(output, H0) : H0;
@@ -551,7 +571,7 @@
       });
       guideSoon();
     }
-    gClip.querySelector('button').addEventListener('click', () => { gClip.hidden = true; guideSoon(); });
+    gClip.querySelector('button').addEventListener('click', () => { gClip.hidden = true; if (!intent) coach(); guideSoon(); });
 
     // ---------- self-timer (Countdown.swift) ----------
     const cd = $('.countdown');
@@ -758,7 +778,7 @@
       item.bytes = Math.round(item.size.w * item.size.h * SCALE * SCALE * 0.18);
       saved.unshift(item);
       addDesktopIcon(item);
-      if (!silent) { showCard(item); coach('captured'); stats.captures++; if (item.kind === 'area') stats[autoPad ? 'padOn' : 'padOff']++; }
+      if (!silent) { stats.captures++; if (item.kind === 'area') stats[autoPad ? 'padOn' : 'padOff']++; showCard(item); coach('captured'); }
       guideSoon();
       return item;
     }
@@ -792,6 +812,8 @@
       el.addEventListener('dblclick', e => { if (!e.target.closest('[data-qa]')) act(card, 'edit'); });
       el.addEventListener('click', e => { const b = e.target.closest('[data-qa]'); if (b) act(card, b.dataset.qa); });
       cards.unshift(card);
+      // An older card the guide was holding open goes back on the normal timer.
+      for (const c of cards.slice(1)) if (!c.timer && cardHover !== c) schedule(c);
       while (cards.length > 6) dismiss(cards[cards.length - 1], false);
       stack.append(el);
       el.style.transition = 'none';
@@ -804,7 +826,10 @@
       syncMenu();
     }
     function layout() { let y = H - 20; for (const c of cards) { y -= c.h; c.el.style.top = y + 'px'; y -= 12; } }
-    function schedule(card) { clearTimeout(card.timer); card.timer = setTimeout(() => dismiss(card), 8000); }
+    // The app closes a card after 8 s. While the guide is pointing at the newest card and it hasn't
+    // been used yet, the demo keeps it open so nobody loses it while reading the tip.
+    const holdCard = card => !guideOff && !stats.cardActed && cards[0] === card && !cfg.modes.includes('autopad');
+    function schedule(card) { clearTimeout(card.timer); card.timer = 0; if (!holdCard(card)) card.timer = setTimeout(() => dismiss(card), 8000); }
     function dismiss(card, animated = true) {
       const i = cards.indexOf(card);
       if (i < 0) return;
@@ -817,9 +842,12 @@
       layout();
       syncMenu();
       if (cardHover === card) cardHover = null;
+      // Last card gone and nothing else open: the line under the screen moves on too.
+      if (!cards.length && !intent && !session && !(editor && editor.isOpen()) && !(xp && xpState.open)) coach();
       guideSoon();
     }
     function act(card, what) {
+      stats.cardActed = true;
       if (what === 'close') dismiss(card);
       if (what === 'copy') { toast('Copied to clipboard'); dismiss(card); }
       if (what === 'save') { showFinder(card.item); dismiss(card); }
@@ -833,6 +861,11 @@
       const s = item.size, vh = H - MENUBAR;
       const kf = Math.min(1, (W * 0.7) / s.w, (vh * 0.7) / s.h);
       let w = s.w * kf, h = s.h * kf, x = (W - w) / 2, y = MENUBAR + (vh - h) / 2;
+      if (xp) {
+        // Pin demo: the expense form opens over Billing; the pin sits beside it, above everything.
+        const pw = Math.min(400, s.w), ph = pw * s.h / s.w;
+        w = pw; h = ph; x = 30; y = MENUBAR + 70;
+      }
       const el = document.createElement('div');
       el.className = 'pin';
       const shot = render(item);
@@ -846,6 +879,47 @@
       el.addEventListener('pointerup', () => { grab = null; });
       el.addEventListener('dblclick', () => el.remove());
       el.addEventListener('wheel', e => { e.preventDefault(); const f = 1 - e.deltaY * 0.0015, nw = Math.max(60, w * f), nh = nw * h / w; x += (w - nw) / 2; y += (h - nh) / 2; w = nw; h = nh; draw(); }, { passive: false });
+      if (xp) openExpense();      // after the pin's picture is taken, so the form isn't in it
+    }
+
+    // ---------- Pin demo: an expense form to fill in from the pinned invoices ----------
+    const xp = desk.querySelector('.xp');
+    const xpState = { open: false, submitted: false };
+    function openExpense() {
+      if (xpState.open) return;
+      xpState.open = true;
+      xp.hidden = false;
+      say('The expense form now covers Billing, but the pin stays on top. Click each field and type what the pin shows.');
+      guideSoon();
+    }
+    const xpFields = () => [...(xp ? xp.querySelectorAll('button.xp-in') : [])];
+    function typeInto(f) {
+      if (f.classList.contains('done') || f.dataset.typing) return;
+      f.dataset.typing = '1';
+      const v = f.dataset.val; let i = 0;
+      f.classList.add('typing');
+      const tick = () => { f.textContent = v.slice(0, ++i); if (i < v.length) setTimeout(tick, reduce ? 0 : 45); else { f.classList.remove('typing'); f.classList.add('done'); delete f.dataset.typing; syncExpense(); } };
+      tick();
+    }
+    function syncExpense() {
+      const all = xpFields().every(f => f.classList.contains('done'));
+      xp.querySelector('.xp-submit').disabled = !all || xpState.submitted;
+      if (all && !xpState.submitted) say('All copied from the pin, without switching back to Billing once. Click <b>Submit report</b>.');
+      guideSoon();
+    }
+    if (xp) {
+      xp.addEventListener('click', e => {
+        const f = e.target.closest('button.xp-in');
+        if (f) return typeInto(f);
+        const sb = e.target.closest('.xp-submit');
+        if (sb && !sb.disabled) {
+          xpState.submitted = true; sb.disabled = true; sb.textContent = 'Submitted ✓';
+          xp.querySelector('.xp-note').textContent = 'Sent for approval.';
+          toast('Expense report submitted');
+          say('That’s what Pin is for: a reference that stays on top while you work in another window. Drag it, scroll to resize, double-click to close.');
+          guideSoon();
+        }
+      });
     }
 
     // ---------- Desktop and Finder ----------
@@ -909,20 +983,32 @@
       if (a === 'previous') return lastArea ? deliver(areaItem(lastArea)) : open('area');
       if (a === 'restore') { const it = recentlyClosed.pop(); return it ? showCard(it) : toast('Nothing to restore'); }
       if (a === 'closeall') return [...cards].forEach(c => dismiss(c));
-      if (a === 'autopad') { autoPad = !autoPad; syncMenu(); syncButtons(); return toast(autoPad ? 'Auto-padding on' : 'Auto-padding off', 'pad', 1.2); }
+      if (a === 'autopad') { autoPad = !autoPad; syncMenu(); syncButtons(); guideSoon(); return toast(autoPad ? 'Auto-padding on' : 'Auto-padding off', 'pad', 1.2); }
       if (a === 'editor') return openEditor(editorSample());
+      if (a === 'frames') return openEditor(...framesSample());
       toast('Download OpenShot Y to try this one');
     }
 
     // ---------- editor (demo-editor.js) ----------
     let editor = null;
-    function openEditor(item) {
+    function openEditor(item, opts) {
       if (!window.OpenShotEditor) return toast('Opens the editor in the app', 'check');
       editor?.close();
-      editor = window.OpenShotEditor.open(api, item);
+      editor = window.OpenShotEditor.open(api, item, opts);
       done('edit');
       prompt.hidden = true;
-      coach('editor');
+      coach(opts && opts.frames ? 'frames' : 'editor');
+    }
+    // Frames section: the same shot, already in a dark window on a mesh gradient behind glass, with a
+    // spotlight on the API key card and a callout.
+    function framesSample() {
+      const it = editorSample();
+      const key = rectOf(desk.querySelectorAll('.card')[1]), o = it.rect;
+      const sx = key.x - o.x, sy = key.y - o.y;
+      return [it, { frames: {}, anns: [
+        { kind: 'spotlight', start: [sx - 6, sy - 6], end: [sx + key.w + 6, sy + key.h + 6] },
+        { kind: 'callout', start: [sx + key.w - 190, Math.max(4, sy - 30)], text: 'Rotate this key', color: '#ff9f0a' },
+      ] }];
     }
     // The editor section starts with this shot: both top cards, with the private details in view.
     function editorSample() {
@@ -935,36 +1021,56 @@
 
     // ---------- coaching line under the screen (page, not app) ----------
     const KEYOF = { area: '1', window: '2', fullscreen: '3', scrolling: '4', ocr: '6', timer: '8', detect: '9', allinone: '0', autopad: 'B' };
-    const LABEL = { area: 'Area', window: 'Window', scrolling: 'Scrolling', ocr: 'Text', timer: 'Timer', detect: 'Detect', allinone: 'All-in-One', autopad: 'Auto-padding', editor: 'Open editor' };
+    const LABEL = { area: 'Area', window: 'Window', scrolling: 'Scrolling', ocr: 'Text', timer: 'Timer', detect: 'Detect', allinone: 'All-in-One', autopad: 'Auto-padding', editor: 'Open editor', frames: 'Open editor' };
+    // Hero: once the tour has started, the line names the next thing on the list.
+    function nextTour() {
+      if (!tourEl || !doneSet.size) return '';
+      if (!doneSet.has('area')) return `Next: ${touch ? 'tap <b>Area</b>' : 'press <kbd>1</kbd>'} and drag loosely around a card.`;
+      if (!doneSet.has('edit')) return 'Next: capture a card and click the <b>pencil</b> on its preview to open the editor.';
+      if (!doneSet.has('redact')) return 'Next: capture the Account card, open it with the <b>pencil</b> and click <b>Redact</b>.';
+      if (!doneSet.has('ocr')) return `Next: copy text off the screen. ${touch ? 'Tap <b>Text</b>' : 'Press <kbd>6</kbd>'} and drag over the invoice table.`;
+      if (!doneSet.has('detect')) return `Next: no dragging at all. ${touch ? 'Tap <b>Detect</b>' : 'Press <kbd>9</kbd>'} and point at the API key.`;
+      if (!doneSet.has('allinone')) return `Last one: ${touch ? 'tap <b>All-in-One</b>' : 'press <kbd>0</kbd>'} to see every mode in one bar.`;
+      return 'You’ve tried them all. Keep playing, or download OpenShot Y and press <kbd>⌥⇧1</kbd> anywhere.';
+    }
     function startMessage() {
       const s = cfg.start;
+      if (nextTour()) return nextTour();
       if (s === 'detect') return touch ? 'Tap <b>Detect</b>, then tap something on the screen.' : 'Press <kbd>9</kbd> (or click <b>Detect</b>), then point at something. Scroll to step up from a line to the whole card.';
       if (s === 'scrolling') return touch ? 'Tap <b>Scrolling</b>, select the activity list, then scroll it.' : 'Press <kbd>4</kbd> (or click <b>Scrolling</b>), select the activity list, then scroll it. In the app it’s <kbd>⌥⇧4</kbd>.';
       if (cfg.modes.includes('autopad')) return touch ? 'Tap <b>Area</b> and drag loosely around a card. Then turn <b>Auto-padding</b> off and try again to see the difference.' : 'Press <kbd>1</kbd> and drag loosely around a card: the blue frame snaps to even margins. Press <kbd>B</kbd> (or click <b>Auto-padding</b>) and try again to see the difference.';
-      if (s === 'editor') return 'The editor, with a fresh capture. Try <b>Redact</b> (the eye in the toolbar), then <b>Background</b>, or draw with the tools.';
+      if (s === 'editor') return 'The editor, with a fresh capture. Try <b>Redact</b> in the sidebar, then <b>Background</b>, or draw with the tools.';
+      if (s === 'frames') return 'A capture in a window, on a mesh gradient behind frosted glass, with a spotlight and a callout. Try the magnifier (<kbd>M</kbd>), rename the window, or switch its look.';
+      if (s === 'pin') return touch ? 'Tap <b>Area</b> and drag around the <b>Invoices</b> card. Then pin it from the preview.' : 'Press <kbd>1</kbd> and drag around the <b>Invoices</b> card. Then pin it from the preview in the corner.';
       return touch ? 'Tap <b>Area</b>, then drag loosely around one of the cards.' : 'Press <kbd>1</kbd> (or click <b>Area</b>), then drag loosely around one of the cards. In the app it’s <kbd>⌥⇧1</kbd>, from anywhere.';
     }
     function coach(step) {
+      if (modeBar) return say('All-in-One: every mode in one bar. Press <kbd>1</kbd>–<kbd>9</kbd> or click a mode, then capture. <kbd>B</kbd> turns auto-padding on or off.');
       if (intent === 'area') return say(touch ? 'Drag loosely around a card. The blue frame is the screenshot you’ll get: the same margin on every side.' : 'Drag loosely around a card. The blue frame is the screenshot you’ll get: the same margin on every side. Scroll while dragging to change it.');
       if (intent === 'window') return say('Click the window. It’s captured on its own, with its shadow.');
       if (intent === 'detect') return say(touch ? 'Tap something to capture it.' : 'Point at something and scroll to step from a line up to the card, the panel, the window. Click to capture.');
       if (intent === 'ocr') return say('Drag over some text, the invoice table for example. It goes to your clipboard.');
-      if (modeBar) return say('All-in-One: every mode in one bar. Press <kbd>1</kbd>–<kbd>9</kbd> or click a mode, then capture. <kbd>B</kbd> turns auto-padding on or off.');
       if (intent === 'timer') return say('Select the area first; the countdown starts when you let go.');
       if (intent === 'scrolling') return say('Select the part that scrolls: drag around the activity list, below its column titles or including them.');
       if (step === 'scrolling') return say(session && session.vis ? 'Now scroll the list, down or up. The strip on the side shows the page growing. Turn on <b>Auto</b> to let it scroll by itself, then <b>Done</b>.' : 'This area doesn’t scroll. Click <b>Cancel</b> and select the activity list.');
+      if (step === 'captured' && cfg.start === 'pin' && !xpState.open) return say(`Saved. Now ${touch ? 'tap' : 'hover'} the card in the corner and click the <b>pin</b>, bottom left.`);
+      if (step === 'captured' && cfg.modes.includes('autopad')) return say(stats.padOn && stats.padOff
+        ? 'Compare the two icons on the Desktop: one has even margins, one is exactly as you dragged.'
+        : `Saved to the Desktop. Now ${touch ? 'tap <b>Auto-padding</b>' : 'press <kbd>B</kbd>'} to turn auto-padding ${autoPad ? 'off' : 'on'} and capture the same card again.`);
       if (step === 'captured') return say(touch ? 'Saved to the Desktop. Tap the card for <b>Copy</b>, <b>Show in Finder</b>, <b>Pin</b> or the pencil to annotate.' : 'Saved to the Desktop and named after the app and window. Hover the card in the corner: <b>Copy</b>, <b>Show in Finder</b>, the pencil to annotate, or the pin.');
+      if (step === 'pin' && xp && xpState.open) return say('The expense form now covers Billing, but the pin stays on top. Click each field and type what the pin shows.');
       if (step === 'pin') return say('Pinned: it floats above everything. Drag it, scroll to resize, double-click to close.');
-      if (step === 'editor') return say('Try <b>Redact</b> (the eye) to cover the email, phone number and key, then <b>Background</b>. Tools: arrow, box, text, numbered steps, blur and more. <b>Save</b> when done.');
-      if (step === 'copiedText') return say('That text is on your clipboard now. Paste it anywhere.');
-      if (step === 'save' || step === 'copy') return say('Try another mode below, or the pencil on a card to annotate.');
+      if (step === 'editor') return say(`Try <b>Redact</b> in the sidebar ${editor && !editor.state().secrets ? '(this shot has nothing private, so it will say so)' : 'to cover what’s private'}, then <b>Background</b>. Tools: arrow, box, text, callout, spotlight, magnifier, blur and more. <b>Save</b> when done.`);
+      if (step === 'frames') return say(startMessage());
+      if (step === 'copiedText') return say(`That text is on your clipboard now: paste it anywhere.${tourEl ? ' Close the panel when you’re done. ' + nextTour() : ''}`);
+      if (step === 'save' || step === 'copy') return say(nextTour() || 'Try another mode below, or the pencil on a card to annotate.');
       say(startMessage());
     }
     function syncButtons() { modesEl?.querySelectorAll('[data-demo]').forEach(b => b.setAttribute('aria-pressed', b.dataset.demo === 'autopad' ? autoPad : b.dataset.demo === 'allinone' ? modeBar : b.dataset.demo === intent && !modeBar)); }
     if (modesEl) {
       modesEl.innerHTML = cfg.modes.map(m => `<button type="button" data-demo="${m}" aria-pressed="false">${KEYOF[m] ? `<kbd>${KEYOF[m]}</kbd>` : ''}${LABEL[m]}</button>`).join('');
       syncButtons();
-      modesEl.addEventListener('click', e => { const b = e.target.closest('[data-demo]'); if (!b) return; const m = b.dataset.demo; if (m === 'editor' || m === 'autopad') return run(m); (intent === m && !modeBar) || (m === 'allinone' && modeBar) ? finish(null) : open(m); });
+      modesEl.addEventListener('click', e => { const b = e.target.closest('[data-demo]'); if (!b) return; const m = b.dataset.demo; if (m === 'editor' || m === 'frames' || m === 'autopad') return run(m); (intent === m && !modeBar) || (m === 'allinone' && modeBar) ? finish(null) : open(m); });
     }
     // Idle prompt on the screen.
     const startKey = KEYOF[cfg.start];
@@ -982,12 +1088,16 @@
     const gRing = $('.g-ring'), gGhost = $('.g-ghost'), gWheel = $('.g-wheel'), gBub = $('.g-bub'), gText = gBub.querySelector('p'), gStep = gBub.querySelector('.g-step');
     const stats = { captures: 0, padOn: 0, padOff: 0 };
     let cardHover = null, guideOff = false, barTouched = false, guideRaf = 0;
-    gBub.querySelector('.g-x').addEventListener('click', () => { guideOff = true; guideNow(); });
+    gBub.querySelector('.g-x').addEventListener('click', () => { guideOff = true; cards.forEach(c => { if (!c.timer && cardHover !== c) schedule(c); }); guideNow(); });
     function guideSoon() { if (!guideReady) return; if (!guideRaf) guideRaf = requestAnimationFrame(() => { guideRaf = 0; guideNow(); }); }
     const q = sel => scr.querySelector(sel);
     const R = el => (el ? rectOf(el) : null);
     const press = (key, label) => (touch ? `Tap <b>${label}</b> below` : `Press <kbd>${key}</kbd>`);
     const firstCard = () => desk.querySelector('.card');
+    // Where a Quick Access card sits once it has landed: its transform is only the slide-in, so the
+    // guide points at the final spot instead of chasing the animation.
+    const cardRect = c => ({ x: 20, y: parseFloat(c.el.style.top) || 0, w: c.w, h: c.h });
+    const inCard = (c, el) => { const a = rectOf(el), b = rectOf(c.el), f = cardRect(c); return { x: a.x - b.x + f.x, y: a.y - b.y + f.y, w: a.w, h: a.h }; };
 
     function guideStep() {
       if (guideOff) return null;
@@ -999,19 +1109,37 @@
       if (session) {
         if (!session.vis) return { ring: rectOf(scCtl.querySelector('[data-sc="cancel"]')), pad: 4, text: 'That area doesn’t scroll. Click <b>Cancel</b> and select the activity list instead.', side: 'top' };
         const grown = scrollHeightPts() > session.R.h + 4;
-        if (!grown) return { wheel: session.vis, ring: session.vis, text: 'Now scroll the list. Watch the strip on the side grow into one long image.', side: 'left' };
+        // Inside the list, at its top: beside it the tip would cover the strip it talks about.
+        if (!grown) return { wheel: session.vis, ring: session.vis, text: 'Now scroll the list. Watch the strip on the side grow into one long image.', side: 'insidetop' };
         return { ring: rectOf(scCtl), pad: 4, text: `${session.lost ? 'Too fast: scroll back up a little and it picks up again.' : 'Keep scrolling, or switch on <b>Auto</b>.'} Click <b>Done</b> when you have it all.`, side: 'top' };
       }
-      if (editor && editor.isOpen()) return editorStep();
-      if (cards.length) {
+      if (editor && editor.isOpen()) {
+        // Tips for sidebar controls sit beside the sidebar, so they never cover the tools next to the target.
+        const g = editorStep();
+        if (g && g.side === 'left') g.edge = rectOf(editor.el.querySelector('.ed-side'));
+        return g;
+      }
+      if (xp && xpState.open) return expenseStep();
+      if (cards.length && cfg.start === 'pin') return { ring: inCard(cards[0], cards[0].el.querySelector('[data-qa="pin"]')), pad: 5, round: true, text: 'Now <b>pin</b> it: hover the card and click the pin, bottom left.', side: 'right' };
+      // The auto-padding demo is about comparing captures, not about the card.
+      if (cards.length && !cfg.modes.includes('autopad')) {
         const c = cardHover || cards[0];
-        if (!cardHover) return { ring: rectOf(c.el), pad: 3, text: 'Your screenshot: saved to the Desktop and waiting here. <b>Hover it</b> to see what you can do.', side: 'right' };
-        return { ring: rectOf(c.el.querySelector('[data-qa="edit"]')), pad: 4, round: true, text: 'Click the <b>pencil</b> to annotate it. Or <b>Copy</b> it, <b>Show in Finder</b>, or <b>pin</b> it above your windows.', side: 'right' };
+        if (!cardHover) return { ring: cardRect(c), pad: 3, text: `Your screenshot: saved to the Desktop and waiting here. <b>${touch ? 'Tap' : 'Hover'} it</b> to see what you can do.`, side: 'right' };
+        return { ring: inCard(c, c.el.querySelector('[data-qa="edit"]')), pad: 4, round: true, text: 'Click the <b>pencil</b> to annotate it. Or <b>Copy</b> it, <b>Show in Finder</b>, or <b>pin</b> it above your windows.', side: 'right' };
       }
       return idleStep();
     }
+    const invoicesCard = () => desk.querySelectorAll('.card')[3];
+    function expenseStep() {
+      const next = xpFields().find(f => !f.classList.contains('done'));
+      if (next) return { ring: rectOf(next), pad: 3, text: `Click <b>${next.previousElementSibling.textContent}</b>. It’s on the pin: no need to go back to Billing.`, side: 'top' };
+      const sb = xp.querySelector('.xp-submit');
+      if (!xpState.submitted) return { ring: rectOf(sb), pad: 4, text: 'All filled in from the pin. Click <b>Submit report</b>.', side: 'bottom' };
+      const p = pinsEl.lastChild;
+      return p ? { ring: rectOf(p), pad: 4, text: 'Done. Drag the pin, scroll on it to resize, or double-click to close it.', side: 'left' } : null;
+    }
     function overlayStep() {
-      const card = firstCard();
+      const card = cfg.start === 'pin' ? invoicesCard() : firstCard();
       if (modeBar && !barTouched && !selection) return { ring: rectOf(bar), pad: 4, text: 'All-in-One: every mode in one bar. Press <kbd>1</kbd>–<kbd>9</kbd> or click one. Or just drag to capture an area now.', side: 'top' };
       if (intent === 'area' || intent === 'timer') {
         if (!selection) return { ghost: R(card), text: intent === 'timer' ? 'Select an area first, like this card. The countdown starts when you let go.' : 'Drag loosely around this card. You don’t need to be precise.', side: 'right' };
@@ -1039,13 +1167,23 @@
       return null;
     }
     function editorStep() {
-      const es = editor.state(), ed = editor.el, b = s2 => rectOf(ed.querySelector(s2));
+      const es = editor.state(), ed = editor.el, b = s2 => { const n = editor.reveal(s2); return n ? rectOf(n) : null; };
       if (es.redacting) return null;
-      if (!es.tried) return { ring: b('[data-ed="redact"]'), pad: 3, text: es.secrets ? 'There’s private data in this shot. Click <b>Redact</b> (the eye) to cover it.' : 'Click <b>Redact</b> (the eye): it looks for emails, phone numbers and keys. This shot has none, so it will say so.', side: 'bottom' };
-      if (!es.bg) return { ring: b('[data-ed="bg"]'), pad: 3, text: `${es.redacted ? 'Covered for good. ' : ''}Now click <b>Background</b> to put the shot on a backdrop.`, side: 'bottom' };
-      if (!es.picked) return { ring: b('.ed-grid7') || b('.ed-fills'), pad: 5, text: 'Pick a look: a gradient, a colour, your wallpaper or a picture. Padding, corners and shadow are below.', side: 'left' };
-      if (!es.drew) return { ring: b(`[data-tool="${es.tool === 'select' || es.tool === 'crop' ? 'arrow' : es.tool}"]`), pad: 3, text: `${es.tool === 'arrow' ? 'The arrow tool is on.' : 'Pick a tool.'} Now <b>drag on the image</b> to point at something. Box, text, numbered steps and blur are next to it, each on one key.`, side: 'bottom' };
-      if (!es.saved) return { ring: b('[data-ed="save"]'), pad: 3, text: 'Looks good. Click <b>Save</b>.', side: 'bottom' };
+      if (es.frames) {
+        if (!es.magnified) return { ring: b('button[data-tool="magnifier"]'), pad: 3, text: 'Press <kbd>M</kbd> (or click the magnifier), then drag on the image from the middle of something outwards.', side: 'left' };
+        if (es.window && !es.retitled) return { ring: b('[data-title]'), pad: 3, text: 'The window title is yours: type a new one.', side: 'left' };
+        if (!es.saved) return { ring: b('[data-ed="save"]'), pad: 3, text: 'Try <b>Glass Frame</b>, <b>Look</b> and the gradient styles. <b>Save</b> when you like it.', side: 'left' };
+        return { ring: rectOf(ed.querySelector('.ed-titlebar i')), pad: 5, round: true, text: 'Saved. Close the editor with the red button.', side: 'bottom' };
+      }
+      if (!es.tried) return { ring: b('[data-ed="redact"]'), pad: 3, text: es.secrets ? 'There’s private data in this shot. Click <b>Redact</b> to cover it.' : 'Click <b>Redact</b>: it looks for emails, phone numbers and keys. This shot has none, so it will say so.', side: 'left' };
+      if (!es.bg) return { ring: b('[data-bgsec] .ed-h'), pad: 4, text: `${es.redacted ? 'Covered for good. ' : ''}Now switch on <b>Background</b> to put the shot on a backdrop.`, side: 'left' };
+      if (!es.picked) return { ring: b('.ed-grid7') || b('.ed-fills'), pad: 5, text: 'Pick a look: a gradient, a colour, your wallpaper or a picture. Window, glass, padding and corners are below.', side: 'left' };
+      if (!es.drew) {
+        if (es.tool === 'select' || es.tool === 'crop') return { ring: b('button[data-tool="arrow"]'), pad: 3, text: 'Pick a drawing tool, like the <b>arrow</b>. Every tool has its own key.', side: 'left' };
+        const name = (ed.querySelector(`button[data-tool="${es.tool}"]`)?.title || 'Arrow').replace(/\s*[(:].*$/, '');
+        return { ring: rectOf(ed.querySelector('.ed-img')), pad: 4, text: `The <b>${name}</b> tool is on. Now <b>drag on the image</b> to point at something.`, side: 'bottom', order: ['bottom', 'top', 'inside'] };
+      }
+      if (!es.saved) return { ring: b('[data-ed="save"]'), pad: 3, text: 'Looks good. Click <b>Save</b>.', side: 'left' };
       return { ring: rectOf(ed.querySelector('.ed-titlebar i')), pad: 5, round: true, text: 'Saved over the file on the Desktop. Close the editor with the red button.', side: 'bottom' };
     }
     function idleStep() {
@@ -1053,18 +1191,26 @@
       if (cfg.start === 'scrolling') return { ring: R(q('.desk .card.log')), pad: 4, text: `${press('4', 'Scrolling')} to start a scrolling capture of this list.`, side: 'left' };
       if (cfg.start === 'detect') return stats.captures ? null : { ring: R(q('.desk .key')), pad: 6, text: `${press('9', 'Detect')}, then point at the API key. No dragging.`, side: 'bottom' };
       if (cfg.start === 'editor') return { ring: R(card), pad: 4, text: `${press('1', 'Area')} and capture a card, then click the pencil on it. Or click <b>Open editor</b> below.`, side: 'right' };
+      if (cfg.start === 'frames') return { ring: R(card), pad: 4, text: 'Click <b>Open editor</b> below to frame the shot again.', side: 'right' };
+      if (cfg.start === 'pin') return xpState.open ? null : { ghost: R(invoicesCard()), text: `Your expense report needs this invoice. ${press('1', 'Area')} and drag around the <b>Invoices</b> card.`, side: 'left' };
       if (cfg.modes.includes('autopad')) {
         if (!stats.padOn && !stats.padOff) return { ghost: R(card), text: `${press('1', 'Area')}, then drag loosely around this card.`, side: 'right' };
-        if (stats.padOn && !stats.padOff) return { ring: R(card), pad: 4, text: `Now turn auto-padding off with <kbd>B</kbd>${touch ? ' (the <b>Auto-padding</b> button)' : ''} and capture the same card again.`, side: 'right' };
-        if (stats.padOff && !stats.padOn) return { ring: R(card), pad: 4, text: 'Turn auto-padding back on (<kbd>B</kbd>) and capture it again: see how the margins even out.', side: 'right' };
+        const toggle = touch ? 'the <b>Auto-padding</b> button' : '<kbd>B</kbd>';
+        if (stats.padOn && !stats.padOff) return autoPad
+          ? { ring: R(card), pad: 4, text: `Now turn auto-padding off with ${toggle} and capture the same card again.`, side: 'right' }
+          : { ghost: R(card), text: `Auto-padding is off. ${press('1', 'Area')} and drag around the same card, just as loosely.`, side: 'right' };
+        if (stats.padOff && !stats.padOn) return !autoPad
+          ? { ring: R(card), pad: 4, text: `Turn auto-padding back on with ${toggle} and capture it again: see how the margins even out.`, side: 'right' }
+          : { ghost: R(card), text: `Auto-padding is on. ${press('1', 'Area')} and drag around the same card again.`, side: 'right' };
         return { ring: R(card), pad: 4, text: 'See the difference on the Desktop? Hover the icons: one has even margins, one is exactly as dragged.', side: 'right' };
       }
       // Hero: the next thing on the list.
       if (!doneSet.has('area')) return { ghost: R(card), text: `Try it: ${press('1', 'Area')}, then drag loosely around this card.`, side: 'right' };
       if (!doneSet.has('edit')) return { ring: R(card), pad: 4, text: `Capture a card (${press('1', 'Area')}) and click the <b>pencil</b> on it to try the editor.`, side: 'right' };
+      if (!doneSet.has('redact')) return { ring: R(card), pad: 4, text: `Capture this card (${press('1', 'Area')}), open it with the <b>pencil</b> and click <b>Redact</b>: the email and phone number get covered.`, side: 'right' };
       if (!doneSet.has('ocr')) return { ring: R(desk.querySelectorAll('.card')[3]), pad: 4, text: `Next: copy text off the screen. ${press('6', 'Text')} and drag over this table.`, side: 'left' };
       if (!doneSet.has('detect')) return { ring: R(q('.desk .key')), pad: 6, text: `Next: no dragging at all. ${press('9', 'Detect')} and point at the API key.`, side: 'bottom' };
-      if (!doneSet.has('allinone')) return { ring: rectOf(win), pad: -260, text: `Last one: ${press('0', 'All-in-One')} to see every mode in one bar.`, side: 'inside' };
+      if (!doneSet.has('allinone')) return { at: rectOf(win), text: `Last one: ${press('0', 'All-in-One')} to see every mode in one bar.`, side: 'inside' };
       return null;
     }
     function guideNow() {
@@ -1079,23 +1225,29 @@
         const r = integral(inset(g.ghost, -22));
         place(gGhost, r); gGhost.style.setProperty('--w', r.w + 'px'); gGhost.style.setProperty('--h', r.h + 'px'); gGhost.hidden = false; T = r;
       }
-      if (g.wheel) { const r = g.wheel, s2 = 40 * gk; place(gWheel, { x: r.x + r.w / 2 - s2 / 2, y: r.y + r.h / 2 - s2 * 0.7, w: s2, h: s2 * 1.4 }); gWheel.hidden = false; }
+      if (g.wheel) { const r = g.wheel, s2 = 40 * gk; place(gWheel, { x: r.x + r.w / 2 - s2 / 2, y: r.y + r.h * (g.side === 'insidetop' ? 0.7 : 0.5) - s2 * 0.7, w: s2, h: s2 * 1.4 }); gWheel.hidden = false; }
+      // Keep clear of the size label under a selection: it's the app's own readout.
+      if (intent && g.at && !lbl.hidden) T = union(T, rectOf(lbl));
+      // Anchored to an edge (the editor's sidebar): sit outside it, level with the target.
+      if (g.edge) T = { x: g.edge.x, y: T.y, w: Math.max(0, T.x + T.w - g.edge.x), h: T.h };
       gStep.innerHTML = '';
       gText.innerHTML = g.text;
       gBub.hidden = false;
-      placeBubble(T, g.side || 'right', gk);
+      placeBubble(T, g.side || 'right', gk, g.order);
     }
-    function placeBubble(T, side, gk) {
+    function placeBubble(T, side, gk, order = ['right', 'left', 'bottom', 'top']) {
       const bw = gBub.offsetWidth, bh = gBub.offsetHeight, gap = 14 * gk, m = 8;
-      const fits = { right: T.x + T.w + gap + bw < W - m, left: T.x - gap - bw > m, bottom: T.y + T.h + gap + bh < H - m, top: T.y - gap - bh > MENUBAR + m };
+      const fits = { right: T.x + T.w + gap + bw < W - m, left: T.x - gap - bw > m, bottom: T.y + T.h + gap + bh < H - m, top: T.y - gap - bh > MENUBAR + m, inside: true };
       let s2 = side;
-      if (s2 !== 'inside' && !fits[s2]) s2 = ['right', 'left', 'bottom', 'top'].find(x => fits[x]) || 'inside';
+      if (s2 === 'insidetop') fits.insidetop = T.h > bh + 2 * gap;
+      if (s2 !== 'inside' && !fits[s2]) s2 = order.find(x => fits[x]) || 'inside';
       let x, y;
       if (s2 === 'right') { x = T.x + T.w + gap; y = T.y + T.h / 2 - bh / 2; }
       if (s2 === 'left') { x = T.x - gap - bw; y = T.y + T.h / 2 - bh / 2; }
       if (s2 === 'bottom') { x = T.x + T.w / 2 - bw / 2; y = T.y + T.h + gap; }
       if (s2 === 'top') { x = T.x + T.w / 2 - bw / 2; y = T.y - gap - bh; }
       if (s2 === 'inside') { x = T.x + T.w / 2 - bw / 2; y = T.y + T.h / 2 - bh / 2; }
+      if (s2 === 'insidetop') { x = T.x + T.w / 2 - bw / 2; y = T.y + gap; }
       const cx = Math.min(Math.max(x, m), W - bw - m), cy = Math.min(Math.max(y, MENUBAR + m), H - bh - m);
       Object.assign(gBub.style, { left: cx + 'px', top: cy + 'px' });
       gBub.dataset.side = s2;
@@ -1118,8 +1270,8 @@
           <img src="/openshot/icon.svg" alt="" width="84" height="84">
           <h3>That’s OpenShot Y.</h3>
           <p>Even margins while you drag, an editor that hides what’s private, text straight off the screen, and Detect instead of pixel-hunting. All from the menu bar, all one shortcut away.</p>
-          <p class="finale-price"><s>$35/year</s> <b>Free forever</b></p>
-          <div class="finale-cta"><a class="btn" href="/openshot/downloads/OpenShot-Y-1.0.0.dmg"><svg aria-hidden="true"><use href="#i-down"/></svg>Download for Mac</a><button type="button" class="btn ghost" data-keep>Keep playing</button></div>
+          <p class="finale-price"><s>$35</s> <b>Free forever</b></p>
+          <div class="finale-cta"><a class="btn" href="/openshot/downloads/OpenShot-Y-0.1.1.dmg"><svg aria-hidden="true"><use href="#i-down"/></svg>Download for Mac</a><button type="button" class="btn ghost" data-keep>Keep playing</button></div>
         </div>`;
       stage.append(fin);
       requestAnimationFrame(() => stage.classList.add('done'));
@@ -1173,6 +1325,8 @@
         const combo = e.altKey && e.shiftKey, plain = !e.altKey && !e.shiftKey;
         if (combo || (plain && plainAllowed)) { run(a); return true; }
       }
+      // B toggles auto-padding outside the overlay too, where the demo has that button.
+      if (e.code === 'KeyB' && plainAllowed && !e.metaKey && !e.ctrlKey && !e.altKey && !e.repeat && cfg.modes.includes('autopad')) { run('autopad'); return true; }
       if (e.key === 'Escape') {
         if (!menu.hidden) { closeMenu(); return true; }
         if (!finder.hidden) { finder.hidden = true; return true; }
@@ -1184,8 +1338,8 @@
 
     // What demo-editor.js gets to work with.
     const api = { done, scr, windowsEl, W, H, MENUBAR, toast, pin, rectOf, analyze, balanced, areaItem, render, addDesktopIcon, coach, say, touch, onClose() { editor = null; coach(); guideSoon(); }, changed: () => guideSoon() };
-    if (cfg.start === 'editor') {
-      const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); requestAnimationFrame(() => openEditor(editorSample())); } }, { rootMargin: '200px' });
+    if (cfg.start === 'editor' || cfg.start === 'frames') {
+      const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); requestAnimationFrame(() => cfg.start === 'frames' ? openEditor(...framesSample()) : openEditor(editorSample())); } }, { rootMargin: '200px' });
       io.observe(stage);
     }
     return { stage, key, visible, isHero: figure.classList.contains('hero-clip') };

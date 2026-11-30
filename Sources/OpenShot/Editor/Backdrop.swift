@@ -85,12 +85,24 @@ struct Backdrop: Equatable, Codable {
         var color: Color { Color(nsColor: nsColor) }
     }
 
+    enum GradientStyle: String, Codable, CaseIterable, Identifiable {
+        case linear, radial, mesh
+        var id: String { rawValue }
+        var label: String { rawValue.capitalized }
+    }
+
+    enum WindowAppearance: String, Codable, CaseIterable, Identifiable {
+        case light, dark
+        var id: String { rawValue }
+        var label: String { rawValue.capitalized }
+    }
+
     struct Preset {
         let name: String
         let colors: [RGBA]
     }
 
-    var enabled = false
+    var enabled = false              // the background fill; the window frame and glass work without it
     var keepOn = false               // start new editor windows with the background on
     var fill: Fill = .gradient
     var preset = 0                   // gradient preset; -1 = the custom colors below
@@ -105,6 +117,15 @@ struct Backdrop: Equatable, Codable {
     var cornerRadius: CGFloat = 12   // points
     var shadow: CGFloat = 0.6        // 0...1
     var aspect: Aspect = .auto
+    var gradientStyle: GradientStyle = .linear
+    var glass: CGFloat = 0           // frosted border around the screenshot, points; 0 = off
+    var window = false               // macOS-style window frame around the screenshot
+    var windowAppearance: WindowAppearance = .light
+    var lightsOnRight = false        // traffic lights on the right of the title bar
+    var windowTitle = ""             // per image: not saved
+
+    /// Anything to composite: a background, a window frame or a glass frame.
+    var isActive: Bool { enabled || window || glass > 0 }
 
     static let presets: [Preset] = [
         Preset(name: "Sunset", colors: [RGBA(0xFF5F6D), RGBA(0xFFC371)]),
@@ -121,6 +142,17 @@ struct Backdrop: Equatable, Codable {
         Preset(name: "Rainbow", colors: [RGBA(0xFF6A88), RGBA(0xFFB86C), RGBA(0x7EE8FA), RGBA(0x9B8CFF)]),
         Preset(name: "Graphite", colors: [RGBA(0x232526), RGBA(0x414345)]),
         Preset(name: "Paper", colors: [RGBA(0xF5F5F7), RGBA(0xE3E3E8)]),
+        Preset(name: "Lavender", colors: [RGBA(0xE0C3FC), RGBA(0x8EC5FC)]),
+        Preset(name: "Coral", colors: [RGBA(0xFF9A8B), RGBA(0xFF6A88), RGBA(0xFF99AC)]),
+        Preset(name: "Forest", colors: [RGBA(0x134E5E), RGBA(0x71B280)]),
+        Preset(name: "Neon", colors: [RGBA(0x12C2E9), RGBA(0xC471ED), RGBA(0xF64F59)]),
+        Preset(name: "Ember", colors: [RGBA(0xF12711), RGBA(0xF5AF19)]),
+        Preset(name: "Arctic", colors: [RGBA(0xE0EAFC), RGBA(0xCFDEF3)]),
+        Preset(name: "Royal", colors: [RGBA(0x141E30), RGBA(0x243B55)]),
+        Preset(name: "Blush", colors: [RGBA(0xFFDEE9), RGBA(0xB5FFFC)]),
+        Preset(name: "Cosmic", colors: [RGBA(0xFF00CC), RGBA(0x333399)]),
+        Preset(name: "Dune", colors: [RGBA(0xFDFCFB), RGBA(0xE2D1C3)]),
+        Preset(name: "Steel", colors: [RGBA(0x485563), RGBA(0x29323C)]),
     ]
 
     static let solidSwatches: [RGBA] = [RGBA(0xFFFFFF), RGBA(0xF2F2F7), RGBA(0xD1D1D6), RGBA(0x1C1C1E), RGBA(0x000000),
@@ -136,7 +168,7 @@ struct Backdrop: Equatable, Codable {
 
     private enum CodingKeys: String, CodingKey {
         case enabled, keepOn, fill, preset, customColors, angle, solid, imagePath, recentImages, blur, blurStrength
-        case padding, cornerRadius, shadow, aspect
+        case padding, cornerRadius, shadow, aspect, gradientStyle, glass, window, windowAppearance, lightsOnRight
     }
 
     /// Tolerant decoding: settings saved by older versions (fewer keys, `shadow` as a Bool, the old
@@ -162,6 +194,11 @@ struct Backdrop: Equatable, Codable {
         if let s = try? c.decode(CGFloat.self, forKey: .shadow) { shadow = s }
         else if let on = try? c.decode(Bool.self, forKey: .shadow) { shadow = on ? 0.6 : 0 }
         aspect = v(.aspect, .auto)
+        gradientStyle = v(.gradientStyle, .linear)
+        glass = v(.glass, 0)
+        window = v(.window, false)
+        windowAppearance = v(.windowAppearance, .light)
+        lightsOnRight = v(.lightsOnRight, false)
     }
 
     private static let storeKey = "backdrop.v1"
@@ -171,6 +208,7 @@ struct Backdrop: Equatable, Codable {
         guard let d = UserDefaults.standard.data(forKey: storeKey),
               var b = try? JSONDecoder().decode(Backdrop.self, from: d) else { return Backdrop() }
         b.enabled = b.keepOn
+        if !b.keepOn { b.window = false; b.glass = 0 }
         b.preset = min(b.preset, presets.count - 1)
         b.recentImages = b.recentImages.filter { FileManager.default.fileExists(atPath: $0) }
         if let p = b.imagePath, !FileManager.default.fileExists(atPath: p) { b.imagePath = nil }
@@ -186,14 +224,20 @@ struct Backdrop: Equatable, Codable {
     /// Output size and where the screenshot sits in it, in pixels (top-left origin). `scale` is pixels per point.
     func layout(imageSize s: CGSize, scale: CGFloat) -> (size: CGSize, imageRect: CGRect) {
         let pad = padding * scale
-        var w = s.width + 2 * pad, h = s.height + 2 * pad
+        let t = titleBarHeight(scale: scale), g = (glass * scale).rounded()
+        let ow = s.width + 2 * g, oh = s.height + t + 2 * g      // glass + window + screenshot
+        var w = ow + 2 * pad, h = oh + 2 * pad
         if let r = aspect.ratio {
             if w / h < r { w = h * r } else { h = w / r }
         }
         w = w.rounded(); h = h.rounded()
-        let rect = CGRect(x: ((w - s.width) / 2).rounded(), y: ((h - s.height) / 2).rounded(), width: s.width, height: s.height)
+        let top = ((h - oh) / 2).rounded()
+        let rect = CGRect(x: ((w - s.width) / 2).rounded(), y: top + g + t, width: s.width, height: s.height)
         return (CGSize(width: w, height: h), rect)
     }
+
+    /// Height of the window title bar above the screenshot, pixels.
+    func titleBarHeight(scale: CGFloat) -> CGFloat { window ? (28 * scale).rounded() : 0 }
 
     func cornerRadiusPixels(scale: CGFloat, imageSize s: CGSize) -> CGFloat {
         min(cornerRadius * scale, s.width / 2, s.height / 2)
@@ -203,15 +247,16 @@ struct Backdrop: Equatable, Codable {
 
     /// Composites `image` (pixels) onto the backdrop. `scale` is pixels per point.
     func apply(to image: CGImage, scale: CGFloat) -> CGImage {
-        guard enabled else { return image }
+        guard isActive else { return image }
         let isz = CGSize(width: image.width, height: image.height)
         let (size, r) = layout(imageSize: isz, scale: scale)
         guard let ctx = Self.context(size) else { return image }
         let radius = cornerRadiusPixels(scale: scale, imageSize: isz)
         drawBackground(in: ctx, size: size, imageRect: r, cornerRadius: radius, source: image, pxPerPoint: scale)
         let rect = CGRect(x: r.minX, y: size.height - r.maxY, width: r.width, height: r.height)   // y-up
+        let card = CGRect(x: rect.minX, y: rect.minY, width: rect.width, height: rect.height + titleBarHeight(scale: scale))
         ctx.saveGState()
-        ctx.addPath(CGPath(roundedRect: rect, cornerWidth: radius, cornerHeight: radius, transform: nil))
+        ctx.addPath(CGPath(roundedRect: card, cornerWidth: radius, cornerHeight: radius, transform: nil))
         ctx.clip()
         ctx.draw(image, in: rect)
         ctx.restoreGState()
@@ -232,6 +277,11 @@ struct Backdrop: Equatable, Codable {
         let full = CGRect(origin: .zero, size: size)
         func gradient() {
             let colors = gradientColors
+            switch gradientStyle {
+            case .linear: break
+            case .radial: radialGradient(colors, in: ctx, size: size); return
+            case .mesh: meshGradient(colors, in: ctx, size: size); return
+            }
             if let grad = CGGradient(colorsSpace: CGColorSpace(name: CGColorSpace.sRGB), colors: colors.map(\.cgColor) as CFArray, locations: nil) {
                 let a = angle * .pi / 180
                 let dir = CGPoint(x: sin(a), y: cos(a))   // y-up
@@ -242,7 +292,7 @@ struct Backdrop: Equatable, Codable {
                                        options: [.drawsBeforeStartLocation, .drawsAfterEndLocation])
             }
         }
-        switch fill {
+        switch enabled ? fill : .none {   // background off: transparent around the window / glass
         case .gradient:
             gradient()
         case .solid:
@@ -259,15 +309,133 @@ struct Backdrop: Equatable, Codable {
             break
         }
 
-        guard shadow > 0.01 else { return }
+        let t = window ? (28 * k).rounded() : 0, g = (glass * k).rounded()
         let rect = CGRect(x: r.minX, y: size.height - r.maxY, width: r.width, height: r.height)
+        let card = CGRect(x: rect.minX, y: rect.minY, width: rect.width, height: rect.height + t)   // window incl. title bar
+        let outer = card.insetBy(dx: -g, dy: -g)
+        let outerRadius = g > 0 ? radius + g : radius
+        let behindGlass = g > 0 ? ctx.makeImage() : nil
+
+        if shadow > 0.01 {
+            ctx.saveGState()
+            ctx.setShadow(offset: CGSize(width: 0, height: -(3 + 10 * shadow) * k), blur: (10 + 34 * shadow) * k,
+                          color: NSColor.black.withAlphaComponent(0.2 + 0.45 * shadow).cgColor)
+            ctx.addPath(CGPath(roundedRect: outer, cornerWidth: outerRadius, cornerHeight: outerRadius, transform: nil))
+            ctx.setFillColor(NSColor.black.cgColor)
+            ctx.fillPath()
+            ctx.restoreGState()
+        }
+        if let behindGlass { drawGlass(behindGlass, in: ctx, size: size, rect: outer, radius: outerRadius, k: k) }
+        if window { drawTitleBar(in: ctx, card: card, height: t, radius: radius, k: k) }
+    }
+
+    // MARK: Gradients
+
+    private func radialGradient(_ colors: [RGBA], in ctx: CGContext, size: CGSize) {
+        guard let grad = CGGradient(colorsSpace: CGColorSpace(name: CGColorSpace.sRGB), colors: colors.map(\.cgColor) as CFArray, locations: nil)
+        else { return }
+        // The glow starts where the angle points from (135° = top left).
+        let a = (angle + 180) * .pi / 180
+        let c = CGPoint(x: size.width / 2 + sin(a) * size.width * 0.3, y: size.height / 2 + cos(a) * size.height * 0.3)
+        ctx.drawRadialGradient(grad, startCenter: c, startRadius: 0, endCenter: c, endRadius: hypot(size.width, size.height) * 0.85,
+                               options: [.drawsAfterEndLocation])
+    }
+
+    /// Soft blobs of each colour over a blend of them all, like a mesh gradient. The angle turns the layout.
+    private func meshGradient(_ colors: [RGBA], in ctx: CGContext, size: CGSize) {
+        guard !colors.isEmpty, let cs = CGColorSpace(name: CGColorSpace.sRGB) else { return }
+        let n = CGFloat(colors.count)
+        let avg = RGBA(r: colors.map(\.r).reduce(0, +) / n, g: colors.map(\.g).reduce(0, +) / n, b: colors.map(\.b).reduce(0, +) / n)
+        ctx.setFillColor(avg.cgColor)
+        ctx.fill(CGRect(origin: .zero, size: size))
+        let spots: [CGPoint] = [CGPoint(x: -0.35, y: 0.3), CGPoint(x: 0.35, y: 0.35), CGPoint(x: 0.3, y: -0.35), CGPoint(x: -0.3, y: -0.3)]
+        let turn = (angle - 135) * .pi / 180
+        let radius = max(size.width, size.height) * 0.75
+        for (i, p) in spots.enumerated() {
+            let col = colors[i % colors.count]
+            let x = p.x * cos(turn) - p.y * sin(turn), y = p.x * sin(turn) + p.y * cos(turn)
+            let c = CGPoint(x: size.width / 2 + x * size.width, y: size.height / 2 + y * size.height)
+            var clear = col; clear.a = 0
+            guard let grad = CGGradient(colorsSpace: cs, colors: [col.cgColor, clear.cgColor] as CFArray, locations: [0, 1]) else { continue }
+            ctx.drawRadialGradient(grad, startCenter: c, startRadius: 0, endCenter: c, endRadius: radius, options: [])
+        }
+    }
+
+    // MARK: Glass and window
+
+    /// Frosted glass: the background behind `rect`, blurred and brightened, with a light edge.
+    private func drawGlass(_ behind: CGImage, in ctx: CGContext, size: CGSize, rect: CGRect, radius: CGFloat, k: CGFloat) {
+        let crop = CGRect(x: rect.minX, y: size.height - rect.maxY, width: rect.width, height: rect.height).integral
+        guard let piece = behind.cropping(to: crop) else { return }
+        let input = CIImage(cgImage: piece)
+        let blur = CIFilter.gaussianBlur()
+        blur.inputImage = input.clampedToExtent()
+        blur.radius = Float(18 * k)
+        let sat = CIFilter.colorControls()
+        sat.inputImage = blur.outputImage
+        sat.saturation = 1.35
+        sat.brightness = 0.04
+        let path = CGPath(roundedRect: rect, cornerWidth: radius, cornerHeight: radius, transform: nil)
         ctx.saveGState()
-        ctx.setShadow(offset: CGSize(width: 0, height: -(3 + 10 * shadow) * k), blur: (10 + 34 * shadow) * k,
-                      color: NSColor.black.withAlphaComponent(0.2 + 0.45 * shadow).cgColor)
-        ctx.addPath(CGPath(roundedRect: rect, cornerWidth: radius, cornerHeight: radius, transform: nil))
-        ctx.setFillColor(NSColor.black.cgColor)
-        ctx.fillPath()
+        ctx.addPath(path)
+        ctx.clip()
+        if let out = sat.outputImage?.cropped(to: input.extent), let cg = Self.ciContext.createCGImage(out, from: input.extent) {
+            ctx.draw(cg, in: CGRect(x: rect.minX, y: rect.minY, width: crop.width, height: crop.height))
+        }
+        ctx.setFillColor(NSColor.white.withAlphaComponent(0.18).cgColor)
+        ctx.fill(rect)
         ctx.restoreGState()
+        ctx.saveGState()
+        let edge = max(1, k * 0.75)
+        ctx.addPath(CGPath(roundedRect: rect.insetBy(dx: edge / 2, dy: edge / 2), cornerWidth: radius, cornerHeight: radius, transform: nil))
+        ctx.setStrokeColor(NSColor.white.withAlphaComponent(0.45).cgColor)
+        ctx.setLineWidth(edge)
+        ctx.strokePath()
+        ctx.restoreGState()
+    }
+
+    /// macOS-style title bar above the screenshot: traffic lights and a centred title.
+    private func drawTitleBar(in ctx: CGContext, card: CGRect, height t: CGFloat, radius: CGFloat, k: CGFloat) {
+        let dark = windowAppearance == .dark
+        let bar = CGRect(x: card.minX, y: card.maxY - t, width: card.width, height: t)
+        ctx.saveGState()
+        ctx.addPath(CGPath(roundedRect: card, cornerWidth: radius, cornerHeight: radius, transform: nil))
+        ctx.clip()
+        ctx.setFillColor((dark ? RGBA(0x2D2C30) : RGBA(0xEDEBEE)).cgColor)
+        ctx.fill(bar)
+        ctx.setFillColor(NSColor.black.withAlphaComponent(dark ? 0.55 : 0.1).cgColor)
+        ctx.fill(CGRect(x: bar.minX, y: bar.minY, width: bar.width, height: max(1, k * 0.5)))
+        ctx.restoreGState()
+
+        let d = 12 * k, step = 20 * k
+        let lights: [(UInt32, UInt32)] = [(0xFF5F57, 0xE0443E), (0xFEBC2E, 0xDEA123), (0x28C840, 0x1AAB29)]
+        for (i, l) in lights.enumerated() {
+            let cx = lightsOnRight ? card.maxX - 20 * k - CGFloat(2 - i) * step : card.minX + 20 * k + CGFloat(i) * step
+            let circle = CGRect(x: cx - d / 2, y: bar.midY - d / 2, width: d, height: d)
+            ctx.setFillColor(RGBA(l.0).cgColor)
+            ctx.fillEllipse(in: circle)
+            ctx.setStrokeColor(RGBA(l.1).cgColor)
+            ctx.setLineWidth(max(0.5, 0.5 * k))
+            ctx.strokeEllipse(in: circle.insetBy(dx: 0.25 * k, dy: 0.25 * k))
+        }
+
+        let title = windowTitle.trimmingCharacters(in: .whitespaces)
+        guard !title.isEmpty else { return }
+        let style = NSMutableParagraphStyle()
+        style.alignment = .center
+        style.lineBreakMode = .byTruncatingTail
+        let attrs: [NSAttributedString.Key: Any] = [
+            .font: NSFont.systemFont(ofSize: 13 * k, weight: .semibold),
+            .foregroundColor: dark ? NSColor(white: 0.86, alpha: 1) : NSColor(white: 0.3, alpha: 1),
+            .paragraphStyle: style,
+        ]
+        let side = 20 * k + 2 * step + d + 12 * k          // keep clear of the lights on both sides
+        let textH = ceil(NSFont.systemFont(ofSize: 13 * k, weight: .semibold).boundingRectForFont.height)
+        let textRect = CGRect(x: bar.minX + side, y: bar.midY - textH / 2 - 1 * k, width: max(0, bar.width - 2 * side), height: textH)
+        NSGraphicsContext.saveGraphicsState()
+        NSGraphicsContext.current = NSGraphicsContext(cgContext: ctx, flipped: false)
+        (title as NSString).draw(with: textRect, options: [.usesLineFragmentOrigin, .truncatesLastVisibleLine], attributes: attrs)
+        NSGraphicsContext.restoreGraphicsState()
     }
 
     private static func context(_ size: CGSize) -> CGContext? {
@@ -324,8 +492,34 @@ struct Backdrop: Equatable, Codable {
         return cg
     }
 
+    /// The desktop picture: the image file if it can be read, else the wallpaper as captured from the screen.
+    static func wallpaper() -> CGImage? { wallpaperFile() ?? capturedWallpaper }
+
+    /// The wallpaper as macOS draws it, for when the file can't be read (a deleted file, dynamic, photo
+    /// or aerial wallpapers). Filled in by `captureWallpaper()`.
+    nonisolated(unsafe) static var capturedWallpaper: CGImage?
+
+    /// Captures the wallpaper window of the screen under the pointer (no icons or windows on it).
+    @MainActor
+    static func captureWallpaper() async -> CGImage? {
+        let screen = NSScreen.underMouse.cgFrame
+        let list = (CGWindowListCopyWindowInfo([.optionOnScreenOnly], kCGNullWindowID) as? [[String: Any]]) ?? []
+        let desktop = Int(CGWindowLevelForKey(.desktopWindow))
+        let match = list.first { w in
+            guard (w[kCGWindowName as String] as? String) == "Wallpaper",
+                  let layer = w[kCGWindowLayer as String] as? Int, layer <= desktop,
+                  let b = w[kCGWindowBounds as String] as? NSDictionary,
+                  let r = CGRect(dictionaryRepresentation: b) else { return false }
+            return r.intersects(screen)
+        }
+        guard let id = (match?[kCGWindowNumber as String] as? NSNumber)?.uint32Value,
+              let (img, _) = try? await ScreenCapture.captureWindow(id: CGWindowID(id), shadow: false) else { return nil }
+        capturedWallpaper = img
+        return img
+    }
+
     /// The desktop picture of the screen under the mouse, if it is a readable image file.
-    static func wallpaper() -> CGImage? {
+    static func wallpaperFile() -> CGImage? {
         guard let url = NSWorkspace.shared.desktopImageURL(for: NSScreen.underMouse) else { return nil }
         var path = url.path
         var isDir: ObjCBool = false

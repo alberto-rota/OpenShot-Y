@@ -244,7 +244,7 @@ struct SettingsView: View {
                     Text("General")
                 } footer: {
                     if !stayInMenuBar {
-                        Text("Opening OpenShot-Y starts a capture, and the app quits once it is saved. Your shortcuts keep working through a small background helper. Hold ⌥ while opening the app to get Settings instead.")
+                        Text("Opening OpenShot-Y starts a capture. The app quits a few seconds after the preview and any editor or pin are closed; until then its menu bar icon works as usual. Your shortcuts keep working through a small background helper. Hold ⌥ while opening the app to get Settings instead.")
                             .font(.caption).foregroundStyle(.secondary)
                     }
                 }

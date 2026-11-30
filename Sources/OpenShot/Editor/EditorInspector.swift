@@ -2,38 +2,34 @@ import AppKit
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// Right-hand panel of the editor: even margins and the background. Every change shows on the canvas at once.
+/// Margin, background and layout sections of the editor sidebar. Every change shows on the canvas at once.
 struct EditorInspector: View {
     @ObservedObject var model: EditorModel
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 18) {
-                marginsSection
+        VStack(alignment: .leading, spacing: 14) {
+            marginsSection
+            Divider()
+            backgroundSection
+            Divider()
+            windowSection
+            Divider()
+            glassSection
+            if model.backdrop.isActive {
                 Divider()
-                backgroundSection
-                if model.backdrop.enabled {
-                    Divider()
-                    layoutSection
-                }
+                layoutSection
             }
-            .padding(14)
         }
-        .frame(maxHeight: .infinity)
-        .background(.background.secondary)
     }
 
     // MARK: Margins
 
     private var marginsSection: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack {
-                header("Even Margins", symbol: "rectangle.center.inset.filled")
-                Spacer()
-                Toggle("", isOn: Binding(get: { model.isBalanced }, set: { _ in model.toggleBalance() }))
-                    .toggleStyle(.switch).controlSize(.small).labelsHidden()
-                    .help("Equal margins around the content (⇧⌘B)")
-            }
+        SidebarSection("Even Margins", symbol: "rectangle.center.inset.filled", accessory: AnyView(
+            Toggle("", isOn: Binding(get: { model.isBalanced }, set: { _ in model.toggleBalance() }))
+                .toggleStyle(.switch).controlSize(.small).labelsHidden()
+                .keyboardShortcut("b", modifiers: [.command, .shift])
+                .help("Equal margins around the content (⇧⌘B)"))) {
             if model.isBalanced {
                 sliderRow("Margin", value: Binding(get: { model.balanceMargin }, set: { model.setBalanceMargin($0) }),
                           range: 0...200, unit: "pt")
@@ -52,13 +48,10 @@ struct EditorInspector: View {
     // MARK: Background
 
     private var backgroundSection: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack {
-                header("Background", symbol: "photo.on.rectangle")
-                Spacer()
-                Toggle("", isOn: $model.backdrop.enabled).toggleStyle(.switch).controlSize(.small).labelsHidden()
-                    .help("Show the image on a background (⌥⌘B)")
-            }
+        SidebarSection("Background", symbol: "photo.on.rectangle", accessory: AnyView(
+            Toggle("", isOn: $model.backdrop.enabled).toggleStyle(.switch).controlSize(.small).labelsHidden()
+                .keyboardShortcut("b", modifiers: [.command, .option])
+                .help("Show the image on a background (⌥⌘B)"))) {
 
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 3), spacing: 6) {
                 ForEach(Backdrop.Fill.allCases) { f in
@@ -94,6 +87,11 @@ struct EditorInspector: View {
 
     private var gradientControls: some View {
         VStack(alignment: .leading, spacing: 10) {
+            Picker("", selection: bind(\.gradientStyle)) {
+                ForEach(Backdrop.GradientStyle.allCases) { Text($0.label).tag($0) }
+            }
+            .pickerStyle(.segmented).labelsHidden()
+            .help("Linear, a radial glow, or soft mesh-like blobs of the colors")
             LazyVGrid(columns: Array(repeating: GridItem(.fixed(28), spacing: 7), count: 7), spacing: 7) {
                 ForEach(Backdrop.presets.indices, id: \.self) { i in
                     gradientSwatch(Backdrop.presets[i].colors, selected: model.backdrop.preset == i)
@@ -198,37 +196,81 @@ struct EditorInspector: View {
             sliderRow("Blur", value: bind(\.blur), range: 0...80, unit: "pt")
             caption("Uses the desktop picture of the screen the pointer is on.")
         } else {
-            caption("Your desktop picture can't be read (built-in dynamic wallpapers aren't plain image files), so the gradient is used. Choose Image to pick a picture instead.")
+            caption("Your desktop picture couldn't be read or captured (Screen Recording permission is needed), so the gradient is used. Choose Image to pick a picture instead.")
+        }
+    }
+
+    // MARK: Window
+
+    private var windowSection: some View {
+        SidebarSection("Window", symbol: "macwindow", accessory: AnyView(
+            Toggle("", isOn: frameBind(\.window)).toggleStyle(.switch).controlSize(.small).labelsHidden()
+                .help("Put the screenshot in a macOS window"))) {
+            if model.backdrop.window {
+                HStack {
+                    Text("Title").frame(width: 58, alignment: .leading)
+                    TextField("Window title", text: frameBind(\.windowTitle)).textFieldStyle(.roundedBorder)
+                }
+                HStack {
+                    Text("Look").frame(width: 58, alignment: .leading)
+                    Picker("", selection: frameBind(\.windowAppearance)) {
+                        ForEach(Backdrop.WindowAppearance.allCases) { Text($0.label).tag($0) }
+                    }
+                    .pickerStyle(.segmented).labelsHidden()
+                }
+                HStack {
+                    Text("Buttons").frame(width: 58, alignment: .leading)
+                    Picker("", selection: frameBind(\.lightsOnRight)) {
+                        Text("Left").tag(false)
+                        Text("Right").tag(true)
+                    }
+                    .pickerStyle(.segmented).labelsHidden()
+                    .help("Where the red, yellow and green buttons sit")
+                }
+            } else {
+                caption("Adds a title bar with the traffic lights and a title you can edit.")
+            }
+        }
+    }
+
+    // MARK: Glass
+
+    private var glassSection: some View {
+        SidebarSection("Glass Frame", symbol: "square.on.square.dashed", accessory: AnyView(
+            Toggle("", isOn: Binding(get: { model.backdrop.glass > 0 },
+                                     set: { set(\.glass, $0 ? 16 : 0, turnsOnBackground: false) }))
+                .toggleStyle(.switch).controlSize(.small).labelsHidden()
+                .help("A frosted, blurred border around the screenshot"))) {
+            if model.backdrop.glass > 0 {
+                sliderRow("Width", value: frameBind(\.glass), range: 4...64, unit: "pt")
+            } else {
+                caption("A frosted border that blurs the background behind it. Looks best on images, wallpaper and mesh gradients.")
+            }
         }
     }
 
     // MARK: Layout
 
     private var layoutSection: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            header("Layout", symbol: "square.dashed")
-            sliderRow("Padding", value: bind(\.padding), range: 0...200, unit: "pt")
-            sliderRow("Corners", value: bind(\.cornerRadius), range: 0...48, unit: "pt")
-            sliderRow("Shadow", value: Binding(get: { model.backdrop.shadow * 100 }, set: { set(\.shadow, $0 / 100) }),
+        SidebarSection("Layout", symbol: "square.dashed") {
+            sliderRow("Padding", value: frameBind(\.padding), range: 0...200, unit: "pt")
+            sliderRow("Corners", value: frameBind(\.cornerRadius), range: 0...48, unit: "pt")
+            sliderRow("Shadow", value: Binding(get: { model.backdrop.shadow * 100 }, set: { set(\.shadow, $0 / 100, turnsOnBackground: false) }),
                       range: 0...100, unit: "%")
             HStack {
                 Text("Ratio").frame(width: 58, alignment: .leading)
-                Picker("", selection: bind(\.aspect)) {
+                Picker("", selection: frameBind(\.aspect)) {
                     ForEach(Backdrop.Aspect.allCases) { Text($0.label).tag($0) }
                 }
                 .labelsHidden()
             }
-            Toggle("Keep the background on for new images", isOn: $model.backdrop.keepOn)
+            Toggle("Keep these settings for new images", isOn: $model.backdrop.keepOn)
                 .controlSize(.small)
-            caption("Applied when you copy, save, pin or drag the image.")
+            caption("Background, window and glass are applied when you copy, save, pin or drag the image.")
         }
     }
 
     // MARK: Pieces
-
-    private func header(_ title: String, symbol: String) -> some View {
-        Label(title, systemImage: symbol).font(.system(size: 12, weight: .semibold))
-    }
 
     private func caption(_ text: String) -> some View {
         Text(text).font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
@@ -261,16 +303,21 @@ struct EditorInspector: View {
             .overlay(RoundedRectangle(cornerRadius: 6).stroke(selected ? Color.accentColor : Color.gray.opacity(0.4), lineWidth: selected ? 2.5 : 1))
     }
 
-    /// Changing any background setting turns the background on.
-    private func set<T>(_ kp: WritableKeyPath<Backdrop, T>, _ value: T) {
+    /// Changing a background setting turns the background on; window, glass and layout settings don't.
+    private func set<T>(_ kp: WritableKeyPath<Backdrop, T>, _ value: T, turnsOnBackground: Bool = true) {
         var b = model.backdrop
         b[keyPath: kp] = value
-        b.enabled = true
+        if turnsOnBackground { b.enabled = true }
         model.backdrop = b
     }
 
     private func bind<T>(_ kp: WritableKeyPath<Backdrop, T>) -> Binding<T> {
         Binding(get: { model.backdrop[keyPath: kp] }, set: { set(kp, $0) })
+    }
+
+    /// For window, glass and layout settings: leaves the background as it is.
+    private func frameBind<T>(_ kp: WritableKeyPath<Backdrop, T>) -> Binding<T> {
+        Binding(get: { model.backdrop[keyPath: kp] }, set: { set(kp, $0, turnsOnBackground: false) })
     }
 
     private func colorBinding(_ kp: WritableKeyPath<Backdrop, Backdrop.RGBA>) -> Binding<Color> {

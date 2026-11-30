@@ -65,7 +65,7 @@ final class CanvasView: NSView, NSTextFieldDelegate {
             NSImage(cgImage: bg, size: r.size).draw(in: r, from: .zero, operation: .sourceOver, fraction: 1, respectFlipped: true, hints: nil)
             NSGraphicsContext.saveGraphicsState()
             let radius = model.contentCornerRadius
-            NSBezierPath(roundedRect: model.imageRect, xRadius: radius, yRadius: radius).addClip()
+            NSBezierPath(roundedRect: model.contentClipRect, xRadius: radius, yRadius: radius).addClip()
             model.renderContent(extra: current)
             NSGraphicsContext.restoreGraphicsState()
         } else {
@@ -129,8 +129,8 @@ final class CanvasView: NSView, NSTextFieldDelegate {
             } else {
                 model.selectedID = nil
             }
-        case .text:
-            beginText(at: p)
+        case .text, .callout:
+            beginText(at: p, kind: tool == .callout ? .callout : .text)
         case .counter:
             model.checkpoint()
             model.annotations.append(Annotation(kind: .counter, start: p, color: model.color,
@@ -230,7 +230,10 @@ final class CanvasView: NSView, NSTextFieldDelegate {
 
     // MARK: Text
 
-    private func beginText(at p: CGPoint) {
+    private var textKind: Annotation.Kind = .text
+
+    private func beginText(at p: CGPoint, kind: Annotation.Kind) {
+        textKind = kind
         let f = fit
         let fieldFont = NSFont.systemFont(ofSize: model.fontSizePixels * f.k, weight: .bold)
         let field = NSTextField(string: "")
@@ -269,12 +272,12 @@ final class CanvasView: NSView, NSTextFieldDelegate {
         window?.makeFirstResponder(self)
         guard !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
         model.checkpoint()
-        model.annotations.append(Annotation(kind: .text, start: anchor, color: model.color,
+        model.annotations.append(Annotation(kind: textKind, start: anchor, color: model.color,
                                             width: model.strokeWidthPixels, fontSize: model.fontSizePixels, text: text))
     }
 
     override func resetCursorRects() {
-        addCursorRect(bounds, cursor: model.tool == .select ? .arrow : (model.tool == .text ? .iBeam : .crosshair))
+        addCursorRect(bounds, cursor: model.tool == .select ? .arrow : (model.tool == .text || model.tool == .callout ? .iBeam : .crosshair))
     }
 }
 
