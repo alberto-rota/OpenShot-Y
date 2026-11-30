@@ -18,7 +18,13 @@ let package = Package(
                 .linkedFramework("Carbon"),
                 .linkedFramework("ServiceManagement"),
             ]
-        )
+        ),
+        // Login item that keeps the global shortcuts alive when "Stay in menu bar" is off.
+        .executableTarget(
+            name: "OpenShotHelper",
+            path: "Sources/OpenShotHelper",
+            linkerSettings: [.linkedFramework("AppKit"), .linkedFramework("Carbon")]
+        ),
     ],
     swiftLanguageModes: [.v5]
 )

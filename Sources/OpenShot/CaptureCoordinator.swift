@@ -11,6 +11,9 @@ final class CaptureCoordinator {
     private var lastArea: (displayID: CGDirectDisplayID, rect: CGRect, context: CaptureContext)?
     private var recording: RecordingSession?
 
+    /// No capture flow or recording in progress.
+    var isIdle: Bool { !busy && recording == nil }
+
     /// Runs one capture flow at a time; blocked while recording.
     private func run(_ op: @escaping @MainActor () async -> Void) {
         guard !busy, recording == nil else { return }

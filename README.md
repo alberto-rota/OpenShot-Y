@@ -65,6 +65,7 @@ of repeating it on every screen.
 - **Pin** a screenshot so it floats above your other windows while you work.
 - **History** of your last 100 captures.
 - **Hide desktop icons** for clean full-screen shots.
+- **One-shot mode**: turn off *Stay in menu bar* and the app quits after every capture; your shortcuts keep working through a tiny background helper.
 
 ## Install
 

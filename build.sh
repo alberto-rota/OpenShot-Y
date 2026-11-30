@@ -29,6 +29,19 @@ cp Resources/Info.plist "$APP/Contents/Info.plist"
 cp Resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 printf 'APPL????' > "$APP/Contents/PkgInfo"
 
+# Login item that handles the global shortcuts when "Stay in menu bar" is off.
+HELPER="$APP/Contents/Library/LoginItems/OpenShot-Y Helper.app"
+mkdir -p "$HELPER/Contents/MacOS" "$HELPER/Contents/Resources"
+cp "$BIN_DIR/OpenShotHelper" "$HELPER/Contents/MacOS/OpenShotHelper"
+cp Resources/Helper-Info.plist "$HELPER/Contents/Info.plist"
+cp Resources/AppIcon.icns "$HELPER/Contents/Resources/AppIcon.icns"
+for k in CFBundleShortVersionString CFBundleVersion; do
+  v="$(/usr/libexec/PlistBuddy -c "Print $k" Resources/Info.plist)"
+  /usr/libexec/PlistBuddy -c "Set $k $v" "$HELPER/Contents/Info.plist"
+done
+printf 'APPL????' > "$HELPER/Contents/PkgInfo"
+codesign --force --options runtime --timestamp=none --sign "$SIGN_ID" "$HELPER"
+
 codesign --force --options runtime --timestamp=none --entitlements Resources/OpenShot.entitlements \
   --sign "$SIGN_ID" "$APP"
 echo "Built $APP (signed with: $SIGN_ID)"

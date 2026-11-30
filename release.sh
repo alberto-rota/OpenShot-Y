@@ -18,11 +18,13 @@ ARCH_FLAGS="--arch arm64 --arch x86_64" ./build.sh
 
 APP="build/OpenShot-Y.app"
 if [[ -n "${SIGN_ID:-}" && "$SIGN_ID" == Developer\ ID* ]]; then
-  # Re-sign with a secure timestamp, required for notarization.
+  # Re-sign with a secure timestamp, required for notarization (inside out: helper first).
+  codesign --force --options runtime --timestamp --sign "$SIGN_ID" "$APP/Contents/Library/LoginItems/OpenShot-Y Helper.app"
   codesign --force --options runtime --timestamp --entitlements Resources/OpenShot.entitlements --sign "$SIGN_ID" "$APP"
 fi
 codesign --verify --strict --verbose=2 "$APP"
 lipo -info "$APP/Contents/MacOS/OpenShot"
+lipo -info "$APP/Contents/Library/LoginItems/OpenShot-Y Helper.app/Contents/MacOS/OpenShotHelper"
 
 mkdir -p dist
 DMG="dist/OpenShot-Y-$VERSION.dmg"

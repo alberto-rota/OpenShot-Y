@@ -217,7 +217,7 @@ enum OutputPipeline {
 
         if Prefs.afterOpenEditor, !item.isVideo {
             EditorWindowController.open(item)
-        } else if Prefs.afterShowOverlay {
+        } else if Prefs.afterShowOverlay, !OneShot.isActive {   // one-shot: the app quits right after, so just confirm
             QuickAccess.shared.show(item)
         } else {
             // No overlay: confirm what happened so the capture does not vanish silently.

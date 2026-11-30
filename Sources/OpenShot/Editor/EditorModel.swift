@@ -78,6 +78,33 @@ enum Tool: String, CaseIterable, Identifiable {
     }
 }
 
+/// Feature groups the editor toolbar shows tools in, left to right.
+enum ToolGroup: String, CaseIterable, Identifiable {
+    case adjust, shapes, draw, annotate, privacy
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .adjust: return "Select & Crop"
+        case .shapes: return "Shapes"
+        case .draw: return "Draw"
+        case .annotate: return "Annotate"
+        case .privacy: return "Privacy"
+        }
+    }
+
+    var tools: [Tool] {
+        switch self {
+        case .adjust: return [.select, .crop]
+        case .shapes: return [.arrow, .line, .rect, .filledRect, .ellipse]
+        case .draw: return [.pen, .highlighter]
+        case .annotate: return [.text, .counter]
+        case .privacy: return [.blur, .pixelate]
+        }
+    }
+}
+
 /// One annotation. All geometry is in image pixel coordinates, top-left origin.
 struct Annotation: Identifiable {
     enum Kind { case arrow, line, rect, filledRect, ellipse, pen, highlighter, text, counter, blur, pixelate }

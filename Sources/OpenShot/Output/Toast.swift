@@ -7,6 +7,8 @@ enum Toast {
     private static var panel: NSPanel?
     private static var hideTask: Task<Void, Never>?
 
+    static var isShowing: Bool { panel != nil }
+
     static func show(_ message: String, symbol: String = "checkmark.circle.fill", duration: Double = 1.6) {
         hideTask?.cancel()
         panel?.orderOut(nil)

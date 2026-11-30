@@ -38,6 +38,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         ShortcutStore.shared.onChange = { [weak self] suspended in
             self?.registerHotKeys(suspended: suspended)
         }
+        NotificationCenter.default.addObserver(forName: OneShot.hotKeysChanged, object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated { self?.registerHotKeys(suspended: false) }
+        }
+        OneShot.startIfNeeded()          // registers the helper first, so the hotkeys below go to the right process
         registerHotKeys(suspended: false)
         Cleanup.start()
 
@@ -51,12 +55,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
     }
 
+    /// Opening the app again while it runs (Dock, Finder, Spotlight).
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        OneShot.reopen()
+        return true
+    }
+
     /// (Re)registers every global hotkey from the shortcut store. Suspended while a new shortcut is being typed.
     private func registerHotKeys(suspended: Bool) {
         HotKeyManager.shared.unregisterAll()
-        if !suspended {
-            for a in ShortcutAction.allCases {
-                guard let c = ShortcutStore.shared.combo(a) else { continue }
+        let list = ShortcutAction.allCases.compactMap { a in ShortcutStore.shared.combo(a).map { (a, $0) } }
+        OneShot.publishHotKeys(list, suspended: suspended)
+        // With "Stay in menu bar" off the helper owns the shortcuts (two registrations would clash).
+        if !suspended, !OneShot.helperOwnsHotKeys {
+            for (a, c) in list {
                 HotKeyManager.shared.register(keyCode: c.keyCode, modifiers: c.carbonMods) { a.perform() }
             }
         }

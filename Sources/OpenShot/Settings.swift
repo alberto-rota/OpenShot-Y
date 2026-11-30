@@ -43,6 +43,7 @@ enum Prefs {
             "exportSize": "full",
             "exportMaxWidth": 0,
             "exportSizeOnCopy": true,
+            "stayInMenuBar": true,
         ])
     }
 
@@ -83,6 +84,7 @@ enum Prefs {
     static var folderOrganization: String { d.string(forKey: "folderOrganization") ?? "none" }
     static var cleanupDays: Int { d.integer(forKey: "cleanupDays") }
     static var autoRedact: Bool { d.bool(forKey: "autoRedact") }
+    static var stayInMenuBar: Bool { d.bool(forKey: "stayInMenuBar") }
     static var redactStyle: Redactor.Style { Redactor.Style(rawValue: d.string(forKey: "redactStyle") ?? "") ?? .box }
 }
 
@@ -144,6 +146,7 @@ struct SettingsView: View {
     @AppStorage("exportSize") private var exportSize = "full"
     @AppStorage("exportMaxWidth") private var exportMaxWidth = 0
     @AppStorage("exportSizeOnCopy") private var exportSizeOnCopy = true
+    @AppStorage("stayInMenuBar") private var stayInMenuBar = true
     // Hand-written State storage (no @State macro: the Command Line Tools lack the SwiftUIMacros plugin)
     private let _launchAtLogin = State(initialValue: SMAppService.mainApp.status == .enabled)
     private var launchAtLogin: Bool { get { _launchAtLogin.wrappedValue } nonmutating set { _launchAtLogin.wrappedValue = newValue } }
@@ -225,12 +228,25 @@ struct SettingsView: View {
                         Text("10 s").tag(10)
                     }
                 }
-                Section("General") {
+                Section {
+                    Toggle("Stay in menu bar", isOn: $stayInMenuBar)
+                        .onChange(of: stayInMenuBar) { _, on in
+                            if !on { launchAtLogin = false }
+                            OneShot.didChangeSetting()
+                        }
                     Toggle("Launch at login", isOn: launchAtLoginBinding)
+                        .disabled(!stayInMenuBar)
                         .onChange(of: launchAtLogin) { _, on in
                             do { on ? try SMAppService.mainApp.register() : try SMAppService.mainApp.unregister() }
                             catch { NSLog("OpenShot: launch at login failed: \(error)") }
                         }
+                } header: {
+                    Text("General")
+                } footer: {
+                    if !stayInMenuBar {
+                        Text("Opening OpenShot-Y starts a capture, and the app quits once it is saved. Your shortcuts keep working through a small background helper. Hold ⌥ while opening the app to get Settings instead.")
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
                 }
             }
             .formStyle(.grouped)
