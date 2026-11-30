@@ -787,6 +787,8 @@
       const card = { el, item, w: cw, h: ch, timer: 0 };
       el.addEventListener('pointerenter', () => { clearTimeout(card.timer); cardHover = card; guideSoon(); });
       el.addEventListener('pointerleave', () => { schedule(card); if (cardHover === card) cardHover = null; guideSoon(); });
+      // The card slides in; re-place the guide ring once it has landed.
+      el.addEventListener('transitionend', e => { if (e.target === el) guideSoon(); });
       el.addEventListener('dblclick', e => { if (!e.target.closest('[data-qa]')) act(card, 'edit'); });
       el.addEventListener('click', e => { const b = e.target.closest('[data-qa]'); if (b) act(card, b.dataset.qa); });
       cards.unshift(card);
