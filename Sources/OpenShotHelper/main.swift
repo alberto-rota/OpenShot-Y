@@ -1,7 +1,7 @@
 import AppKit
 import Carbon.HIToolbox
 
-// OpenShot-Y Helper: a tiny login item used when "Stay in menu bar" is off.
+// OpenShot-Y Helper: a tiny login item used in on-the-fly mode.
 // It only listens for the global shortcuts and opens OpenShot-Y to run the action; the main app
 // takes the capture and quits. Lives in OpenShot-Y.app/Contents/Library/LoginItems.
 //
@@ -39,7 +39,7 @@ final class Helper: NSObject, NSApplicationDelegate {
 
     private func reload(suspended: Bool) {
         prefs.synchronize()
-        // Only needed while the main app is not staying in the menu bar.
+        // Only needed in on-the-fly mode (stored as "stayInMenuBar" = false).
         if prefs.object(forKey: "stayInMenuBar") as? Bool ?? true {
             NSApp.terminate(nil)
             return

@@ -111,7 +111,7 @@
 .scr .qa-img .shot { position: absolute; transform-origin: 0 0; }
 .scr .qa-hover { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.45); opacity: 0; transition: opacity .12s; border-radius: 10px; }
 .scr .qa:hover .qa-hover, .stage.touch .qa-hover { opacity: 1; }
-.scr .qa-pills { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+.scr .qa-pills { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
 .scr .qa-pills button { all: unset; cursor: default; background: #fff; color: #000; font: 600 12px/1 -apple-system, BlinkMacSystemFont, var(--sans); padding: 6px 14px; border-radius: 999px; }
 .scr .qa-c { all: unset; position: absolute; width: 22px; height: 22px; border-radius: 50%; background: #fff; color: #000; display: grid; place-items: center; cursor: default; }
 .scr .qa-c svg { width: 10px; height: 10px; }
@@ -198,7 +198,7 @@
 /* ===== shared by every mock screen ===== */
 .stage-fallback { display: block; width: 100%; height: 100%; object-fit: cover; }
 .scr .icons { z-index: 0; } .scr .windows { position: absolute; inset: 0; z-index: 1; pointer-events: none; } .scr .windows > * { pointer-events: auto; }
-.scr .finder { z-index: 1; } .scr .pins { z-index: 2; } .scr .qa-stack { z-index: 3; } .scr .sc { z-index: 4; }
+.scr .savedlg { z-index: 3; } .scr .finder { z-index: 1; } .scr .pins { z-index: 2; } .scr .qa-stack { z-index: 3; } .scr .sc { z-index: 4; }
 .scr .ov { z-index: 5; } .scr .prompt { z-index: 6; } .scr .dmenu { z-index: 7; } .scr .toast { z-index: 8; }
 .demo-mini { margin: 0; }
 .demo-mini .viewfinder { padding: 12px; }
@@ -390,13 +390,14 @@
 
 /* ===== In-screen guide (page, not app): orange so it never reads as part of the app ===== */
 .scr .guide { position: absolute; inset: 0; z-index: 9; pointer-events: none; --g: #ff6d50; }
-.scr .g-ring { position: absolute; border-radius: 10px; box-shadow: 0 0 0 calc(2px * var(--gk, 1)) var(--g), 0 0 calc(18px * var(--gk, 1)) rgba(255, 109, 80, 0.55); animation: g-pulse 1.6s ease-in-out infinite; transition: all .25s cubic-bezier(.3,.8,.3,1); }
+.scr .g-ring { position: absolute; border-radius: 10px; box-shadow: 0 0 0 calc(2px * var(--gk, 1)) var(--g), 0 0 calc(18px * var(--gk, 1)) rgba(255, 109, 80, 0.55); animation: g-ring-in .26s cubic-bezier(.2,.9,.3,1.15) both, g-pulse 1.6s ease-in-out .26s infinite; }
+@keyframes g-ring-in { from { opacity: 0; transform: scale(1.06); } }
 .scr .g-ring.round { border-radius: 999px; }
 @keyframes g-pulse { 50% { box-shadow: 0 0 0 calc(4px * var(--gk, 1)) rgba(255,109,80,.5), 0 0 calc(30px * var(--gk, 1)) rgba(255, 109, 80, 0.35); } }
 .scr .g-bub { position: absolute; max-width: calc(300px * var(--gk, 1)); padding: calc(11px * var(--gk, 1)) calc(34px * var(--gk, 1)) calc(12px * var(--gk, 1)) calc(14px * var(--gk, 1));
   border-radius: calc(12px * var(--gk, 1)); background: rgba(18, 18, 20, 0.96); border: calc(1.5px * var(--gk, 1)) solid var(--g);
   box-shadow: 0 calc(12px * var(--gk, 1)) calc(32px * var(--gk, 1)) rgba(0,0,0,.6), 0 0 calc(24px * var(--gk, 1)) rgba(255,109,80,.25);
-  font: 500 calc(14px * var(--gk, 1))/1.4 var(--sans); color: #fff; animation: g-in .3s cubic-bezier(.2,.9,.3,1.2); transition: left .25s cubic-bezier(.3,.8,.3,1), top .25s cubic-bezier(.3,.8,.3,1); }
+  font: 500 calc(14px * var(--gk, 1))/1.4 var(--sans); color: #fff; animation: g-in .3s cubic-bezier(.2,.9,.3,1.2) .14s both; }
 @keyframes g-in { from { opacity: 0; transform: scale(.94); } }
 .scr .g-bub p { margin: 0; }
 .scr .g-bub b { color: #ffb59c; font-weight: 600; }
@@ -412,16 +413,17 @@
 .scr .g-bub[data-side="top"] .g-arrow { top: 100%; border-top-color: transparent; border-left-color: transparent; }
 .scr .g-bub[data-side="inside"] .g-arrow, .scr .g-bub[data-side="insidetop"] .g-arrow { display: none; }
 /* Ghost hand: a cursor drawing a loose rectangle, on a loop */
-.scr .g-ghost { position: absolute; }
+.scr .g-ghost { position: absolute; animation: g-fade .2s ease-out both; }
+@keyframes g-fade { from { opacity: 0; } }
 .scr .g-box { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border: calc(2px * var(--gk, 1)) dashed var(--g); border-radius: 3px; background: rgba(255,109,80,.06); transform-origin: 0 0; animation: g-box 2.6s cubic-bezier(.45,.05,.3,1) infinite; }
 .scr .g-cur { position: absolute; left: 0; top: 0; width: calc(26px * var(--gk, 1)); height: calc(26px * var(--gk, 1)); margin: -3px 0 0 -4px; filter: drop-shadow(0 2px 3px rgba(0,0,0,.5)); animation: g-cur 2.6s cubic-bezier(.45,.05,.3,1) infinite; }
 @keyframes g-box { 0%, 12% { transform: scale(0); opacity: 0; } 14% { opacity: 1; } 62%, 84% { transform: scale(1); opacity: 1; } 100% { transform: scale(1); opacity: 0; } }
 @keyframes g-cur { 0% { transform: translate(-30px, -30px); opacity: 0; } 12% { transform: translate(0, 0); opacity: 1; } 62%, 84% { transform: translate(var(--w), var(--h)); opacity: 1; } 100% { transform: translate(var(--w), var(--h)); opacity: 0; } }
-.scr .g-wheel { position: absolute; }
+.scr .g-wheel { position: absolute; animation: g-fade .2s ease-out .14s both; }
 .scr .g-wheel svg { width: 100%; height: 100%; filter: drop-shadow(0 4px 10px rgba(0,0,0,.5)); }
 .scr .g-wheel-dot { animation: g-wheel 1.1s ease-in-out infinite; }
 @keyframes g-wheel { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(12px); opacity: 0; } 100% { transform: translateY(0); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .scr .g-ring, .scr .g-box, .scr .g-cur, .scr .g-wheel-dot { animation: none; } .scr .g-box { transform: none; } .scr .g-cur { transform: translate(var(--w), var(--h)); } }
+@media (prefers-reduced-motion: reduce) { .scr .g-ring, .scr .g-bub, .scr .g-ghost, .scr .g-wheel, .scr .g-box, .scr .g-cur, .scr .g-wheel-dot { animation: none; } .scr .g-box { transform: none; } .scr .g-cur { transform: translate(var(--w), var(--h)); } }
 
 /* ===== Copied text (page layer) ===== */
 .scr .g-clip { position: absolute; pointer-events: auto; padding: 12px 14px 12px; border-radius: 12px; background: rgba(18, 18, 20, 0.97); border: 1.5px solid var(--g);
@@ -496,46 +498,37 @@
 .scr .ed-fx2 { pointer-events: none; }
 .scr .ed-lens { position: absolute; box-sizing: border-box; border-radius: 50%; border-style: solid; overflow: hidden; background: #fff; box-shadow: 0 4px 14px rgba(0,0,0,.45); }
 
-/* ===== Pin demo: the expense app opened over Billing ===== */
-.scr .win.xp { left: 452px; top: 84px; width: 590px; height: 560px; box-shadow: 0 40px 90px -20px rgba(0,0,0,.9), 0 0 0 1px rgba(0,0,0,.4); animation: xp-in .28s ease-out; }
-@keyframes xp-in { from { opacity: 0; transform: translateY(12px) scale(.98); } }
-.scr .xp-body { padding: 26px 34px; display: grid; gap: 14px; }
-.scr .xp-body h4 { margin: 0; font-size: 26px; font-weight: 700; color: #fff; letter-spacing: -0.01em; }
-.scr .xp-body .muted { margin: -8px 0 6px; }
-.scr .xp-f { display: grid; gap: 6px; }
-.scr .xp-f > span { font-size: 13px; color: #a7a7ad; }
-.scr .xp-in { all: unset; box-sizing: border-box; height: 40px; display: flex; align-items: center; padding: 0 14px; border: 1px solid #34343a; border-radius: 9px; background: #18181b; color: #fff; font: 15px/1 -apple-system, BlinkMacSystemFont, var(--sans); cursor: text; }
-.scr button.xp-in:empty::before { content: "Click to type"; color: #5d5d64; }
-.scr .xp-in.typing { border-color: #ff6d50; box-shadow: 0 0 0 3px rgba(255,109,80,.25); }
-.scr .xp-in.typing::after { content: ""; width: 1.5px; height: 18px; background: #ff6d50; margin-left: 2px; animation: xp-caret .8s steps(1) infinite; }
-@keyframes xp-caret { 50% { opacity: 0; } }
-.scr .xp-in.done { color: #fff; }
-.scr .xp-actions { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
-.scr .xp-note { font-size: 13px; color: #8d8d94; }
-.scr .xp-submit { all: unset; cursor: default; background: #ff6d50; color: #1a0905; font: 600 14px/1 -apple-system, BlinkMacSystemFont, var(--sans); padding: 11px 18px; border-radius: 9px; }
-.scr .xp-submit:disabled { opacity: .4; }
-@media (prefers-reduced-motion: reduce) { .scr .win.xp { animation: none; } }
+/* ===== Pin demo: a design app opened over Billing ===== */
+/* Pin demo: a month switch on the revenue card, to compare against the pinned November */
+.scr .card:has(.rev-seg) { position: relative; }
+.scr .rev-seg { position: absolute; top: 14px; right: 18px; display: flex; padding: 2px; border-radius: 8px; background: #111113; border: 1px solid #2a2a30; }
+.scr .rev-seg button { all: unset; cursor: pointer; font: 600 12px/1 -apple-system, BlinkMacSystemFont, var(--sans); color: #8d8d94; padding: 5px 10px; border-radius: 6px; }
+.scr .rev-seg button.on { background: #2c2c32; color: #fff; }
+.scr .card:has(.rev-seg) .bars i { transition: height .45s cubic-bezier(.3,.7,.2,1); }
+/* The pin's right-click menu (PinWindow.swift) */
+.scr .pmenu { position: absolute; z-index: 5; min-width: 150px; padding: 5px; border-radius: 9px; background: rgba(36,36,40,.97); border: 1px solid #3a3a40; box-shadow: 0 18px 40px rgba(0,0,0,.6); display: flex; flex-direction: column; font: 13px -apple-system, BlinkMacSystemFont, var(--sans); color: #ececec; }
+.scr .pmenu[hidden] { display: none; }
+.scr .pmenu button { all: unset; cursor: default; padding: 4px 10px 4px 22px; border-radius: 5px; position: relative; white-space: nowrap; }
+.scr .pmenu button:hover { background: #0a64d8; color: #fff; }
+.scr .pmenu button.on::before { content: "✓"; position: absolute; left: 7px; }
+.scr .pmenu hr { border: 0; border-top: 1px solid #3a3a40; margin: 4px 6px; }
+.scr .pin { transition: opacity .2s; }
+@media (prefers-reduced-motion: reduce) { .scr .card:has(.rev-seg) .bars i, .scr .pin { transition: none; } }
 
-/* ===== Sized to the screen ===== */
-/* Feature demos: the hint sits beside the buttons, with room for three lines so nothing jumps. */
-.demo-mini .demo-bar { align-items: flex-start; }
-.demo-mini .demo-hint { flex: 1 1 18rem; min-height: 4.4em; line-height: 1.5; }
-.demo-mini .demo-modes { flex: none; }
-@media (max-width: 720px) { .demo-mini .demo-hint { flex-basis: 100%; min-height: 3em; } .demo-mini .demo-modes { flex: 1 1 100%; } }
-
-/* Hero: the screen as big as the window allows, with the checklist beside it, all in view at once. */
-#try { scroll-margin-top: calc(var(--top-gap) - 6rem + 0.25rem); }
-@media (min-width: 1100px) {
-  .hero-clip.demo {
-    --tourw: 17.5rem;
-    --vfw: min(100vw - var(--tourw) - 1.5rem - 4rem, (100svh - 14rem) * 1.6 + 36px, 88rem);
-    max-width: none; display: grid; grid-template-columns: var(--vfw) var(--tourw); column-gap: 1.5rem; justify-content: center; align-items: start;
-  }
-  .hero-clip.demo .viewfinder, .hero-clip.demo .demo-bar { grid-column: 1; }
-  .hero-clip.demo .demo-bar { margin-top: 1.1rem; }
-  .hero-clip.demo .demo-hint { min-height: 3em; }
-  .hero-clip.demo .tour { grid-column: 2; grid-row: 1; align-self: stretch; margin: 18px 0; display: flex; flex-direction: column; }
-  .hero-clip.demo .tour-h { flex-wrap: wrap; gap: 0.3rem 1rem; }
-  .hero-clip.demo .tour-list { grid-template-columns: minmax(0, 1fr); flex: 1; align-content: start; }
-  .hero-clip.demo .tour-list kbd { display: inline-block; }
-}
+/* ===== Save As panel (the app's save sheet, simplified) ===== */
+.scr .savedlg { position: absolute; left: 50%; top: 150px; width: 460px; transform: translateX(-50%); padding: 16px 18px 14px; border-radius: 12px; background: #2a2a2d;
+  border: 1px solid rgba(255,255,255,.14); box-shadow: 0 30px 70px rgba(0,0,0,.7); font: 13px/1.3 -apple-system, BlinkMacSystemFont, var(--sans); color: #e8e8ea; animation: sv-in .2s ease-out; }
+@keyframes sv-in { from { opacity: 0; transform: translateX(-50%) scale(.97); } }
+.scr .sv-h { margin: 0 0 12px; font-weight: 700; font-size: 14px; }
+.scr .sv-row { display: grid; grid-template-columns: 70px 1fr; align-items: center; gap: 10px; margin-bottom: 10px; }
+.scr .sv-row > span { text-align: right; color: rgba(255,255,255,.6); }
+.scr .sv-name { all: unset; padding: 5px 8px; border-radius: 6px; background: #1c1c1e; box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); cursor: text; }
+.scr .sv-name:focus { box-shadow: inset 0 0 0 1px var(--accent), 0 0 0 3px rgba(10,132,255,.35); }
+.scr .sv-seg { display: flex; gap: 2px; padding: 2px; border-radius: 7px; background: #1c1c1e; justify-self: start; }
+.scr .sv-seg button { all: unset; cursor: default; padding: 4px 10px; border-radius: 5px; color: #d0d0d4; }
+.scr .sv-seg button.on { background: rgba(255,255,255,.16); color: #fff; }
+.scr .sv-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+.scr .sv-foot button { all: unset; cursor: default; font-weight: 500; padding: 5px 14px; border-radius: 6px; background: rgba(255,255,255,.14); color: #fff; }
+.scr .sv-foot button.prom { background: var(--accent); }
+.scr .sv-foot button:active, .scr .sv-seg button:active { filter: brightness(.85); }
+@media (prefers-reduced-motion: reduce) { .scr .savedlg { animation: none; } }

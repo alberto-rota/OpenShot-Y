@@ -127,6 +127,7 @@ final class QuickAccessPanel: NSPanel {
         let actions = QuickAccessActions(
             copy: { [weak self] in self?.copy() },
             save: { [weak self] in self?.save() },
+            saveAs: { [weak self] in self?.saveAs() },
             edit: { [weak self] in self?.edit() },
             pin: { [weak self] in self?.pin() },
             close: { [weak self] in self?.close() },
@@ -175,6 +176,12 @@ final class QuickAccessPanel: NSPanel {
         manager?.dismiss(self)
     }
 
+    /// Save panel: a new name, folder, format and size, apart from the default save location.
+    private func saveAs() {
+        manager?.dismiss(self)
+        ImageFiles.saveAs(item)
+    }
+
     private func edit() {
         if let v = item.videoURL { VideoTrimmerController.open(v) } else { EditorWindowController.open(item) }
         manager?.dismiss(self)
@@ -193,6 +200,7 @@ final class QuickAccessPanel: NSPanel {
 struct QuickAccessActions {
     let copy: () -> Void
     let save: () -> Void
+    let saveAs: () -> Void
     let edit: () -> Void
     let pin: () -> Void
     let close: () -> Void
@@ -223,6 +231,7 @@ struct QuickAccessView: View {
             if hovering {
                 Color.black.opacity(0.45)
                 VStack(spacing: 8) {
+                    if !item.isVideo { pill("Save As…", action: actions.saveAs) }
                     pill("Copy", action: actions.copy)
                     pill(item.fileURL != nil || item.isVideo ? "Show in Finder" : "Save", action: actions.save)
                 }

@@ -19,7 +19,7 @@ let package = Package(
                 .linkedFramework("ServiceManagement"),
             ]
         ),
-        // Login item that keeps the global shortcuts alive when "Stay in menu bar" is off.
+        // Login item that keeps the global shortcuts alive in on-the-fly mode.
         .executableTarget(
             name: "OpenShotHelper",
             path: "Sources/OpenShotHelper",

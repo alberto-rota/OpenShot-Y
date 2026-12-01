@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OpenShot Y for Mac · Manual</title>
-<meta name="description" content="The OpenShot Y manual: installation, permissions, capture modes, shortcuts, auto-padding, scrolling capture, recording, editing, redaction and file handling.">
+<meta name="description" content="The OpenShot Y manual: menu bar and On-the-fly mode, permissions, capture modes, shortcuts, auto-padding, scrolling capture, recording, editing, redaction and file handling.">
 <link rel="icon" href="/openshot/favicon.ico?v=2" sizes="32x32">
 <link rel="icon" href="/openshot/icon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/openshot/apple-touch-icon.png?v=2">
@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="canonical" href="https://www.albertorota.dev/openshot/docs.html">
-<link rel="stylesheet" href="/openshot/style.css?v=11">
+<link rel="stylesheet" href="/openshot/style.css?v=14">
 </head>
 <body>
 <header class="topbar">
@@ -24,7 +24,8 @@
       <a href="/openshot/#features">Features</a>
       <a href="/openshot/install.html">Install</a>
       <a href="/openshot/docs.html" aria-current="page">Manual</a>
-      <a class="btn small" href="/openshot/downloads/OpenShot-Y-0.1.1.dmg">Download</a>
+      <a class="gh" href="https://github.com/alberto-rota/OpenShot-Y">Source</a>
+      <a class="btn small" href="https://github.com/alberto-rota/OpenShot-Y/releases/download/v0.1.2/OpenShot-Y-0.1.2.dmg">Download</a>
     </nav>
   </div>
 </header>
@@ -33,7 +34,7 @@
 
   <div class="manual">
     <ol class="toc">
-      <li><a href="#install"><span>01</span>Install</a></li>
+      <li><a href="#running"><span>01</span>On-the-fly</a></li>
       <li><a href="#permissions"><span>02</span>Permissions</a></li>
       <li><a href="#modes"><span>03</span>Capture modes</a></li>
       <li><a href="#allinone"><span>04</span>All-in-One</a></li>
@@ -53,16 +54,11 @@
     <h1>Manual</h1>
     <p class="lead">Everything OpenShot Y does and where to change it. Settings are in the menu bar icon › <em>Settings…</em> (<kbd>⌘,</kbd>).</p>
 
-    <section id="install">
-      <h2><span class="hnum">01</span>Install</h2>
-      <ol class="steps">
-        <li>Open <code>OpenShot-Y-0.1.1.dmg</code> and drag OpenShot Y onto Applications.</li>
-        <li>Open it from Applications. An aperture icon appears in the menu bar. OpenShot Y has no Dock icon and no main window.</li>
-        <li>If macOS says it can't verify the developer, click <em>Done</em>, go to System Settings › Privacy &amp; Security, scroll to <em>Security</em> and click <em>Open Anyway</em>, then confirm. You only do this once. (0.1.1 is signed but not yet notarized by Apple.) If there's no <em>Open Anyway</em> button, or macOS says OpenShot Y is damaged, run <code>xattr -dr com.apple.quarantine /Applications/OpenShot-Y.app</code> in Terminal and open it again. This only removes the "downloaded from the internet" flag from OpenShot Y.</li>
-        <li>To have it start when you log in: Settings › General › <em>Launch at login</em>.</li>
-        <li>Don't want it running all the time? Turn off Settings › General › <em>Stay in menu bar</em>. Opening OpenShot-Y then starts a capture straight away, and the app quits a few seconds after the preview card, editor and any pins are closed (its menu bar icon works until then). Your keyboard shortcuts keep working: a small invisible helper (listed as a login item) listens for them and opens the app when you press one. Hold <kbd>⌥</kbd> while opening it to get Settings instead.</li>
-      </ol>
-      <p>Requires macOS 15 Sequoia or later. The same download runs on Apple silicon and Intel Macs.</p>
+    <section id="running">
+      <h2><span class="hnum">01</span>Menu bar &amp; On-the-fly</h2>
+      <p>Downloading it and opening it the first time are on the <a href="/openshot/install.html">Install</a> page. Requires macOS 15 Sequoia or later, on Apple silicon or Intel.</p>
+      <p>OpenShot Y lives in the menu bar as an aperture icon, with no Dock icon and no main window. To have it start when you log in: Settings › General › <em>Launch at login</em>.</p>
+      <p>Don't want it running all the time? Turn on Settings › General › <em>On-the-fly mode</em>. It then runs only when you capture, and quits a few seconds after the preview card, editor and any pins are closed. Your keyboard shortcuts keep working. Hold <kbd>⌥</kbd> while opening the app to get Settings instead. <em>Launch at login</em> is off in this mode.</p>
     </section>
 
     <section id="permissions">
@@ -269,9 +265,10 @@ open build/OpenShot-Y.app</pre>
   </div>
 
   <footer>
-    <span>OpenShot Y 0.1.1</span>
+    <span>OpenShot Y 0.1.2</span>
     <a href="/openshot/">Overview</a>
-    <a href="/openshot/downloads/OpenShot-Y-0.1.1.dmg">Download</a>
+    <a href="https://github.com/alberto-rota/OpenShot-Y/releases/download/v0.1.2/OpenShot-Y-0.1.2.dmg">Download</a>
+    <a href="https://github.com/alberto-rota/OpenShot-Y">Source</a>
   </footer>
 </div>
 </body>

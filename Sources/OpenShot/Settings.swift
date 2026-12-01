@@ -43,7 +43,7 @@ enum Prefs {
             "exportSize": "full",
             "exportMaxWidth": 0,
             "exportSizeOnCopy": true,
-            "stayInMenuBar": true,
+            "stayInMenuBar": true,   // stored inverted: false = on-the-fly mode
         ])
     }
 
@@ -84,7 +84,9 @@ enum Prefs {
     static var folderOrganization: String { d.string(forKey: "folderOrganization") ?? "none" }
     static var cleanupDays: Int { d.integer(forKey: "cleanupDays") }
     static var autoRedact: Bool { d.bool(forKey: "autoRedact") }
-    static var stayInMenuBar: Bool { d.bool(forKey: "stayInMenuBar") }
+    /// On-the-fly mode: the app opens for a capture and quits after, instead of staying in the menu bar.
+    /// Stored as "stayInMenuBar" (inverted) so settings from earlier versions carry over.
+    static var onTheFly: Bool { !d.bool(forKey: "stayInMenuBar") }
     static var redactStyle: Redactor.Style { Redactor.Style(rawValue: d.string(forKey: "redactStyle") ?? "") ?? .box }
 }
 
@@ -229,10 +231,10 @@ struct SettingsView: View {
                     }
                 }
                 Section {
-                    Toggle("Stay in menu bar", isOn: $stayInMenuBar)
-                        .onChange(of: stayInMenuBar) { _, on in
-                            if !on { launchAtLogin = false }
-                            OneShot.didChangeSetting()
+                    Toggle("On-the-fly mode", isOn: Binding(get: { !stayInMenuBar }, set: { stayInMenuBar = !$0 }))
+                        .onChange(of: stayInMenuBar) { _, stay in
+                            if !stay { launchAtLogin = false }
+                            OnTheFly.didChangeSetting()
                         }
                     Toggle("Launch at login", isOn: launchAtLoginBinding)
                         .disabled(!stayInMenuBar)

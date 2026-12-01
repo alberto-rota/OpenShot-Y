@@ -60,6 +60,7 @@ final class SelectionOverlay {
     private var frozen: [CGDirectDisplayID: CGImage] = [:]
     private var continuation: CheckedContinuation<SelectionResult?, Never>?
     private var keyMonitor: Any?
+    private var escapeToken: Int?
     private var barHost: NSView?
     let barModel = ModeBarModel()
     let showsModeBar: Bool
@@ -128,6 +129,7 @@ final class SelectionOverlay {
         views.forEach { $0.intentChanged() }
         refreshViews()
 
+        escapeToken = HotKeyManager.shared.claimEscape { [weak self] in self?.complete(nil) }
         keyMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
             MainActor.assumeIsolated {
                 guard let self else { return event }
@@ -317,6 +319,8 @@ final class SelectionOverlay {
     private func complete(_ result: SelectionResult?) {
         if let keyMonitor { NSEvent.removeMonitor(keyMonitor) }
         keyMonitor = nil
+        if let escapeToken { HotKeyManager.shared.releaseEscape(escapeToken) }
+        escapeToken = nil
         windows.forEach { $0.orderOut(nil) }
         windows.removeAll()
         views.removeAll()

@@ -2,39 +2,39 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-    <key>CFBundleName</key>
-    <string>OpenShot-Y</string>
-    <key>CFBundleDisplayName</key>
-    <string>OpenShot-Y</string>
-    <key>CFBundleIdentifier</key>
-    <string>app.openshot.OpenShot</string>
-    <key>CFBundleExecutable</key>
-    <string>OpenShot</string>
-    <key>CFBundleIconFile</key>
-    <string>AppIcon</string>
-    <key>CFBundlePackageType</key>
-    <string>APPL</string>
-    <key>CFBundleShortVersionString</key>
-    <string>0.1.1</string>
-    <key>CFBundleVersion</key>
-    <string>100</string>
-    <key>CFBundleDevelopmentRegion</key>
-    <string>en</string>
-    <key>LSApplicationCategoryType</key>
-    <string>public.app-category.productivity</string>
-    <key>LSMinimumSystemVersion</key>
-    <string>15.0</string>
-    <key>LSUIElement</key>
-    <true/>
-    <key>NSHighResolutionCapable</key>
-    <true/>
-    <key>NSHumanReadableCopyright</key>
-    <string>© 2026 OpenShot</string>
-    <key>NSMicrophoneUsageDescription</key>
-    <string>OpenShot-Y records your microphone during screen recordings when you turn it on.</string>
-    <key>NSCameraUsageDescription</key>
-    <string>OpenShot-Y shows your camera as a bubble in screen recordings when you turn it on.</string>
-    <key>NSScreenCaptureUsageDescription</key>
-    <string>OpenShot-Y needs screen access to take screenshots and recordings.</string>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleDisplayName</key>
+	<string>OpenShot-Y</string>
+	<key>CFBundleExecutable</key>
+	<string>OpenShot</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>CFBundleIdentifier</key>
+	<string>app.openshot.OpenShot</string>
+	<key>CFBundleName</key>
+	<string>OpenShot-Y</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>0.1.2</string>
+	<key>CFBundleVersion</key>
+	<string>101</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.productivity</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>15.0</string>
+	<key>LSUIElement</key>
+	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>OpenShot-Y shows your camera as a bubble in screen recordings when you turn it on.</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSHumanReadableCopyright</key>
+	<string>© 2026 OpenShot</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>OpenShot-Y records your microphone during screen recordings when you turn it on.</string>
+	<key>NSScreenCaptureUsageDescription</key>
+	<string>OpenShot-Y needs screen access to take screenshots and recordings.</string>
 </dict>
 </plist>

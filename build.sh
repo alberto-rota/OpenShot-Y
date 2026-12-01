@@ -29,7 +29,7 @@ cp Resources/Info.plist "$APP/Contents/Info.plist"
 cp Resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 printf 'APPL????' > "$APP/Contents/PkgInfo"
 
-# Login item that handles the global shortcuts when "Stay in menu bar" is off.
+# Login item that handles the global shortcuts in on-the-fly mode.
 HELPER="$APP/Contents/Library/LoginItems/OpenShot-Y Helper.app"
 mkdir -p "$HELPER/Contents/MacOS" "$HELPER/Contents/Resources"
 cp "$BIN_DIR/OpenShotHelper" "$HELPER/Contents/MacOS/OpenShotHelper"

@@ -91,6 +91,9 @@ final class ScrollingCaptureSession: ObservableObject {
 
     func run() async -> CGImage? {
         showUI()
+        // Esc cancels the scrolling capture, whichever app has focus (the list being scrolled usually does).
+        let esc = HotKeyManager.shared.claimEscape { [weak self] in self?.finish(keep: false) }
+        defer { HotKeyManager.shared.releaseEscape(esc) }
         let scale = selection.screen.backingScaleFactor
         stream.onFrame = { [weak self] frame in self?.process(frame, scale: scale) }
         stream.onError = { error in NSLog("OpenShot: scrolling stream stopped: \(error)") }

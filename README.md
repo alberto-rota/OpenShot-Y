@@ -66,11 +66,11 @@ of repeating it on every screen.
 - **Pin** a screenshot so it floats above your other windows while you work.
 - **History** of your last 100 captures.
 - **Hide desktop icons** for clean full-screen shots.
-- **One-shot mode**: turn off *Stay in menu bar* and the app quits after every capture; your shortcuts keep working through a tiny background helper.
+- **On-the-fly mode**: turn on *On-the-fly mode* and the app quits after every capture; your shortcuts keep working through a tiny background helper.
 
 ## Install
 
-1. Download [OpenShot-Y-0.1.1.dmg](https://albertorota.dev/openshot/download), open it and drag
+1. Download [OpenShot-Y-0.1.2.dmg](https://albertorota.dev/openshot/download), open it and drag
    OpenShot-Y into Applications.
 2. Open it. This version isn't notarized by Apple yet, so the first time macOS will refuse. Go to
    **System Settings › Privacy & Security** and click **Open Anyway**. If that button isn't there, or

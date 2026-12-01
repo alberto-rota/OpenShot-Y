@@ -14,7 +14,7 @@
 <link rel="icon" href="/openshot/icon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/openshot/apple-touch-icon.png?v=2">
 <link rel="canonical" href="https://www.albertorota.dev/openshot/install.html">
-<link rel="stylesheet" href="/openshot/style.css?v=11">
+<link rel="stylesheet" href="/openshot/style.css?v=14">
 </head>
 <body>
 
@@ -32,7 +32,8 @@
       <a href="/openshot/#features">Features</a>
       <a href="/openshot/install.html" aria-current="page">Install</a>
       <a href="/openshot/docs.html">Manual</a>
-      <a class="btn small" href="/openshot/downloads/OpenShot-Y-0.1.1.dmg">Download</a>
+      <a class="gh" href="https://github.com/alberto-rota/OpenShot-Y">Source</a>
+      <a class="btn small" href="https://github.com/alberto-rota/OpenShot-Y/releases/download/v0.1.2/OpenShot-Y-0.1.2.dmg">Download</a>
     </nav>
   </div>
 </header>
@@ -45,9 +46,9 @@
       <ol class="steps">
         <li>
           <h3>Download and drag to Applications</h3>
-          <p><a href="/openshot/downloads/OpenShot-Y-0.1.1.dmg">OpenShot-Y-0.1.1.dmg</a>, 3.4&nbsp;MB (<a href="/openshot/downloads/OpenShot-Y-0.1.1.dmg.sha256">SHA-256</a>). Open it and drag OpenShot Y onto the Applications folder.</p>
+          <p><a href="https://github.com/alberto-rota/OpenShot-Y/releases/download/v0.1.2/OpenShot-Y-0.1.2.dmg">OpenShot-Y-0.1.2.dmg</a>, 4.4&nbsp;MB (<a href="https://github.com/alberto-rota/OpenShot-Y/releases/download/v0.1.2/OpenShot-Y-0.1.2.dmg.sha256">SHA-256</a>). Open it and drag OpenShot Y onto the Applications folder.</p>
         </li>
-        <li>
+        <li id="allow">
           <h3>Allow it to open</h3>
           <p>This version isn't notarized by Apple yet, so macOS blocks it the first time. Go to <strong>System Settings › Privacy &amp; Security</strong> and click <strong>Open Anyway</strong>.</p>
           <p class="note">No such button, or macOS says the app is damaged? Run this once in Terminal, then open OpenShot Y again:</p>
@@ -60,8 +61,12 @@
           <h3>Allow Screen Recording</h3>
           <p>macOS asks the first time you capture. Allow it, then quit and reopen OpenShot Y. The aperture icon appears in the menu bar.</p>
         </li>
+        <li>
+          <h3>Optional: On-the-fly mode</h3>
+          <p>OpenShot Y doesn't have to stay open. Turn on <strong>On-the-fly mode</strong> in <strong>Settings › General</strong> and it runs only when you capture. Your shortcuts keep working. <a href="/openshot/#on-the-fly">Why you'd want it</a>.</p>
+        </li>
       </ol>
-      <p class="cta-again"><a class="btn" href="/openshot/downloads/OpenShot-Y-0.1.1.dmg"><svg aria-hidden="true"><use href="#i-down"/></svg>Download OpenShot Y 0.1.1</a></p>
+      <p class="cta-again"><a class="btn" href="https://github.com/alberto-rota/OpenShot-Y/releases/download/v0.1.2/OpenShot-Y-0.1.2.dmg"><svg aria-hidden="true"><use href="#i-down"/></svg>Download OpenShot Y 0.1.2</a></p>
       <p class="meta" style="text-align:center;margin-top:1.2rem">macOS 15 or later · Apple silicon and Intel · <a href="/openshot/docs.html#permissions">Permissions</a> and more in the <a href="/openshot/docs.html">manual</a></p>
     </div>
   </section>
@@ -69,10 +74,11 @@
 
 <footer class="site-footer">
   <div class="wrap wide footer-in">
-    <a class="name" href="/openshot/"><img src="/openshot/icon.svg" alt="" width="20" height="20">OpenShot Y 0.1.1</a>
+    <a class="name" href="/openshot/"><img src="/openshot/icon.svg" alt="" width="20" height="20">OpenShot Y 0.1.2</a>
     <nav aria-label="Footer">
       <a href="/openshot/docs.html">Manual</a>
-      <a href="/openshot/downloads/OpenShot-Y-0.1.1.dmg">Download</a>
+      <a href="https://github.com/alberto-rota/OpenShot-Y/releases/download/v0.1.2/OpenShot-Y-0.1.2.dmg">Download</a>
+      <a href="https://github.com/alberto-rota/OpenShot-Y">Source</a>
       <a href="https://www.albertorota.dev">Made by Alberto Rota</a>
     </nav>
   </div>

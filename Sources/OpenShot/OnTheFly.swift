@@ -1,15 +1,15 @@
 import AppKit
 import ServiceManagement
 
-/// "Stay in menu bar" off: opening the app starts a capture, and the app quits once that capture is
+/// On-the-fly mode: opening the app starts a capture, and the app quits once that capture is
 /// saved and nothing of it is left on screen (editor, settings, toasts).
 /// Hold ⌥ while opening the app to get Settings instead of a capture.
 ///
 /// The global shortcuts are then handled by OpenShot-Y Helper, a small login item that opens the
 /// app with `--perform <action>` (or sends `.perform` if it is already running).
 @MainActor
-enum OneShot {
-    static var isActive: Bool { !Prefs.stayInMenuBar }
+enum OnTheFly {
+    static var isActive: Bool { Prefs.onTheFly }
 
     static let mainID = "app.openshot.OpenShot"
     private static let helper = SMAppService.loginItem(identifier: "app.openshot.OpenShot.Helper")
@@ -61,7 +61,7 @@ enum OneShot {
         if isActive { watch() }
     }
 
-    /// "Stay in menu bar" was toggled in Settings.
+    /// On-the-fly mode was toggled in Settings.
     static func didChangeSetting() {
         if isActive, SMAppService.mainApp.status == .enabled {
             try? SMAppService.mainApp.unregister()   // a capture at every login is not what anyone wants
@@ -72,7 +72,7 @@ enum OneShot {
     }
 
     /// Lets the app delegate re-register (or drop) its own hotkeys when the helper takes over or leaves.
-    static let hotKeysChanged = Notification.Name("OneShot.hotKeysChanged")
+    static let hotKeysChanged = Notification.Name("OnTheFly.hotKeysChanged")
 
     /// Publishes the current shortcuts for the helper and tells it to reload.
     static func publishHotKeys(_ list: [(ShortcutAction, KeyCombo)], suspended: Bool) {
@@ -83,10 +83,10 @@ enum OneShot {
                                                                      userInfo: nil, deliverImmediately: true)
     }
 
-    /// Helper runs exactly while one-shot mode is on.
+    /// Helper runs exactly while on-the-fly mode is on.
     private static func syncHelper() {
         // Written explicitly so the helper (which cannot see registered defaults) reads the right value.
-        UserDefaults.standard.set(Prefs.stayInMenuBar, forKey: "stayInMenuBar")
+        UserDefaults.standard.set(!Prefs.onTheFly, forKey: "stayInMenuBar")
         do {
             if isActive, helper.status != .enabled {
                 try helper.register()
@@ -115,7 +115,7 @@ enum OneShot {
             w.isVisible && (w.styleMask.contains(.titled) || w is PinWindow)
         }
         let busy = !CaptureCoordinator.shared.isIdle || Toast.isShowing || NSApp.modalWindow != nil
-            || QuickAccess.shared.isShowing || userWindowOpen
+            || QuickAccess.shared.isShowing || userWindowOpen || StatusPanelController.shared.isShown
         if busy { lastBusy = Date(); return }
         guard Date().timeIntervalSince(lastBusy) >= grace else { return }
         timer?.invalidate()

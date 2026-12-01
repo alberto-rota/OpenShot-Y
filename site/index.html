@@ -19,15 +19,30 @@
 <meta property="og:url" content="https://www.albertorota.dev/openshot">
 <link rel="canonical" href="https://www.albertorota.dev/openshot">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/openshot/style.css?v=11">
-<link rel="stylesheet" href="/openshot/demo.css?v=7">
+<link rel="stylesheet" href="/openshot/style.css?v=14">
+<link rel="stylesheet" href="/openshot/demo.css?v=10">
 </head>
 <body class="home">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <!-- Same drawing as the app's menu-bar glyph (Sources/OpenShot/Extras/ApertureGlyph.swift) -->
-    <symbol id="i-status" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="12" r="9" stroke-width="2"/><path stroke-width="1.6" d="M14.81 10.38L6 5.29M12 8.76L3.19 13.85M9.19 10.38L9.19 20.55M9.19 13.62L18 18.71M12 15.24L20.81 10.15M14.81 13.62L14.81 3.45"/></g></symbol>
+    <symbol id="i-status" viewBox="0 0 18 18"><mask id="i-status-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="18" height="18"><circle cx="9" cy="9" r="6.7" fill="#fff"/><path d="M9.682 6.454 L11.546 8.318 L10.863 10.863 L8.318 11.546 L6.454 9.682 L7.137 7.137Z" fill="#000"/><path d="M9.682 6.454L19.157 15.93M11.546 8.318L8.077 21.261M10.863 10.863L-2.08 14.332M8.318 11.546L-1.157 2.07M6.454 9.682L9.923 -3.261M7.137 7.137L20.08 3.668" stroke="#000" stroke-width="0.85" fill="none"/></mask><circle cx="9" cy="9" r="8.175" fill="none" stroke="currentColor" stroke-width="1.15"/><circle cx="9" cy="9" r="6.7" fill="currentColor" mask="url(#i-status-cut)"/><circle cx="8.243" cy="8.149" r="0.75" fill="currentColor"/></symbol>
+    <symbol id="p-area" viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2.6 2"/></symbol>
+    <symbol id="p-detect" viewBox="0 0 20 20"><path d="M3 7V4.5A1.5 1.5 0 0 1 4.5 3H7M13 3h2.5A1.5 1.5 0 0 1 17 4.5V7M17 13v2.5a1.5 1.5 0 0 1-1.5 1.5H13M7 17H4.5A1.5 1.5 0 0 1 3 15.5V13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="p-window" viewBox="0 0 20 20"><rect x="2.5" y="4" width="15" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2.5 7.5h15" stroke="currentColor" stroke-width="1.3"/><circle cx="5" cy="5.8" r=".7" fill="currentColor"/><circle cx="7" cy="5.8" r=".7" fill="currentColor"/></symbol>
+    <symbol id="p-screen" viewBox="0 0 20 20"><rect x="2.5" y="3.5" width="15" height="10.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7.5 17h5M10 14v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="p-scroll" viewBox="0 0 20 20"><path d="M6 4.5v11M3.8 6.7L6 4.5l2.2 2.2M3.8 13.3L6 15.5l2.2-2.2M10.5 6.5h6M10.5 10h6M10.5 13.5h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="p-text" viewBox="0 0 20 20"><path d="M3 7V4.5A1.5 1.5 0 0 1 4.5 3H7M13 3h2.5A1.5 1.5 0 0 1 17 4.5V7M17 13v2.5a1.5 1.5 0 0 1-1.5 1.5H13M7 17H4.5A1.5 1.5 0 0 1 3 15.5V13M7 8h6M10 8v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="p-prev" viewBox="0 0 20 20"><rect x="2.5" y="2.5" width="15" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 7.5L5.8 9.7 8 11.9M6 9.7h5a2.6 2.6 0 0 1 0 5.2h-1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="p-timer" viewBox="0 0 20 20"><circle cx="10" cy="11" r="6.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 11V7.8M8 2.5h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="p-rec" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="3.6" fill="currentColor"/></symbol>
+    <symbol id="p-gif" viewBox="0 0 20 20"><rect x="5" y="2.8" width="12" height="10" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 5.5v9.2c0 .9.7 1.6 1.6 1.6h9.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M9.5 5.6v4.4l3.6-2.2z" fill="currentColor"/></symbol>
+    <symbol id="p-pad" viewBox="0 0 20 20"><rect x="2.5" y="3.5" width="15" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="6.5" y="7.5" width="7" height="5" rx="1" fill="currentColor"/></symbol>
+    <symbol id="p-eye" viewBox="0 0 20 20"><path d="M2 10s3-5.5 8-5.5S18 10 18 10s-3 5.5-8 5.5S2 10 2 10z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="2.5" fill="currentColor"/><path d="M3.5 3.5l13 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="p-tray" viewBox="0 0 20 20"><path d="M10 2.5v8m-3-3l3 3 3-3M3 11.5l1.6-4H6M14 7.5h1.4l1.6 4v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 15.5zM3 11.5h4l1 2h4l1-2h4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="p-gear" viewBox="0 0 20 20"><path d="M16.09 8.37 L18.11 8.79 L18.11 11.21 L16.09 11.63 L15.46 13.15 L16.59 14.88 L14.88 16.59 L13.15 15.46 L11.63 16.09 L11.21 18.11 L8.79 18.11 L8.37 16.09 L6.85 15.46 L5.12 16.59 L3.41 14.88 L4.54 13.15 L3.91 11.63 L1.89 11.21 L1.89 8.79 L3.91 8.37 L4.54 6.85 L3.41 5.12 L5.12 3.41 L6.85 4.54 L8.37 3.91 L8.79 1.89 L11.21 1.89 L11.63 3.91 L13.15 4.54 L14.88 3.41 L16.59 5.12 L15.46 6.85Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><circle cx="10" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+    <symbol id="p-more" viewBox="0 0 20 20"><circle cx="4.5" cy="10" r="1.5" fill="currentColor"/><circle cx="10" cy="10" r="1.5" fill="currentColor"/><circle cx="15.5" cy="10" r="1.5" fill="currentColor"/></symbol>
     <symbol id="i-batt" viewBox="0 0 24 24"><rect x="2" y="7" width="18" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="4" y="9" width="12" height="6" rx="1" fill="currentColor"/><path d="M22 10.5v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
     <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11m-5-5l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-rec" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 10.5l5-3v9l-5-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
@@ -49,7 +64,8 @@
       <a href="#features">Features</a>
       <a href="/openshot/install.html">Install</a>
       <a href="/openshot/docs.html">Manual</a>
-      <a class="btn small" href="/openshot/downloads/OpenShot-Y-0.1.1.dmg">Download</a>
+      <a class="gh" href="https://github.com/alberto-rota/OpenShot-Y">Source</a>
+      <a class="btn small" href="https://github.com/alberto-rota/OpenShot-Y/releases/download/v0.1.2/OpenShot-Y-0.1.2.dmg">Download</a>
     </nav>
   </div>
 </header>
@@ -58,17 +74,17 @@
   <section class="hero">
     <div class="stars" aria-hidden="true"></div>
     <div class="wrap">
-      <p class="chip"><span class="dot"></span>Version 0.1.1 · free for macOS</p>
+      <p class="chip"><span class="dot"></span>Version 0.1.2 · free for macOS</p>
       <h1><span class="visually-hidden">OpenShot Y</span><span class="decode" aria-hidden="true" data-text="OPENSHOT Y">OPENSHOT Y</span></h1>
       <!-- <p class="tagline">Screenshots that are ready to share.</p> -->
       <p class="price"><s aria-label="Usually $35 ">$35</s><span class="price-arrow" aria-hidden="true">→</span><b>Free forever</b></p>
       <p class="lead">Screenshots on a Mac are tricky, but a good screenshot tool shouldn't cost 35$. OpenShot Y is a free, open source alternative to the most popular screenshot tool for Mac, with its same features and more.</p>
       <div class="cta">
-        <a class="btn" href="/openshot/downloads/OpenShot-Y-0.1.1.dmg"><svg aria-hidden="true"><use href="#i-down"/></svg>Download for Mac</a>
+        <a class="btn" href="https://github.com/alberto-rota/OpenShot-Y/releases/download/v0.1.2/OpenShot-Y-0.1.2.dmg"><svg aria-hidden="true"><use href="#i-down"/></svg>Download for Mac</a>
         <a class="btn ghost" href="#try">Try the demo</a>
       </div>
       <p class="keypill"><kbd>⌥</kbd><kbd>⇧</kbd><kbd>1</kbd><span>capture an area</span><span class="kp-try">or press <kbd>1</kbd> to try it on this page</span></p>
-      <p class="meta">3.4&nbsp;MB · macOS 15 or later · Apple silicon and Intel ⋅ <a href="/openshot/downloads/OpenShot-Y-0.1.1.dmg.sha256"> SHA-256 </a></p>
+      <p class="meta">4.4&nbsp;MB · macOS 15 or later · Apple silicon and Intel ⋅ <a href="https://github.com/alberto-rota/OpenShot-Y/releases/download/v0.1.2/OpenShot-Y-0.1.2.dmg.sha256"> SHA-256 </a></p>
     </div>
     <figure class="wrap wide hero-clip demo" data-demo-figure data-tour id="try">
       <div class="viewfinder">
@@ -111,13 +127,13 @@
       <div class="wrap wide feature-in">
         <div class="copy reveal">
           <p class="chip"><span class="dot"></span>Detect · <kbd>⌥⇧9</kbd></p>
-          <h2>Point at it instead of dragging.</h2>
+          <h2>Point. Click. Screenshot.</h2>
           <p class="lede">OpenShot will identify chunks of your screen automatically, based on the content, and target a rectangle around them.</p>
           <ol class="how" aria-label="How it works"><li><kbd>⌥⇧9</kbd><span>Point at anything</span></li><li><kbd>scroll</kbd><span>Step from a line up to the card, the panel, the window</span></li><li><kbd>click</kbd><span>Capture it, with even margins</span></li></ol>
           <ul class="facts"><li>Suggestions go from a word up to the whole display.</li><li>The size you scroll to stays as you move to the next thing.</li></ul>
         </div>
         <figure class="media demo-mini reveal" data-demo-figure>
-          <div class="viewfinder">
+          <div class="viewfinder">w
             <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
             <div class="stage" data-modes="detect,area" data-start="detect" data-content="billing" role="application" aria-label="Interactive demo of Detect: point at something on a mock Mac screen, scroll to pick its size, click to capture."><img class="stage-fallback" src="/openshot/media/detect.jpg" alt="" width="1280" height="800"></div>
           </div>
@@ -129,49 +145,30 @@
     <section class="feature" id="f-editor" data-nav="Editor">
       <div class="wrap wide feature-in">
         <div class="copy reveal">
-          <p class="chip"><span class="dot"></span>Editor</p>
+          <p class="chip"><span class="dot"></span>The Editor</p>
           <h2>The final touches.</h2>
-          <p class="lede">Click the pencil on a capture to open it and edit it by adding annotations, covering secrets or add a backdrop.</p>
-          <ol class="how" aria-label="How it works"><li><kbd>⇧⌘R</kbd><span>Redact emails, phone numbers and keys</span></li><li><kbd>A R T N</kbd><span>Arrows, boxes, text, numbered steps</span></li><li><kbd>⌥⌘B</kbd><span>Background, corners and shadow</span></li></ol>
-          <ul class="facts"><li>Covers are solid boxes: a short blurred word can sometimes be read back.</li><li>16 tools, each on a single key, in one sidebar grouped by what they do: shapes, drawing, text, focus and privacy.</li><li>Turn on <strong>Redact automatically</strong> and private data is covered before anything is copied or saved.</li></ul>
-        </div>
-        <figure class="media demo-mini reveal" data-demo-figure>
-          <div class="viewfinder">  
-            <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
-            <div class="stage" data-modes="editor,area" data-start="editor" data-content="billing" role="application" aria-label="Interactive demo of the OpenShot Y editor on a mock Mac screen: redact, background and drawing tools."><img class="stage-fallback" src="/openshot/media/editor.jpg" alt="" width="1280" height="800"></div>
-          </div>
-          <div class="demo-bar"><p class="demo-hint" aria-live="polite"></p><div class="demo-modes" role="group" aria-label="Try it"></div></div>
-        </figure>
-      </div>
-    </section>
-
-    <section class="feature flip" id="f-frames" data-nav="Frames">
-      <div class="wrap wide feature-in">
-        <div class="copy reveal">
-          <p class="chip"><span class="dot"></span>Editor · Frames and focus</p>
-          <h2>Dress it up. Point it out.</h2>
-          <p class="lede">Put the screenshot in a macOS window with a title of your choice, on a gradient, your wallpaper or behind frosted glass. Then dim everything that doesn't matter.</p>
-          <ol class="how" aria-label="How it works"><li><kbd>Window</kbd><span>Title bar, traffic lights and an editable title</span></li><li><kbd>Glass</kbd><span>A frosted border that blurs what's behind it</span></li><li><kbd>S M K</kbd><span>Spotlight, magnifier and callout bubbles</span></li></ol>
-          <ul class="facts"><li>Gradients come linear, radial or as a soft mesh, in 25 presets or your own two colours.</li><li>Light or dark title bar, with the traffic lights on the left or the right.</li><li><strong>Wallpaper</strong> uses what's actually on your desktop, including dynamic and Photos wallpapers.</li><li>Window and glass also work with no background at all, for a transparent PNG.</li><li>Spotlights merge into one dimmed area; arrows and text stay bright on top.</li></ul>
+          <p class="lede">Click the pencil on a capture to annotate it, cover secrets, or reframe the shot: in a macOS window, on a gradient or your wallpaper, behind frosted glass. Then dim everything that doesn't matter.</p>
+          <ol class="how" aria-label="How it works"><li><kbd>A R T N</kbd><span>Add <strong>A</strong>rrows, <strong>R</strong>ectangles, <strong>T</strong>ext, <strong>N</strong>umbering tags</span></li><li><kbd>⇧⌘R</kbd><span>Redact emails, phone numbers and keys</span></li><li><kbd>⌥⌘B</kbd><span>Background, window or glass frame, corners and shadow</span></li><li><kbd>S M K</kbd><span>Spotlight, magnifier and callout bubbles</span></li></ol>
+          <ul class="facts"><li>Turn on <strong>Redact automatically</strong> and private data is covered before anything is copied or saved.</li><li>The window gets a light or dark title bar and a title of your choice.</li></ul>
         </div>
         <figure class="media demo-mini reveal" data-demo-figure>
           <div class="viewfinder">
             <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
-            <div class="stage" data-modes="frames" data-start="frames" data-content="billing" role="application" aria-label="Interactive demo of the editor's window frame, glass frame, spotlight, callout and magnifier on a mock Mac screen."></div>
+            <div class="stage" data-modes="editor,frames,area" data-start="editor" data-content="billing" role="application" aria-label="Interactive demo of the OpenShot Y editor on a mock Mac screen: redact, background, window and glass frames, spotlight, callout, magnifier and drawing tools."><img class="stage-fallback" src="/openshot/media/editor.jpg" alt="" width="1280" height="800"></div>
           </div>
           <div class="demo-bar"><p class="demo-hint" aria-live="polite"></p><div class="demo-modes" role="group" aria-label="Try it"></div></div>
         </figure>
       </div>
     </section>
 
-    <section class="feature" id="f-scrolling" data-nav="Scrolling">
+    <section class="feature flip" id="f-scrolling" data-nav="Scrolling">
       <div class="wrap wide feature-in">
         <div class="copy reveal">
           <p class="chip"><span class="dot"></span>Scrolling capture · <kbd>⌥⇧4</kbd></p>
-          <h2>A whole page in one image.</h2>
+          <h2>Loooooooooooong screenshots</h2>
           <p class="lede">Select the part that scrolls and scroll. OpenShot Y stitches the page together as you go and shows it growing on the side.</p>
-          <ol class="how" aria-label="How it works"><li><kbd>⌥⇧4</kbd><span>Select the part that scrolls</span></li><li><kbd>scroll</kbd><span>Down, up, or both, at a normal pace</span></li><li><kbd>Done</kbd><span>One tall image, ready to share</span></li></ol>
-          <ul class="facts"><li>Fixed headers and footers appear once, not on every screen.</li><li>Scrolled too fast? The bar turns orange: scroll back a little and it carries on.</li><li><strong>Auto</strong> scrolls for you and stops when nothing new appears.</li><li>Up to 30,000 pixels tall.</li></ul>
+          <ol class="how" aria-label="How it works"><li><kbd>⌥⇧4</kbd><span>Select the part that scrolls</span></li><li><kbd>scroll</kbd><span>Down, up, or both, at a normal pace</span></li><li><kbd>Done</kbd><span>Get one tall image</span></li></ol>
+          <ul class="facts"><li>Fixed headers and footers appear once.</li><li>Scrolled too fast? The bar turns orange: scroll back a little and it carries on.</li><li><strong>Auto</strong> scrolls for you and stops when nothing new appears.</li><li>Up to 30,000 pixels tall (15 times your screen)</li></ul>
         </div>
         <figure class="media demo-mini reveal" data-demo-figure>
           <div class="viewfinder">
@@ -184,19 +181,19 @@
     </section>
 
 
-    <section class="feature flip" id="f-pin" data-nav="Pin">
+    <section class="feature" id="f-pin" data-nav="Pin">
       <div class="wrap wide feature-in">
         <div class="copy reveal">
           <p class="chip"><span class="dot"></span>Pin</p>
           <h2>Keep it in view while you work.</h2>
-          <p class="lede">Pin a screenshot and it floats above every window. Copy an invoice into an expense form, follow a design while you build it, or keep the error message in sight while you search for it.</p>
-          <ol class="how" aria-label="How it works"><li><kbd>⌥⇧1</kbd><span>Capture what you need to keep in sight</span></li><li><kbd>pin</kbd><span>Click the pin on the preview</span></li><li><kbd>drag</kbd><span>Move it, scroll to resize, double-click to close</span></li></ol>
+          <p class="lede">Pin a screenshot and it floats above every window. Useful if you need to keep something in view while you work on other stuff</p>
+          <ol class="how" aria-label="How it works"><li><kbd>⌥⇧1</kbd><span>Capture what you need to keep in sight</span></li><li><kbd>pin</kbd><span>Click the pin on the preview</span></li><li><kbd>drag</kbd><span>Move it, scroll to resize, right-click to fade it over the live window</span></li></ol>
           <ul class="facts"><li>Stays on top on every Space, even over full-screen apps.</li><li>Right-click for Copy, Save, Annotate, opacity and actual size.</li><li>Pin as many as you like, from the preview, the editor or History.</li></ul>
         </div>
         <figure class="media demo-mini reveal" data-demo-figure>
           <div class="viewfinder">
             <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
-            <div class="stage" data-modes="area" data-start="pin" data-content="expense" role="application" aria-label="Interactive demo of Pin: capture the invoices on a mock Mac screen, pin them, then fill in an expense form that covers the original window."></div>
+            <div class="stage" data-modes="area" data-start="pin" data-content="compare" role="application" aria-label="Interactive demo of Pin: capture November's revenue chart on a mock Mac screen, pin it, switch the chart to October, then lay the pin over it at half opacity to compare."></div>
           </div>
           <div class="demo-bar"><p class="demo-hint" aria-live="polite"></p><div class="demo-modes" role="group" aria-label="Try it"></div></div>
         </figure>
@@ -205,110 +202,116 @@
 
   </div>
 
-  <section class="more">
+  <section class="menu-sec" id="menu">
     <div class="wrap wide">
-      <h2 class="reveal">Also in the menu</h2>
-      <ul class="grid reveal">
-        <li><svg aria-hidden="true"><use href="#i-rec"/></svg><h3>Screen recording</h3><p>MP4 or GIF of an area or window, with clicks, keystrokes and a webcam bubble. Trim the ends afterwards.</p></li>
-        <li><svg aria-hidden="true"><use href="#i-file"/></svg><h3>Useful file names</h3><p><code>Safari – Pull requests 2026-11-18.png</code>, sorted into folders by day, month or app if you like.</p></li>
-        <li><svg aria-hidden="true"><use href="#i-text"/></svg><h3>Copy any text</h3><p>Select an area and the text in it goes to the clipboard, even from images and videos.</p></li>
-        <li><svg aria-hidden="true"><use href="#i-grid"/></svg><h3>All-in-One</h3><p><kbd>⌥⇧0</kbd> opens every mode from one crosshair. Switch with the number keys.</p></li>
-        <li><svg aria-hidden="true"><use href="#i-status"/></svg><h3>Only when you need it</h3><p>Turn off <em>Stay in menu bar</em>: the app opens for a capture and quits after. Shortcuts still work.</p></li>
-        <li><svg aria-hidden="true"><use href="#i-history"/></svg><h3>History</h3><p>Your last 100 captures, ready to copy, pin or open again.</p></li>
-        <li><svg aria-hidden="true"><use href="#i-clock"/></svg><h3>Self-timer</h3><p>Select first, then a 3, 5 or 10 second countdown so you can open a menu.</p></li>
-        <li><svg aria-hidden="true"><use href="#i-desk"/></svg><h3>Hide desktop icons</h3><p>Clean full-screen shots without touching Finder.</p></li>
+      <header class="menu-head reveal">
+        <h2>The menu bar icon</h2>
+        <p>Other than keyboard shortcuts, you can use OpenShot Y by clicking its icon and select capture mode, your recent shots and the everyday switches. Right-click it for the full menu.</p>
+      </header>
+      <div class="menu-stage reveal">
+        <div class="ms-bar" aria-hidden="true">
+          <span class="ms-apps"><b></b><b>Finder</b><span>File</span><span>Edit</span><span>View</span></span>
+          <span class="ms-icon"><svg><use href="#i-status"/></svg></span>
+          <span class="ms-tray"><svg><use href="#i-batt"/></svg><span>Mon 9:41</span></span>
+        </div>
+        <ul class="ms-notes ms-left">
+          <li style="--y:80px"><svg aria-hidden="true"><use href="#i-grid"/></svg><h3>All-in-One</h3><p>The orange button, or <kbd>⌥⇧0</kbd>: every mode from one crosshair.</p></li>
+          <li style="--y:201px"><svg aria-hidden="true"><use href="#p-area"/></svg><h3>Eight modes</h3><p>Each of the 8 working modalities. You can assign a shortcut to each</li>
+          <li style="--y:331px"><svg aria-hidden="true"><use href="#i-rec"/></svg><h3>Screen recording</h3><p>Start a video or GIF recordings.</p></li>
+        </ul>
+        <div class="ms-panel" role="img" aria-label="The OpenShot Y panel under the menu bar icon: an All-in-One button, tiles for Area, Detect, Window, Screen, Scrolling, Text, Previous and Timer with their shortcuts, Screen and GIF recording, the last few captures, and switches for Auto-Padding and Hide Desktop Icons above the After capture choice.">
+            <div class="spanel">
+              <div class="sp-head"><svg class="sp-logo"><use href="#i-status"/></svg><b>OpenShot Y</b><svg class="sp-btn"><use href="#p-gear"/></svg><svg class="sp-btn"><use href="#p-more"/></svg></div>
+              <div class="sp-aio"><svg><use href="#i-grid"/></svg><span><b>All-in-One</b><small>Every mode from one crosshair</small></span><kbd>⌥⇧0</kbd></div>
+              <div class="sp-grid">
+                <div class="sp-tile hi"><svg><use href="#p-area"/></svg><span>Area</span><small>⌥⇧1</small></div>
+                <div class="sp-tile"><svg><use href="#p-detect"/></svg><span>Detect</span><small>⌥⇧9</small></div>
+                <div class="sp-tile"><svg><use href="#p-window"/></svg><span>Window</span><small>⌥⇧2</small></div>
+                <div class="sp-tile"><svg><use href="#p-screen"/></svg><span>Screen</span><small>⌥⇧3</small></div>
+                <div class="sp-tile"><svg><use href="#p-scroll"/></svg><span>Scrolling</span><small>⌥⇧4</small></div>
+                <div class="sp-tile"><svg><use href="#p-text"/></svg><span>Text</span><small>⌥⇧6</small></div>
+                <div class="sp-tile"><svg><use href="#p-prev"/></svg><span>Previous</span><small>⌥⇧7</small></div>
+                <div class="sp-tile"><svg><use href="#p-timer"/></svg><span>Timer</span><small>5 s</small></div>
+              </div>
+              <p class="sp-sec">Record</p>
+              <div class="sp-rec">
+                <div class="sp-wide"><svg><use href="#p-rec"/></svg><span>Screen</span><small>⌥⇧5</small></div>
+                <div class="sp-wide"><svg><use href="#p-gif"/></svg><span>GIF</span><small></small></div>
+              </div>
+              <p class="sp-sec">Recent<span>All…</span></p>
+              <div class="sp-recent"><i><b></b><b></b></i><i><b></b><b></b></i><i><b></b><b></b></i><i><b></b><b></b></i><i><b></b><b></b></i></div>
+              <hr>
+              <div class="sp-row"><svg><use href="#p-pad"/></svg><span>Auto-Padding</span><em class="sw on"></em></div>
+              <div class="sp-row"><svg><use href="#p-eye"/></svg><span>Hide Desktop Icons</span><em class="sw"></em></div>
+              <div class="sp-row"><svg><use href="#p-tray"/></svg><span>After capture</span><em class="pick">Save and copy</em></div>
+            </div>
+        </div>
+        <ul class="ms-notes ms-right">
+          <li style="--y:31px"><svg aria-hidden="true"><use href="#p-more"/></svg><h3>Settings and tuning</h3><p>From the ⋯ menu: More settings and options are here.</p></li>
+          <li style="--y:401px"><svg aria-hidden="true"><use href="#i-history"/></svg><h3>Recent and History</h3><p>Your last five shots, ready to open, copy or pin. <em>All…</em> opens the last 100.</p></li>
+          <li style="--y:508px"><svg aria-hidden="true"><use href="#p-tray"/></svg><h3>Switches and After capture</h3><p>Auto-Padding, Hide Desktop Icons for clean full-screen shots, and whether each shot is saved, copied or both.</p></li>
+        </ul>
+      </div>
+      <!-- <p class="menu-foot reveal">Every mode also has a shortcut, from <kbd>⌥⇧0</kbd> to <kbd>⌥⇧9</kbd>, changeable in Settings.</p> -->
+    </div>
+  </section>
+
+  <!-- <section class="otf" id="on-the-fly">
+    <div class="wrap wide otf-in">
+      <div class="copy reveal">
+        <p class="chip"><span class="dot"></span>On-the-fly mode</p>
+        <h2>There when you capture. Gone when you’re done.</h2>
+        <p class="lede">OpenShot Y doesn’t have to stay open. With On-the-fly mode it runs only when you capture, and your shortcuts keep working.</p>
+        <p class="note">Turn it on in Settings › General.</p>
+      </div>
+      <ul class="grid otf-why reveal">
+        <li><h3>A tidy menu bar</h3><p>On a MacBook the notch hides icons once the bar fills up. One fewer icon there, all the time.</p></li>
+        <li><h3>Nothing in the background</h3><p>Between captures the app isn’t running, so it uses no memory.</p></li>
+        <li><h3>Like a camera app</h3><p>Put it in the Dock or open it from Spotlight or Raycast: opening it takes a screenshot.</p></li>
       </ul>
     </div>
-  </section>
-
-  <section class="menu-sec">
-    <div class="wrap wide menu-in">
-      <div class="copy reveal">
-        <h2>Lives in the menu bar. Stays out of the way.</h2>
-        <p>No Dock icon and no main window. Everything is one click on the aperture icon, or one shortcut away.</p>
-        <p>Rather not have it running at all? Turn off <strong>Stay in menu bar</strong>: opening the app starts a capture, and it quits a few seconds after you're done. Your shortcuts keep working, through a tiny background helper.</p>
-        <table class="keys">
-          <caption class="visually-hidden">Default shortcuts</caption>
-          <tbody>
-            <tr><td><kbd>⌥⇧1</kbd></td><td>Area</td></tr>
-            <tr><td><kbd>⌥⇧2</kbd></td><td>Window</td></tr>
-            <tr><td><kbd>⌥⇧3</kbd></td><td>Whole screen</td></tr>
-            <tr><td><kbd>⌥⇧4</kbd></td><td>Scrolling capture</td></tr>
-            <tr><td><kbd>⌥⇧5</kbd></td><td>Start or stop a recording</td></tr>
-            <tr><td><kbd>⌥⇧6</kbd></td><td>Copy the text in an area</td></tr>
-            <tr><td><kbd>⌥⇧9</kbd></td><td>Detect</td></tr>
-          </tbody>
-        </table>
-        <p class="note">Every shortcut can be changed in Settings.</p>
-      </div>
-      <figure class="media reveal">
-        <div class="desk menu-scene" role="img" aria-label="The OpenShot Y menu in the menu bar, listing All-in-One, the capture modes with their shortcuts, recording, history, After Capture with Save to folder, Copy to clipboard and Save and copy, Auto-Padding and Settings.">
-          <div class="menubar"><b></b><b>Finder</b><span class="tray"><span class="on"><svg><use href="#i-status"/></svg></span><svg><use href="#i-batt"/></svg><span>9:41</span></span></div>
-          <div class="menu">
-            <div><span>All-in-One</span><span>⌥⇧0</span></div>
-            <hr>
-            <div><span>Capture Area</span><span>⌥⇧1</span></div>
-            <div><span>Capture Window</span><span>⌥⇧2</span></div>
-            <div><span>Capture Screen</span><span>⌥⇧3</span></div>
-            <div><span>Scrolling Capture</span><span>⌥⇧4</span></div>
-            <div><span>Capture Text</span><span>⌥⇧6</span></div>
-            <div><span>Self-Timer</span><span>›</span></div>
-            <hr>
-            <div><span>Record Screen</span><span>⌥⇧5</span></div>
-            <div><span>Record GIF</span><span></span></div>
-            <hr>
-            <div><span>Capture History…</span><span></span></div>
-            <div class="hi"><span>After Capture</span><span>›</span>
-              <div class="submenu">
-                <div><span>Save to folder</span><span></span></div>
-                <div><span>Copy to clipboard</span><span></span></div>
-                <div><span>✓ Save and copy</span><span></span></div>
-              </div>
-            </div>
-            <div><span>✓ Auto-Padding</span><span></span></div>
-            <hr>
-            <div><span>Settings…</span><span>⌘,</span></div>
-          </div>
-        </div>
-      </figure>
-    </div>
-  </section>
-
-
+  </section> -->
   <section class="faq">
-    <div class="wrap">
-      <h2 class="reveal">Questions</h2>
-      <details>
-        <summary>Is it really free?</summary>
-        <p>Yes. No trial, no account, no subscription.</p>
-      </details>
-      <details>
-        <summary>Does it upload my screenshots anywhere?</summary>
-        <p>No. OpenShot Y makes no network connections at all. Text recognition for redaction and copying text runs on your Mac with Apple's Vision framework.</p>
-      </details>
-      <details>
-        <summary>Why does macOS say it can't check the app?</summary>
-        <p>0.1.1 is signed but not yet notarized by Apple. The <a href="/openshot/install.html">install steps</a> show how to open it anyway; you only do it once.</p>
-      </details>
-      <details>
-        <summary>Does it have to keep running?</summary>
-        <p>No. By default it lives in the menu bar, but with <em>Stay in menu bar</em> turned off it only runs while you capture: it opens, shows the preview, and quits once the preview, editor and any pins are closed. A small helper keeps your keyboard shortcuts working in the meantime. Hold <kbd>⌥</kbd> while opening the app to get Settings.</p>
-      </details>
-      <details>
-        <summary>Which permissions does it need?</summary>
-        <p>Screen Recording for any capture. Microphone, Camera and Accessibility only if you use voice recording, the webcam bubble, auto-scroll or keystroke display. The <a href="/openshot/docs.html#permissions">manual</a> lists them all.</p>
-      </details>
+    <div class="wrap wide">
+      <h2 class="reveal">FAQ</h2>
+      <div class="faq-grid reveal">
+        <article>
+          <h3>Is it really free?</h3>
+          <p>Yes, you download a binary with all the features and it's yours forever. The source code is also available and we appreciate contributions. </p>
+        </article>
+        <article>
+          <h3>Do my screenshots ever leave my Mac?</h3>
+          <p>No. OpenShot Y makes no network connections at all. Text recognition and other more advanced features runs on your Mac, with Apple's Vision framework.</p>
+        </article>
+        <article>
+          <h3>Why does macOS warn me the first time?</h3>
+          <p>Early versions are signed but not yet notarized by Apple, so macOS asks before opening it. The <a href="/openshot/install.html">install page</a> shows how to allow it. You only do it once.</p>
+        </article>
+        <article>
+          <h3>Does it have to keep running in the background?</h3>
+          <p>No. There is a <em>On-the-fly mode</em>, stays active only for the amount of time required for a capture. Turn it on in Settings › General.</p>
+        </article>
+        <article>
+          <h3>Which permissions does it ask for?</h3>
+          <p>Screen Recording, to capture at all. Microphone, Camera and Accessibility only if you record your voice, add the webcam bubble, auto-scroll or show keystrokes. The <a href="/openshot/docs.html#permissions">manual</a> lists them all.</p>
+        </article>
+        <article>
+          <h3>Does my Mac support ot?</h3>
+          <p>Any Mac with macOS 15 Sequoia or later will. The binary runs natively on Apple silicon and Intel.</p>
+        </article>
+      </div>
     </div>
   </section>
 </main>
 
 <footer class="site-footer">
   <div class="wrap wide footer-in">
-    <a class="name" href="/openshot/"><img src="/openshot/icon.svg" alt="" width="20" height="20">OpenShot Y 0.1.1</a>
+    <a class="name" href="/openshot/"><img src="/openshot/icon.svg" alt="" width="20" height="20">OpenShot Y 0.1.2</a>
     <nav aria-label="Footer">
       <a href="/openshot/install.html">Install</a>
       <a href="/openshot/docs.html">Manual</a>
-      <a href="/openshot/downloads/OpenShot-Y-0.1.1.dmg">Download</a>
+      <a href="https://github.com/alberto-rota/OpenShot-Y/releases/download/v0.1.2/OpenShot-Y-0.1.2.dmg">Download</a>
+      <a href="https://github.com/alberto-rota/OpenShot-Y">Source</a>
       <a href="https://www.albertorota.dev">Made by Alberto Rota</a>
     </nav>
   </div>
@@ -317,7 +320,7 @@
 <script src="/openshot/capture-title.js?v=1" defer></script>
 <script src="/openshot/feature-nav.js?v=2" defer></script>
 <script src="/openshot/demo-editor.js?v=5" defer></script>
-<script src="/openshot/demo.js?v=10" defer></script>
+<script src="/openshot/demo.js?v=16" defer></script>
 <script>
   // Clips play only while visible (saves battery); people who ask for reduced motion get the still
   // poster and normal video controls instead.

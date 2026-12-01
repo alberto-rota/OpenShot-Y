@@ -45,6 +45,9 @@ enum Countdown {
         panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
         panel.setFrameOrigin(CGPoint(x: region.midX - 75, y: region.midY - 75))
         panel.orderFrontRegardless()
+        // Esc cancels too, whichever app has focus.
+        let esc = HotKeyManager.shared.claimEscape { model.cancelled = true }
+        defer { HotKeyManager.shared.releaseEscape(esc) }
 
         let tick = NSSound(named: "Tink")
         for s in stride(from: seconds, to: 0, by: -1) {

@@ -49,7 +49,7 @@ hdiutil detach "/Volumes/$VOLNAME" -force >/dev/null 2>&1 || true
 hdiutil create -volname "$VOLNAME" -srcfolder "$STAGE" -fs HFS+ -format UDRW -size 200m "$RW" >/dev/null
 DEVICE="$(hdiutil attach -readwrite -noverify -noautoopen "$RW" | awk '/Apple_HFS/ {print $1}')"
 
-# Window 640×400 with 128 pt icons; positions match scripts/dmg-background.swift.
+# Window 800×685 (plus the title bar) with 128 pt icons; positions match scripts/dmg-background.swift.
 # Needs Automation permission for Finder the first time (System Settings › Privacy & Security).
 osascript <<EOF
 tell application "Finder"
@@ -58,21 +58,21 @@ tell application "Finder"
     set current view of container window to icon view
     set toolbar visible of container window to false
     set statusbar visible of container window to false
-    set bounds of container window to {200, 120, 840, 548}
+    set bounds of container window to {200, 100, 1000, 813}
     set opts to the icon view options of container window
     set arrangement of opts to not arranged
     set icon size of opts to 128
     set text size of opts to 13
     set background picture of opts to file ".background:background.tiff"
-    set position of item "OpenShot-Y.app" of container window to {170, 190}
-    set position of item "Applications" of container window to {470, 190}
+    set position of item "OpenShot-Y.app" of container window to {250, 150}
+    set position of item "Applications" of container window to {550, 150}
     update without registering applications
     delay 1
     close
     -- Finder often ignores the first bounds; reopen and set them again so they stick.
     open
     delay 1
-    set bounds of container window to {200, 120, 840, 548}
+    set bounds of container window to {200, 100, 1000, 813}
     delay 2
     close
   end tell
@@ -91,7 +91,18 @@ else
   echo "note: NOTARY_PROFILE not set, skipping notarization"
 fi
 
-mkdir -p site/downloads
-cp "$DMG" site/downloads/
-(cd dist && shasum -a 256 "OpenShot-Y-$VERSION.dmg") | tee "site/downloads/OpenShot-Y-$VERSION.dmg.sha256"
-echo "Release ready: $DMG"
+(cd dist && shasum -a 256 "OpenShot-Y-$VERSION.dmg") | tee "$DMG.sha256"
+
+# The DMG is served from GitHub Releases, which counts downloads (see `gh release view`).
+# Set PUBLISH=1 to create the release; it tags the pushed HEAD of main as v$VERSION.
+REPO="alberto-rota/OpenShot-Y"
+URL="https://github.com/$REPO/releases/download/v$VERSION/OpenShot-Y-$VERSION.dmg"
+if [[ "${PUBLISH:-}" == 1 ]]; then
+  gh release create "v$VERSION" -R "$REPO" --target "$(git rev-parse origin/main)" \
+    --title "OpenShot Y $VERSION" --notes "Universal build for Apple silicon and Intel, macOS 15 or later." \
+    "$DMG" "$DMG.sha256"
+  echo "Published: $URL"
+else
+  echo "Release ready: $DMG (run again with PUBLISH=1 to upload it to GitHub Releases)"
+fi
+echo "Point the site at it: update the download links in site/*.html, site/demo.js and site/vercel.json to $URL"

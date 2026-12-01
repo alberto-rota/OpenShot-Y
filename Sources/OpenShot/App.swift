@@ -38,10 +38,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         ShortcutStore.shared.onChange = { [weak self] suspended in
             self?.registerHotKeys(suspended: suspended)
         }
-        NotificationCenter.default.addObserver(forName: OneShot.hotKeysChanged, object: nil, queue: .main) { [weak self] _ in
+        NotificationCenter.default.addObserver(forName: OnTheFly.hotKeysChanged, object: nil, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated { self?.registerHotKeys(suspended: false) }
         }
-        OneShot.startIfNeeded()          // registers the helper first, so the hotkeys below go to the right process
+        OnTheFly.startIfNeeded()          // registers the helper first, so the hotkeys below go to the right process
         registerHotKeys(suspended: false)
         Cleanup.start()
 
@@ -57,7 +57,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     /// Opening the app again while it runs (Dock, Finder, Spotlight).
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
-        OneShot.reopen()
+        OnTheFly.reopen()
         return true
     }
 
@@ -65,9 +65,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private func registerHotKeys(suspended: Bool) {
         HotKeyManager.shared.unregisterAll()
         let list = ShortcutAction.allCases.compactMap { a in ShortcutStore.shared.combo(a).map { (a, $0) } }
-        OneShot.publishHotKeys(list, suspended: suspended)
-        // With "Stay in menu bar" off the helper owns the shortcuts (two registrations would clash).
-        if !suspended, !OneShot.helperOwnsHotKeys {
+        OnTheFly.publishHotKeys(list, suspended: suspended)
+        // In on-the-fly mode the helper owns the shortcuts (two registrations would clash).
+        if !suspended, !OnTheFly.helperOwnsHotKeys {
             for (a, c) in list {
                 HotKeyManager.shared.register(keyCode: c.keyCode, modifiers: c.carbonMods) { a.perform() }
             }
@@ -87,7 +87,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     private func buildStatusItem() {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-        updateStatusIcon(recording: false)
 
         func add(_ a: ShortcutAction, to target: NSMenu? = nil) {
             let m = target ?? menu
@@ -154,7 +153,43 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(item("Quit OpenShot-Y", #selector(quit), key: "q"))
         menu.delegate = self
         menu.autoenablesItems = false
-        statusItem.menu = menu
+
+        // Left click: the panel. Right click (or ⌃-click): this classic menu, with everything in it.
+        statusItem.button?.sendAction(on: [.leftMouseDown, .rightMouseDown])
+        StatusPanelController.shared.perform = { [weak self] cmd in self?.perform(cmd) }
+        updateStatusIcon(recording: false)
+    }
+
+    @objc private func statusItemClicked(_ sender: NSStatusBarButton) {
+        let e = NSApp.currentEvent
+        if e?.type == .rightMouseDown || e?.modifierFlags.contains(.control) == true {
+            StatusPanelController.shared.close()
+            statusItem.menu = menu            // shown for this click only
+            sender.performClick(nil)
+            statusItem.menu = nil
+        } else {
+            StatusPanelController.shared.toggle(from: sender)
+        }
+    }
+
+    private func perform(_ cmd: PanelCommand) {
+        switch cmd {
+        case .shortcut(let a): a.perform()
+        case .timer(let secs): CaptureCoordinator.shared.captureWithTimer(secs)
+        case .openHistoryItem(let url): if let i = CaptureItem.load(url: url) { EditorWindowController.open(i) }
+        case .copyHistoryItem(let url): if let i = CaptureItem.load(url: url) { Clipboard.copy(i); Toast.show("Copied to clipboard") }
+        case .pinHistoryItem(let url): if let i = CaptureItem.load(url: url) { PinWindow.pin(i) }
+        case .revealHistoryItem(let url): NSWorkspace.shared.activateFileViewerSelecting([url])
+        case .history: openHistory()
+        case .openImage: openImage()
+        case .openVideo: openVideo()
+        case .tidyDesktop: tidyDesktop()
+        case .cleanUp: cleanUp()
+        case .closeAllPreviews: closeAllPreviews()
+        case .settings: openSettings()
+        case .about: about()
+        case .quit: quit()
+        }
     }
 
     private func item(_ title: String, _ sel: Selector, key: String = "") -> NSMenuItem {
@@ -170,13 +205,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             button.image = img
             button.contentTintColor = .systemRed
             statusItem.menu = nil
+            StatusPanelController.shared.close()
             button.target = self
             button.action = #selector(stopRecording)
         } else {
             button.image = ApertureGlyph.image()
             button.contentTintColor = nil
-            button.action = nil
-            statusItem.menu = menu
+            statusItem.menu = nil
+            button.target = self
+            button.action = #selector(statusItemClicked(_:))
         }
     }
 
